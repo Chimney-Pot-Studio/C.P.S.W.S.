@@ -1,0 +1,574 @@
+/* ============================================================
+   全局样式重置
+   ============================================================
+   作用:清除浏览器默认样式,保证各浏览器一致
+   可填值:margin / padding / box-sizing
+   作用说明:这里一般不需要改,除非你想统一所有元素的默认间距
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   全局字体与背景
+   ============================================================
+   作用:设置页面的整体字体、背景色和文字颜色
+   可填值:font-family、background、color
+   作用说明:font-family 决定整体字体风格,background 决定页面底色,color 决定默认文字颜色
+   ============================================================ */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #ffffff;   /* ★ 全白背景,可替换为你需要的颜色 */
+    color: #333333;        /* ★ 默认文字颜色,可替换 */
+    overflow-x: hidden;    /* 防止横向滚动条 */
+}
+
+/* ============================================================
+   区域一:欢迎页(Hero Section)
+   ============================================================
+   作用:控制第一屏欢迎区域的整体高度、排版和背景展示
+   可填值:height、padding、justify-content、align-items
+   作用说明:这里决定整个欢迎页在屏幕中的占位、居中方式、上下留白
+   ============================================================ */
+.hero {
+    height: 100vh;                         /* 可填值:100vh 表示占满整屏,也可以改成 90vh / 80vh */
+    display: flex;                         /* 作用:让内部内容按列排布 */
+    flex-direction: column;               /* 作用:上下排列内容 */
+    justify-content: center;              /* 可填值:center / flex-start / flex-end;作用:控制垂直居中 */
+    align-items: center;                  /* 可填值:center / flex-start / flex-end;作用:控制水平居中 */
+    text-align: center;                   /* 作用:让文字居中 */
+    padding: 0 20px;                      /* 可填值:上下左右留白;作用:避免内容贴边 */
+    position: relative;                   /* 作用:给内部绝对定位元素提供参考点 */
+    overflow: hidden;                     /* 作用:隐藏溢出的内容 */
+}
+
+.hero-bg {
+    position: absolute;                   /* 作用:把背景图固定在欢迎区底层 */
+    inset: 0;                              /* 可填值:0 表示铺满整个区域,也可改成 10px / 20px */
+    z-index: 0;                            /* 作用:设置层级,确保背景在最底层 */
+}
+
+.hero-bg img {
+    width: 100%;                           /* 可填值:100% / 120% / 90%;作用:控制背景图宽度 */
+    height: 100%;                          /* 作用:让背景图铺满整个欢迎区域 */
+    object-fit: cover;                     /* 可填值:cover / contain / fill;作用:控制图片如何适配 */
+    display: block;                        /* 作用:去掉图片默认底部空白 */
+}
+
+.hero-overlay {
+    position: relative;                   /* 作用:作为 Logo 和文字内容层的定位容器 */
+    z-index: 1;                            /* 作用:确保内容层在背景图上方 */
+    display: flex;                         /* 作用:让 Logo、标题、说明文字纵向排布 */
+    flex-direction: column;               /* 作用:上下排列 */
+    align-items: center;                  /* 可填值:center / flex-start / flex-end;作用:让内容整体居中 */
+    justify-content: center;              /* 作用:让内容垂直居中 */
+    width: min(100%, 760px);               /* 可填值:760px / 900px;作用:控制内容区域最大宽度 */
+    color: #ffffff;                        /* 可填值:颜色值;作用:设置文字颜色 */
+   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); /* 可填值:阴影参数;作用:提高文字可读性 */
+}
+
+
+/*.hero-overlay::before {
+/*    content: "";                          /* 作用:生成一个不显示内容的遮罩层 */
+/*    position: absolute;                   /* 作用:让遮罩层叠在内容后面 */
+ /*   inset: -20px;                          /* 可填值:-20px / 0 / 10px;作用:控制遮罩层向外扩展的距离 */
+ /*   background: rgba(0, 0, 0, 0.16);       /* 可填值:颜色和透明度;作用:给内容区域加浅遮罩 */
+ /*   border-radius: 24px;                   /* 可填值:0 / 12px / 24px;作用:控制遮罩边角圆角 */
+ /*   z-index: -1;                           /* 作用:让它位于内容层后方 */
+/*} 
+
+
+/* ★ 可替换:欢迎页主标题样式 */
+.hero h1 {
+    font-size: clamp(2rem, 6vw, 4rem);    /* 可填值:2rem / 3rem / 4rem;作用:控制主标题大小 */
+    margin-bottom: 16px;                  /* 可填值:0 / 10px / 20px;作用:控制标题和下面内容的距离 */
+    color: #ffffff;                       /* 可填值:颜色值;作用:设置主标题颜色 */
+    font-weight: 700;                     /* 可填值:400 / 600 / 700;作用:控制字重 */
+}
+
+/* ★ 可替换:欢迎页副标题样式 */
+.hero p {
+    font-size: clamp(1rem, 3vw, 1.5rem);  /* 可填值:1rem / 1.2rem / 1.5rem;作用:控制副标题大小 */
+    color: rgba(255, 255, 255, 0.9);      /* 可填值:颜色值;作用:设置副标题颜色 */
+    margin-bottom: 40px;                  /* 可填值:20px / 40px / 60px;作用:控制副标题和下方提示的间距 */
+}
+
+/* ============================================================
+   Logo 组合 — 宽屏基准
+   结构:
+     logo-group (relative, 居中容器)
+       └─ logo-icon-wrapper (absolute, 包含 logo-icon + logo-text)
+       └─ logo-text2 (absolute, 放在图标容器下方)
+   各元素自己管大小和位置，互不依赖
+   ============================================================ */
+
+.logo-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 500px;
+    margin: 0 auto;
+}
+
+.logo-icon-wrapper {
+    position: absolute;
+    left: 30%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    /* ★ 带约束：宽度的 15%，但不超过 70vmin */
+    width: min(40vw, 70vmin);            /* ★ 可调：15vw 是缩小率，70vmin 是最大值 */
+    height: min(40vw, 70vmin);
+}
+
+.logo-icon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.logo-text {
+    position: absolute;
+    /* ★ 填这里: logo-text 相对于 logo-icon-wrapper 的位置 */
+    left: -1%;
+    bottom: -5%;
+    /* ★ 填这里: logo-text 图片宽度 */
+    width: 75%;
+    max-width: 100%;
+    height: auto;
+}
+
+.logo-text2 {
+    position: absolute;
+    left: 70%;
+    transform: translate(-50%, 0);
+    /* ★ 垂直位置：纯 vmin，不受 logo-group 高度影响 */
+    top: 50vmin;                         /* ★ 可调：基于 viewport 最小边 */
+    /* ★ logo-text2 宽度（带约束） */
+    width: min(40vw, 70vmin);            /* ★ 与 logo-icon-wrapper 同值 */
+    max-width: 100%;
+    height: auto;
+}
+
+.logo-part {
+    height: auto;
+    display: block;
+    max-width: 100%;
+}
+
+/* ============================================================
+   向下滚动提示(箭头动画)
+   ============================================================
+   ★ 可替换:箭头颜色和位置
+   ============================================================ */
+.scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.9);     /* ★ 提示文字颜色,可替换 */
+    font-size: 0.9rem;
+}
+
+/* 箭头样式 - 用 CSS 画一个向下的三角箭头 */
+.scroll-hint .arrow {
+    width: 28px;
+    height: 28px;
+    border-left: 2px solid #999999;        /* ★ 箭头颜色,可替换 */
+    border-bottom: 2px solid #999999;      /* ★ 箭头颜色,可替换 */
+    transform: rotate(-45deg);
+    animation: bounceArrow 2s infinite;
+}
+
+/* 箭头上下跳动动画 */
+@keyframes bounceArrow {
+    0%, 20%, 50%, 80%, 100% { transform: rotate(-45deg) translate(0, 0); }
+    40% { transform: rotate(-45deg) translate(6px, 6px); }
+    60% { transform: rotate(-45deg) translate(3px, 3px); }
+}
+
+/* ============================================================
+   区域二:滚动翻页区域(Gallery Section)
+   ============================================================
+   外层 wrapper:提供滚动空间
+   ★ 可替换:height 控制有多少屏的滚动空间
+     - 如果 5 张图:300vh  → 每张图占 60vh 的滚动距离
+     - 如果 8 张图:480vh  → 按比例增加
+   ============================================================ */
+.gallery-wrapper {
+    height: 300vh;                        /* ★ 滚动空间,图片数 × 60vh 左右 */
+    position: relative;
+}
+
+/* 内层 sticky:固定在视口,制造"定格"效果 */
+.gallery-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;                        /* 固定占满一屏 */
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* ★ 可替换:画廊区域背景色 */
+    background: #ffffff;                   /* 当前全白,可改 */
+}
+
+/* 画廊内容容器 */
+.gallery-content {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    position: relative;
+}
+
+/* ★ 可替换:画廊标题文字样式 */
+.gallery-title {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: #222222;                        /* ★ 标题颜色,可替换 */
+    font-weight: 600;
+    text-align: center;
+    width: 100%;
+}
+
+/* ============================================================
+   图片舞台 - 全屏铺满,无圆角
+   ============================================================
+   ★ 这是核心区域,图片在这里全屏展示
+   ★ 如需调整图片展示区域大小,修改 width/height 即可
+   ============================================================ */
+.image-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;                         /* 占满视口宽度 */
+    height: 100vh;                        /* 占满视口高度 */
+    max-width: none;                      /* 取消最大宽度限制 */
+    border-radius: 0;                    /* 无圆角 -- 关键 */
+    box-shadow: none;                     /* 无阴影   -- 关键 */
+    overflow: hidden;
+    background: #ffffff;                  /* ★ 图片加载前的背景色,可替换 */
+}
+
+/* 图片容器 */
+.image-container {
+    width: 100%;
+    height: 100%;
+}
+
+/* ============================================================
+   图片样式
+   ============================================================
+   ★ 可替换:object-fit 控制图片适配方式
+     - cover  → 裁剪填满(可能裁掉部分图片)
+     - contain → 完整显示(可能留黑边)
+     - fill   → 拉伸填满(可能变形)
+   当前默认 cover,适合产品展示
+   ============================================================ */
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                    /* ★ 可替换为 contain / fill */
+    display: block;
+    /* 过渡动画:切换图片时的淡入淡出 */
+    transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+/* ============================================================
+   图片标题 - 浮在图片上方
+   ============================================================
+   ★ 可替换:位置、颜色、字号
+   ============================================================ */
+.image-caption {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: #222222;                       /* ★ 标题颜色,可替换 */
+    font-weight: 500;
+    text-align: center;
+    padding: 10px 30px;
+    /* 如需半透明背景条,取消下面两行的注释:
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(4px);
+    */
+}
+
+/* ============================================================
+   进度条容器
+   ============================================================ */
+.progress-container {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    /* 如需半透明背景条,取消下面两行的注释:
+    background: rgba(0,0,0,0.15);
+    padding: 8px 20px;
+    border-radius: 20px;
+    */
+}
+
+/* 进度条标签文字 */
+.progress-label {
+    font-size: 0.9rem;
+    color: #666666;                       /* ★ 可替换颜色 */
+}
+
+/* 进度条轨道(灰色背景条) */
+.progress-track {
+    width: 240px;                        /* ★ 可替换:进度条长度 */
+    height: 4px;
+    background: rgba(0, 0, 0, 0.15);    /* ★ 可替换颜色和透明度 */
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* 进度条填充(动态宽度,JS 控制) */
+.progress-fill {
+    height: 100%;
+    background: #333333;                  /* ★ 可替换:进度条颜色 */
+    width: 0%;
+    transition: width 0.05s linear;
+    border-radius: 4px;
+}
+
+/* 图片计数器文字 */
+.image-counter {
+    font-size: 0.9rem;
+    color: #333333;                       /* ★ 可替换颜色 */
+    font-weight: 600;
+    min-width: 60px;
+    text-align: center;
+}
+
+/* ============================================================
+   画廊内滚动提示
+   ============================================================ */
+.gallery-scroll-hint {
+    position: absolute;
+    bottom: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    color: #999999;                       /* ★ 可替换颜色 */
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.gallery-scroll-hint .arrow-small {
+    width: 20px;
+    height: 20px;
+    border-left: 1.5px solid #999999;    /* ★ 可替换箭头颜色 */
+    border-bottom: 1.5px solid #999999;  /* ★ 可替换箭头颜色 */
+    transform: rotate(-45deg);
+}
+
+/* ============================================================
+   区域三:结束页(Footer Section)
+   ============================================================
+   ★ 可替换:背景色、文字内容、布局
+   ============================================================ */
+.footer {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;                   /* ★ 结束页背景色,可替换 */
+}
+
+/* 结束页内容 */
+.footer-content {
+    text-align: center;
+}
+
+/* ★ 可替换:结束页标题 */
+.footer-content h2 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: #222222;                        /* ★ 标题颜色,可替换 */
+    margin-bottom: 20px;
+}
+
+/* ★ 可替换:结束页描述文字 */
+.footer-content p {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: #666666;                        /* ★ 描述颜色,可替换 */
+}
+
+/* ============================================================
+   响应式适配 - 超窄屏
+   ============================================================
+   条件: max-aspect-ratio: 9/21
+     → 宽÷高 ≤ 0.43 时触发（超细长手机，如 9:20 / 9:21）
+   ============================================================ */
+@media (max-aspect-ratio: 9/21) {
+    /* ---- Logo 组合（超窄屏） ---- */
+    /* 如需放大 Logo，取消注释并修改（单位 vmin）：
+    .logo-icon-wrapper { width: 25vmin; height: 25vmin; }
+    .logo-text { width: 75%; }
+    .logo-text2 { width: 25vmin; top: calc(50% + 12.5vmin); }
+    */
+}
+
+/* ============================================================
+   响应式适配 - 手机端
+   ============================================================
+   条件: max-aspect-ratio: 1/1
+     → 宽÷高 ≤ 1.0 时触发（竖屏 / 正方形）
+     → 横向（宽 > 高）→ 不触发，保持基准样式
+   ============================================================ */
+@media (max-aspect-ratio: 1/1) {
+    /* ============================================================
+       ★ 窄屏 / 手机端覆盖规则
+       ============================================================
+       条件: max-aspect-ratio: 1/1
+         → 宽 ÷ 高 ≤ 1.0 时触发（宽不超过高 = 竖屏 / 正方形）
+         → 横向屏幕（宽 > 高）→ 不触发，保持基准样式（宽屏）
+       ============================================================ */
+
+    /* ============================================================
+       ★ 窄屏 Logo 覆盖规则
+       ============================================================
+       条件: max-aspect-ratio: 1/1
+         → 竖屏（宽 ≤ 高）触发
+         → 横向（宽 > 高）→ 不触发，保持基准样式（宽屏）
+       各元素自己管大小和位置，与宽屏结构一致
+       ============================================================ */
+
+    /* ★ logo-group 最小高度（窄屏较小） */
+    .logo-group {
+        min-height: 400px;
+    }
+
+    /* ============================================================
+       ★ 窄屏 logo-icon-wrapper
+       全部用 px，相对于 viewport 缩放，避免参考系混乱
+       ============================================================ */
+    .logo-icon-wrapper {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 30vmin;                    /* ★ 可替换: 整体大小，建议 25~35vmin */
+        height: 30vmin;                   /* 与 width 同值 */
+    }
+
+    /* ============================================================
+       ★ 窄屏 logo-text
+       ============================================================ */
+    .logo-text {
+        left: 7%;
+        bottom: 44%;
+        width: 75%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* ============================================================
+       ★ 窄屏 logo-icon
+       ============================================================ */
+    .logo-icon {
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    /* ============================================================
+       ★ 窄屏 logo-text2
+       全部用 px，与 logo-icon-wrapper 对齐
+       ============================================================ */
+    .logo-text2 {
+        left: 50%;
+        top: 50%;
+        margin-top: 15vmin;              /* ★ 可替换: 15vmin = wrapper 一半高度 */
+        transform: translate(-50%, 0);
+        width: 30vmin;                   /* ★ 可替换: 建议与 logo-icon-wrapper 同宽 */
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* ---- 画廊区域（窄屏） ---- */
+    .progress-track {
+        width: 160px;                     /* ★ 可替换：窄屏进度条长度 */
+    }
+
+    .image-caption {
+        font-size: clamp(1.2rem, 5vw, 1.8rem);
+        bottom: 120px;                    /* 给进度条让出空间 */
+    }
+
+    .gallery-scroll-hint {
+        bottom: 160px;
+    }
+
+    /* ---- 欢迎页遮罩（窄屏） ---- */
+    .hero-overlay::before {
+        inset: -12px;
+        border-radius: 18px;
+    }
+}
+
+@media (min-aspect-ratio: 21/9) {
+    /* ============================================================
+       ★ 超宽屏覆盖规则
+       ============================================================
+       条件: min-aspect-ratio: 21/9
+         → 宽÷高 ≥ 2.33 时触发（21:9 超宽屏 / 32:9 极宽屏）
+       ============================================================ */
+
+    .gallery-title {
+        font-size: 3rem;
+    }
+
+    .image-caption {
+        font-size: 3rem;
+    }
+
+    /* ---- Logo 组合（超宽屏） ---- */
+    /* 如需放大 Logo，取消注释并修改：
+    .logo-icon-wrapper { width: 320px; height: 320px; }
+    .logo-text { width: 320px; }
+    .logo-text2 { width: 320px; top: calc(50% + 160px); }
+    */
+}
