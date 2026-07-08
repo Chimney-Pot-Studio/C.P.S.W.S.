@@ -574,13 +574,13 @@ body {
     /* ---- Logo 组合（超宽屏） ---- */
     .logo-icon-wrapper {
         left: 30%;
-        top: 70vmin;
+        top: 30vw;                        /* 纯 vw：基于宽度，不受高度影响 */
         width: min(40vw, 70vmin);
         height: min(40vw, 70vmin);
     }
     .logo-text2 {
         left: 70%;
-        top: calc(50vmin + min(5vw, 35vmin));
+        top: calc(30vw + min(20vw, 35vmin));  /* 纯 vw */
         width: min(40vw, 70vmin);
     }
 }
