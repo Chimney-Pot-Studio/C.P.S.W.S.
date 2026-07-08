@@ -117,17 +117,16 @@ body {
 
 .logo-icon-wrapper {
     position: absolute;
-    left: 30%;
-    top: 50vmin;                        /* ★ 可调：基于 viewport 最小边 */
-    transform: translate(-50%, -50%);
-    /* ★ 带约束：宽度的 15%，但不超过 70vmin */
-    width: min(40vw, 70vmin);            /* ★ 可调：40vw 是缩小率，70vmin 是最大值 */
-    height: min(40vw, 70vmin);
+    left: 5vw;
+    transform: translateX(-15vw);       /* ★ 可调：数值越大 logo 越靠右 */
+    top: 10vmin;
+    width: min(60vw, 80vmin);
+    height: min(60vw, 80vmin);
 }
 
 .logo-icon {
     position: absolute;
-    left: 0;
+    left: 30%;
     right: 0;
     top: 0;
     bottom: 0;
@@ -140,8 +139,8 @@ body {
 .logo-text {
     position: absolute;
     /* ★ 填这里: logo-text 相对于 logo-icon-wrapper 的位置 */
-    left: -1%;
-    bottom: -5%;
+    left: 27%;
+    bottom: -7%;
     /* ★ 填这里: logo-text 图片宽度 */
     width: 75%;
     max-width: 100%;
@@ -150,12 +149,11 @@ body {
 
 .logo-text2 {
     position: absolute;
-    left: 70%;
-    transform: translate(-50%, 0);
+    left: 30vw;
+    transform: translateX(15vw);        /* ★ 可调：数值越大 logo-text2 越靠右 */
     /* ★ 垂直位置：wrapper 位置 + 偏移量 */
-    top: calc(50vmin + min(-3vw, 35vmin));  /* ★ 50vmin = wrapper 的 top，后面是偏移 */
-    /* ★ logo-text2 宽度（带约束） */
-    width: min(40vw, 70vmin);            /* ★ 与 logo-icon-wrapper 同值 */
+    top: calc(50vmin + min(-0vw, 35vmin));
+    width: min(40vw, 70vmin);
     max-width: 100%;
     height: auto;
 }
