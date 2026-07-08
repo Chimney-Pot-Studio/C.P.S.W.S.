@@ -153,7 +153,7 @@ body {
     left: 70%;
     transform: translate(-50%, 0);
     /* ★ 垂直位置：wrapper 位置 + 偏移量 */
-    top: calc(50vmin + min(0vw, 35vmin));  /* ★ 50vmin = wrapper 的 top，后面是偏移 */
+    top: calc(50vmin + min(-3vw, 35vmin));  /* ★ 50vmin = wrapper 的 top，后面是偏移 */
     /* ★ logo-text2 宽度（带约束） */
     width: min(40vw, 70vmin);            /* ★ 与 logo-icon-wrapper 同值 */
     max-width: 100%;
@@ -440,11 +440,17 @@ body {
    ============================================================ */
 @media (max-aspect-ratio: 9/21) {
     /* ---- Logo 组合（超窄屏） ---- */
-    /* 如需放大 Logo，取消注释并修改（单位 vmin）：
-    .logo-icon-wrapper { width: 25vmin; height: 25vmin; }
-    .logo-text { width: 75%; }
-    .logo-text2 { width: 25vmin; top: calc(50% + 12.5vmin); }
-    */
+    .logo-icon-wrapper {
+        left: 50%;
+        top: 40vmin;
+        width: min(30vw, 50vmin);
+        height: min(30vw, 50vmin);
+    }
+    .logo-text2 {
+        left: 50%;
+        top: calc(40vmin + min(15vw, 25vmin));
+        width: min(30vw, 50vmin);
+    }
 }
 
 /* ============================================================
@@ -566,9 +572,15 @@ body {
     }
 
     /* ---- Logo 组合（超宽屏） ---- */
-    /* 如需放大 Logo，取消注释并修改：
-    .logo-icon-wrapper { width: 320px; height: 320px; }
-    .logo-text { width: 320px; }
-    .logo-text2 { width: 320px; top: calc(50% + 160px); }
-    */
+    .logo-icon-wrapper {
+        left: 30%;
+        top: 70vmin;
+        width: min(40vw, 70vmin);
+        height: min(40vw, 70vmin);
+    }
+    .logo-text2 {
+        left: 70%;
+        top: calc(50vmin + min(5vw, 35vmin));
+        width: min(40vw, 70vmin);
+    }
 }
