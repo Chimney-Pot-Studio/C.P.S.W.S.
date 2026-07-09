@@ -106,12 +106,10 @@ body {
 
 .logo-group {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    /* ★ logo-group 整体大小：随窗口缩放的正方形 */
-    width: 50%;                    /* ★ 可调：窗口宽度的 30% */
-    height: 30%;                   /* 高度与宽度相同，保持正方形 */
+    left: 0;
+    top: 0;
+    width: 100%;                    /* 铺满欢迎页宽度 */
+    height: 100%;                   /* 铺满欢迎页高度，与欢迎页同形状 */
 }
 
 /* ★ 子元素：全部相对于 logo-group 的 %，统一缩放速度 */
@@ -429,10 +427,7 @@ body {
    ============================================================ */
 @media (max-aspect-ratio: 9/21) {
     /* ---- Logo（超窄屏） ---- */
-    .logo-group {
-        width: min(70vw, 50vmin);
-        height: min(70vw, 50vmin);
-    }
+    /* logo-group 已铺满欢迎页，无需改大小 */
 }
 
 /* ============================================================
@@ -452,11 +447,7 @@ body {
        ============================================================ */
 
     /* ---- Logo（窄屏） ---- */
-    /* 只需调整 logo-group 大小，子元素自动联动 */
-    .logo-group {
-        width: min(90vw, 60vmin);
-        height: min(90vw, 60vmin);
-    }
+    /* logo-group 已铺满欢迎页，无需改大小 */
 
     /* ---- 画廊区域（窄屏） ---- */
     .progress-track {
@@ -496,8 +487,5 @@ body {
     }
 
     /* ---- Logo（超宽屏） ---- */
-    .logo-group {
-        width: min(60vw, 50vmin);
-        height: min(60vw, 50vmin);
-    }
+    /* logo-group 已铺满欢迎页，无需改大小 */
 }
