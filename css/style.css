@@ -115,25 +115,25 @@ body {
 /* ★ 子元素：全部相对于 logo-group 的 %，统一缩放速度 */
 .logo-icon-wrapper {
     position: absolute;
-    left: -20%;
+    left: 40%;
     top: 45%;                            /* ★ 可调：垂直位置，值越大越靠下 */
     width: 80%;                          /* ★ 可调：logo-group 宽度的 65% */
     transform: translate(-50%, -50%);
 }
 
 .logo-icon {
-    width: 100%;
+    width: 50%;
     height: auto;
     display: block;
 }
 
 .logo-text {
     position: absolute;
-    left: 0;
-    right: 30%;
-    top: 0;
+    left: 14%;
+    right: 20%;
+    top: 30%;
     bottom: 0;
-    width: auto;
+    width: 25%;
     height: auto;
     max-width: 100%;
     max-height: 100%;
@@ -141,10 +141,10 @@ body {
 
 .logo-text2 {
     position: absolute;
-    left: 50%;                           /* ★ 可调：水平位置，50% = 居中 */
-    top: 110%;                           /* ★ 可调：logo-group 高度的 110%（紧贴下方） */
+    left: 70%;                           /* ★ 可调：水平位置，50% = 居中 */
+    top: 0%;                           /* ★ 可调：logo-group 高度的 110%（紧贴下方） */
     transform: translate(-50%, 0);
-    width: 55%;                          /* ★ 可调：logo-group 宽度的 55% */
+    width: 50%;                          /* ★ 可调：logo-group 宽度的 55% */
 }
 
 .logo-part {
@@ -175,8 +175,8 @@ body {
 .scroll-hint .arrow {
     width: 28px;
     height: 28px;
-    border-left: 2px solid #999999;        /* ★ 箭头颜色,可替换 */
-    border-bottom: 2px solid #999999;      /* ★ 箭头颜色,可替换 */
+    border-left: 2px solid #d1d1d1;        /* ★ 箭头颜色,可替换 */
+    border-bottom: 2px solid #cecece;      /* ★ 箭头颜色,可替换 */
     transform: rotate(-45deg);
     animation: bounceArrow 2s infinite;
 }
@@ -446,8 +446,15 @@ body {
          → 横向屏幕（宽 > 高）→ 不触发，保持基准样式（宽屏）
        ============================================================ */
 
-    /* ---- Logo（窄屏） ---- */
-    /* logo-group 已铺满欢迎页，无需改大小 */
+    /* ---- Logo（窄屏，排版与宽屏不同） ---- */
+    .logo-icon-wrapper {
+        top: 38%;                          /* ★ 竖屏：图标上移，给下方文字留空间 */
+        width: 55%;                        /* ★ 竖屏：相对整页更窄 */
+    }
+    .logo-text2 {
+        top: 105%;                         /* ★ 竖屏：紧贴图标下方 */
+        width: 50%;                        /* ★ 竖屏：文字相对更窄 */
+    }
 
     /* ---- 画廊区域（窄屏） ---- */
     .progress-track {
