@@ -105,36 +105,32 @@ body {
    ============================================================ */
 
 .logo-group {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 500px;
-    margin: 0 auto;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    /* ★ logo-group 整体大小：随窗口缩放的正方形 */
+    width: min(80vw, 60vmin);            /* ★ 可调：窗口宽度的 80%，最大不超过视口最小边的 60% */
+    height: min(80vw, 60vmin);           /* 高度与宽度相同，保持正方形 */
 }
 
+/* ★ 子元素：全部相对于 logo-group 的 %，统一缩放速度 */
 .logo-icon-wrapper {
     position: absolute;
-    left: 200px;
-    top: 100px;
-    width: 240px;
-    height: 240px;
+    left: 50%;
+    top: 45%;                            /* ★ 可调：垂直位置，值越大越靠下 */
+    width: 65%;                          /* ★ 可调：logo-group 宽度的 65% */
+    transform: translate(-50%, -50%);
 }
 
 .logo-icon {
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: auto;
+    width: 100%;
     height: auto;
-    max-width: 100%;
-    max-height: 100%;
+    display: block;
 }
 
 .logo-text {
+    position: absolute;
     left: 0;
     right: 0;
     top: 0;
@@ -147,10 +143,10 @@ body {
 
 .logo-text2 {
     position: absolute;
-    left: 180px;
-    top: 380px;
-    width: 240px;
-    height: 60px;
+    left: 50%;                           /* ★ 可调：水平位置，50% = 居中 */
+    top: 110%;                           /* ★ 可调：logo-group 高度的 110%（紧贴下方） */
+    transform: translate(-50%, 0);
+    width: 55%;                          /* ★ 可调：logo-group 宽度的 55% */
 }
 
 .logo-part {
@@ -432,17 +428,10 @@ body {
      → 宽÷高 ≤ 0.43 时触发（超细长手机，如 9:20 / 9:21）
    ============================================================ */
 @media (max-aspect-ratio: 9/21) {
-    /* ---- Logo 组合（超窄屏） ---- */
-    .logo-icon-wrapper {
-        left: 50%;
-        top: 40vmin;
-        width: min(30vw, 50vmin);
-        height: min(30vw, 50vmin);
-    }
-    .logo-text2 {
-        left: 50%;
-        top: calc(40vmin + min(15vw, 25vmin));
-        width: min(30vw, 50vmin);
+    /* ---- Logo（超窄屏） ---- */
+    .logo-group {
+        width: min(70vw, 50vmin);
+        height: min(70vw, 50vmin);
     }
 }
 
@@ -462,57 +451,11 @@ body {
          → 横向屏幕（宽 > 高）→ 不触发，保持基准样式（宽屏）
        ============================================================ */
 
-    /* ============================================================
-       ★ 窄屏 Logo 覆盖规则
-       ============================================================
-       条件: max-aspect-ratio: 1/1
-         → 竖屏（宽 ≤ 高）触发
-         → 横向（宽 > 高）→ 不触发，保持基准样式（宽屏）
-       各元素自己管大小和位置，与宽屏结构一致
-       ============================================================ */
-
-    /* ★ logo-group 最小高度（窄屏较小） */
+    /* ---- Logo（窄屏） ---- */
+    /* 只需调整 logo-group 大小，子元素自动联动 */
     .logo-group {
-        min-height: 400px;
-    }
-
-    /* ============================================================
-       ★ 窄屏 logo-icon-wrapper
-       全部用 px，相对于 viewport 缩放，避免参考系混乱
-       ============================================================ */
-    .logo-icon-wrapper {
-        left: 200px;
-        top: 100px;
-        width: 240px;
-        height: 240px;
-    }
-
-    .logo-text {
-        left: 0;
-        right: 0;
-        top: 0;
-        bottom: 0;
-        width: auto;
-        height: auto;
-        max-width: 100%;
-        max-height: 100%;
-    }
-
-    .logo-icon {
-        left: 0;
-        right: 0;
-        top: 0;
-        bottom: 0;
-        width: auto;
-        height: auto;
-        max-width: 100%;
-        max-height: 100%;
-    }
-
-    .logo-text2 {
-        left: 180px;
-        top: 380px;
-        width: 240px;
+        width: min(90vw, 60vmin);
+        height: min(90vw, 60vmin);
     }
 
     /* ---- 画廊区域（窄屏） ---- */
@@ -552,16 +495,9 @@ body {
         font-size: 3rem;
     }
 
-    /* ---- Logo 组合（超宽屏） ---- */
-    .logo-icon-wrapper {
-        left: 200px;
-        top: 100px;
-        width: 240px;
-        height: 240px;
-    }
-    .logo-text2 {
-        left: 180px;
-        top: 380px;
-        width: 240px;
+    /* ---- Logo（超宽屏） ---- */
+    .logo-group {
+        width: min(60vw, 50vmin);
+        height: min(60vw, 50vmin);
     }
 }
