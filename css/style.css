@@ -160,7 +160,7 @@ body {
    ============================================================ */
 .scroll-hint {
     position: absolute;
-    bottom: 40px;
+    bottom: 80px;                         /* ★ 往下移，远离 logo */
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -177,6 +177,7 @@ body {
     height: 28px;
     border-left: 2px solid #d1d1d1;        /* ★ 箭头颜色,可替换 */
     border-bottom: 2px solid #cecece;      /* ★ 箭头颜色,可替换 */
+    margin-top: 20px;                      /* ★ 箭头在容器内再往下移 */
     animation: bounceArrow 2s infinite;
 }
 
