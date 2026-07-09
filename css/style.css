@@ -429,9 +429,15 @@ body {
     /* ---- Logo（超窄屏） ---- */
     /* logo-group 已铺满欢迎页，无需改大小 */
     .logo-icon-wrapper {
-        top: 10% !important;               /* ★ 超窄屏：图标上移，给下方文字留空间 */
-        left: 72% !important;             /* ★ 超窄屏：水平居中 */
-        width: 100% !important;           /* ★ 超窄屏：相对整页更窄 */
+        top: -400% !important;               /* ★ 超窄屏：图标上移，给下方文字留空间 */
+        left: 102% !important;             /* ★ 超窄屏：水平居中 */
+        width: 210% !important;           /* ★ 超窄屏：相对整页更窄 */
+    }
+
+    .logo-text2 {
+        top: 10% !important;              /* ★ 超窄屏：紧贴图标下方 */
+        left: 49% !important;             /* ★ 超窄屏：水平居中 */
+        width: 900% !important;           /* ★ 超窄屏：文字相对更窄 */
     }
 }
 
