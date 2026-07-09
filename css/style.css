@@ -178,14 +178,14 @@ body {
     border-left: 2px solid #d1d1d1;        /* ★ 箭头颜色,可替换 */
     border-bottom: 2px solid #cecece;      /* ★ 箭头颜色,可替换 */
     transform: rotate(-45deg);
+    margin-top: 16px;                      /* ★ 向下移动箭头 */
     animation: bounceArrow 2s infinite;
 }
 
 /* 箭头上下跳动动画 */
 @keyframes bounceArrow {
-    0%, 20%, 50%, 80%, 100% { transform: rotate(-45deg) translate(0, 0); }
-    40% { transform: rotate(-45deg) translate(6px, 6px); }
-    60% { transform: rotate(-45deg) translate(3px, 3px); }
+    0%, 100% { transform: rotate(-45deg) translate(0, 0); }
+    50% { transform: rotate(-45deg) translate(-6px, 6px); }   /* ★ 纯垂直向下摆动 */
 }
 
 /* ============================================================
