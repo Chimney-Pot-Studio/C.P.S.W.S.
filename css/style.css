@@ -117,16 +117,14 @@ body {
 
 .logo-icon-wrapper {
     position: absolute;
-    left: 5vw;
-    transform: translateX(-15vw);       /* ★ 可调：数值越大 logo 越靠右 */
-    top: 10vmin;
-    width: min(60vw, 80vmin);
-    height: min(60vw, 80vmin);
+    left: 200px;
+    top: 100px;
+    width: 240px;
+    height: 240px;
 }
 
 .logo-icon {
-    position: absolute;
-    left: 30%;
+    left: 0;
     right: 0;
     top: 0;
     bottom: 0;
@@ -137,25 +135,22 @@ body {
 }
 
 .logo-text {
-    position: absolute;
-    /* ★ 填这里: logo-text 相对于 logo-icon-wrapper 的位置 */
-    left: 27%;
-    bottom: -7%;
-    /* ★ 填这里: logo-text 图片宽度 */
-    width: 75%;
-    max-width: 100%;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: auto;
     height: auto;
+    max-width: 100%;
+    max-height: 100%;
 }
 
 .logo-text2 {
     position: absolute;
-    left: 30vw;
-    transform: translateX(15vw);        /* ★ 可调：数值越大 logo-text2 越靠右 */
-    /* ★ 垂直位置：wrapper 位置 + 偏移量 */
-    top: calc(50vmin + min(-0vw, 35vmin));
-    width: min(40vw, 70vmin);
-    max-width: 100%;
-    height: auto;
+    left: 180px;
+    top: 380px;
+    width: 240px;
+    height: 60px;
 }
 
 .logo-part {
@@ -486,27 +481,23 @@ body {
        全部用 px，相对于 viewport 缩放，避免参考系混乱
        ============================================================ */
     .logo-icon-wrapper {
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        width: 30vmin;                    /* ★ 可替换: 整体大小，建议 25~35vmin */
-        height: 30vmin;                   /* 与 width 同值 */
+        left: 200px;
+        top: 100px;
+        width: 240px;
+        height: 240px;
     }
 
-    /* ============================================================
-       ★ 窄屏 logo-text
-       ============================================================ */
     .logo-text {
-        left: 7%;
-        bottom: 44%;
-        width: 75%;
-        max-width: 100%;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: auto;
         height: auto;
+        max-width: 100%;
+        max-height: 100%;
     }
 
-    /* ============================================================
-       ★ 窄屏 logo-icon
-       ============================================================ */
     .logo-icon {
         left: 0;
         right: 0;
@@ -518,18 +509,10 @@ body {
         max-height: 100%;
     }
 
-    /* ============================================================
-       ★ 窄屏 logo-text2
-       全部用 px，与 logo-icon-wrapper 对齐
-       ============================================================ */
     .logo-text2 {
-        left: 50%;
-        top: 50%;
-        margin-top: 15vmin;              /* ★ 可替换: 15vmin = wrapper 一半高度 */
-        transform: translate(-50%, 0);
-        width: 30vmin;                   /* ★ 可替换: 建议与 logo-icon-wrapper 同宽 */
-        max-width: 100%;
-        height: auto;
+        left: 180px;
+        top: 380px;
+        width: 240px;
     }
 
     /* ---- 画廊区域（窄屏） ---- */
@@ -571,14 +554,14 @@ body {
 
     /* ---- Logo 组合（超宽屏） ---- */
     .logo-icon-wrapper {
-        left: 30%;
-        top: 30vw;                        /* 纯 vw：基于宽度，不受高度影响 */
-        width: min(40vw, 70vmin);
-        height: min(40vw, 70vmin);
+        left: 200px;
+        top: 100px;
+        width: 240px;
+        height: 240px;
     }
     .logo-text2 {
-        left: 70%;
-        top: calc(30vw + min(20vw, 35vmin));  /* 纯 vw */
-        width: min(40vw, 70vmin);
+        left: 180px;
+        top: 380px;
+        width: 240px;
     }
 }
