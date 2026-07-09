@@ -110,16 +110,16 @@ body {
     top: 50%;
     transform: translate(-50%, -50%);
     /* ★ logo-group 整体大小：随窗口缩放的正方形 */
-    width: min(80vw, 60vmin);            /* ★ 可调：窗口宽度的 80%，最大不超过视口最小边的 60% */
-    height: min(80vw, 60vmin);           /* 高度与宽度相同，保持正方形 */
+    width: 50%;                    /* ★ 可调：窗口宽度的 30% */
+    height: 30%;                   /* 高度与宽度相同，保持正方形 */
 }
 
 /* ★ 子元素：全部相对于 logo-group 的 %，统一缩放速度 */
 .logo-icon-wrapper {
     position: absolute;
-    left: 50%;
+    left: -20%;
     top: 45%;                            /* ★ 可调：垂直位置，值越大越靠下 */
-    width: 65%;                          /* ★ 可调：logo-group 宽度的 65% */
+    width: 80%;                          /* ★ 可调：logo-group 宽度的 65% */
     transform: translate(-50%, -50%);
 }
 
@@ -132,7 +132,7 @@ body {
 .logo-text {
     position: absolute;
     left: 0;
-    right: 0;
+    right: 30%;
     top: 0;
     bottom: 0;
     width: auto;
