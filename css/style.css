@@ -160,7 +160,7 @@ body {
    ============================================================ */
 .scroll-hint {
     position: absolute;
-    bottom: 80px;
+    bottom: -600%;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -172,18 +172,47 @@ body {
     font-size: 0.9rem;
 }
 
-/* 箭头样式 - 用 CSS 画一个向下的三角箭头 */
+/* 双线箭头 - 用 ::before 和 ::after 画两个叠放的箭头 */
 .scroll-hint .arrow {
     width: 28px;
     height: 28px;
-    border-left: 2px solid #d1d1d1;        /* ★ 箭头颜色,可替换 */
-    border-bottom: 2px solid #cecece;      /* ★ 箭头颜色,可替换 */
+    position: relative;
     animation: bounceArrow 2s infinite;
+}
+
+/* 上面那条线 */
+.scroll-hint .arrow::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 14px;
+    height: 14px;
+    border-left: 2px solid #d1d1d1;        /* ★ 箭头颜色,可替换 */
+    border-bottom: 2px solid #d1d1d1;      /* ★ 箭头颜色,可替换 */
+    transform: rotate(-45deg);
+    animation: bounceArrow 2s infinite;
+}
+
+/* 下面那条线 */
+.scroll-hint .arrow::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;                             /* 两线间距，值越大间隔越远 */
+    width: 14px;
+    height: 14px;
+    border-left: 2px solid #d1d1d1;        /* ★ 箭头颜色,可替换 */
+    border-bottom: 2px solid #d1d1d1;      /* ★ 箭头颜色,可替换 */
+    transform: rotate(-45deg);
+    animation: bounceArrow 2s infinite;
+    animation-delay: 0.15s;               /* 下面这条延迟一点动，形成流水效果 */
 }
 
 @keyframes bounceArrow {
     0%, 100% { transform: rotate(-45deg) translateY(0); }
-    50% { transform: rotate(-45deg) translateY(10px); }  /* ★ 纯上下摆动，translateY 替代 translate */
+    50% { transform: rotate(-45deg) translateY(8px); }
+}
 }
 
 /* ============================================================
