@@ -237,6 +237,7 @@
        ④ 中途任何滚动 → 停止动画，直接跳转 gallery
        ========================================================== */
     var curtain = document.getElementById('curtain');
+    if (!curtain) { console.error('[curtain] element #curtain not found in DOM'); }
     var CState = 'idle'; // idle | animating | done
     var curtainTimer = null;
     var _internalScroll = false; // 防止程序 scrollTo 误触发 abort
@@ -258,6 +259,7 @@
     }
 
     function abortCurtain() {
+        if (!curtain) return;
         if (CState !== 'animating') return;
         CState = 'done';
         if (curtainTimer) clearTimeout(curtainTimer);
@@ -281,6 +283,7 @@
     }
 
     function startCurtain() {
+        if (!curtain) return;
         if (CState !== 'idle') return;
         CState = 'animating';
 
