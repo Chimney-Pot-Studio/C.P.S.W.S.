@@ -237,31 +237,29 @@
 
     function updateCurtain() {
         var heroSection = document.querySelector('.hero');
-        var heroH    = heroSection.offsetHeight;
+        var heroH   = heroSection.offsetHeight;
         var scrolled = window.scrollY;
         var windowH  = window.innerHeight;
 
-        // ── 阶段一：白从底部升起 ──
+        // ── 阶段一：白从底部升起（top 缩进减少，白从下往上出现） ──
         if (scrolled < heroH) {
-            // p: 0=未滚，1=hero完全滚出
             var p = scrolled / heroH;
-            // rise: 100%=全隐 → 0%=全显（白升起）
+            // rise: 100vh=全隐 → 0vh=全显（白升起后覆盖整个视口）
             var rise = (1 - p) * 100;
-            heroOverlay.style.setProperty('--curtain-rise', rise.toFixed(2));
+            heroOverlay.style.clipPath = 'inset(' + rise + 'vh 0 0 0)';
             return;
         }
 
-        // ── 阶段二：hero 刚滚完，全白 ──
+        // ── 阶段二：hero 刚滚完，全白覆盖 ──
         var extra = scrolled - heroH;
         if (extra < 80) {
-            heroOverlay.style.setProperty('--curtain-rise', '0');
+            heroOverlay.style.clipPath = 'inset(0vh 0 0 0)';
             return;
         }
 
-        // ── 阶段三：白撤退，约一屏内消失 ──
+        // ── 阶段三：白撤退（bottom 缩进增加，白从底部缩回消失） ──
         var retreatP = Math.min(1, (extra - 80) / windowH);
-        // rise: 0% → -100%（clip-path 底部为负，伪元素向上收缩，白从顶部退出）
-        heroOverlay.style.setProperty('--curtain-rise', (-retreatP * 100).toFixed(2));
+        heroOverlay.style.clipPath = 'inset(0 0 ' + (retreatP * 100) + 'vh 0)';
     }
 
     window.addEventListener('scroll', updateCurtain, { passive: true });
