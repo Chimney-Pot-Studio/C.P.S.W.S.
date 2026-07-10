@@ -1,24 +1,221 @@
+# -*- coding: utf-8 -*-
 import re
 
+# Read all files
+with open('index.html', 'r', encoding='utf-8') as f:
+    html = f.read()
 with open('css/style.css', 'r', encoding='utf-8') as f:
-    c = f.read()
+    css = f.read()
+with open('js/main.js', 'r', encoding='utf-8') as f:
+    js = f.read()
 
-# 1. Add height: 100% to hero-overlay (after z-index: 1;)
-if 'height: 100%;' not in c or 'hero-overlay' not in c:
-    c = re.sub(
-        r'(hero-overlay \{[^}]+?z-index: 1;)',
-        r'\1\n    height: 100%;  /* 撑满父级，所有子元素绝对定位需显式高度 */',
-        c
-    )
+# 1. Add curtain element to index.html
+if '<div id="curtain">' not in html:
+    html = html.replace('</body>', '    <div id="curtain"></div>\n\n</body>')
+    print("1. Added curtain element to index.html")
+else:
+    print("1. Curtain element already exists")
 
-# 2. Replace hero-overlay::after
-old_after = '.hero-overlay::after {\n    content: "";\n    position: absolute;\n    /* \u2605 \u7528\u56fa\u5b9a\u89c6\u53e3\u5c3a\u5bf8\uff08overlay \u53ea\u6709\u5185\u5bb9\u5bbd\uff0c100% \u4e0d\u5bf9\uff09 */\n    width: 100vw;\n    height: 100vh;\n    left: 50%;\n    transform: translateX(-50%);          /* \u76f8\u5bf9\u89c6\u53e3\u5c45\u4e2d */\n    bottom: 0;                             /* \u951a\u5b9a\u5e95\u90e8 */\n    background: linear-gradient(\n        to top,\n        rgba(255,255,255,1)    0%,\n        rgba(255,255,255,0.85) 35%,\n        rgba(255,255,255,0)    60%\n    );\n    pointer-events: none;\n    z-index: 2;\n    /*\n     * \u5347\u8d77\u903b\u8f91\uff08\u9636\u6bb5\u4e00\uff09\uff1a\n     *   inset(100vh 0 0 0) = \u5b8c\u5168\u85cf\u5728\u89c6\u53e3\u4e0b\u65b9\n     *   inset(0 0 0 0)     = \u5b8c\u5168\u5347\u8d77\uff0c\u8986\u76d6\u6574\u4e2a\u89c6\u53e3\n     * \u7528 vh \u800c\u975e % \u786e\u4fdd\u662f\"\u89c6\u53e3\u9ad8\u5ea6\"\u800c\u975e\"\u5143\u7d20\u9ad8\u5ea6\"\n     */\n    clip-path: inset(calc(var(--curtain-rise, 100vh)) 0 0 0);\n}'
+# 2. Add curtain CSS at end of style.css
+curtain_css = '''
+/* ============================================================
+   幕布 - 欢迎页切出过渡
+   ============================================================
+   作用：第一次向下滚动时，白色幕布从底部升起覆盖全屏
+   然后渐变消散，同时页面跳转到画廊区
+   ============================================================ */
+#curtain {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 999999;
+    pointer-events: none;
+    display: none;
+    will-change: transform;
+}
+'''
 
-new_after = '.hero-overlay::after {\n    content: "";\n    position: absolute;\n    /* 撑满 overlay（左=0\u2192\u53f3=100%\uff0c\u7528 vh \u63a7\u5236\u9ad8\u5ea6\u8986\u76d6\u89c6\u53e3\uff09 */\n    width: 100%;\n    height: 100vh;\n    left: 0;\n    bottom: 0;\n    background: linear-gradient(\n        to top,\n        rgba(255,255,255,1)    0%,\n        rgba(255,255,255,0.85) 35%,\n        rgba(255,255,255,0)    60%\n    );\n    pointer-events: none;\n    z-index: 2;\n    /* \u521d\u59cb\uff1atop\u9690\u85cf 100vh \u5373\u5b8c\u5168\u4e0d\u53ef\u89c1 */\n    clip-path: inset(100vh 0 0 0);\n}'
+if '#curtain' not in css:
+    css += curtain_css
+    print("2. Added curtain CSS")
+else:
+    print("2. Curtain CSS already exists")
 
-c = c.replace(old_after, new_after)
+# 3. Replace old curtain JS with new code
+if '/* 欢迎页切出幕布动画' in js:
+    print("3. New curtain code already exists, skipping")
+else:
+    # Find the commented-out block
+    start_sig = '//        欢迎页切出幕布'
+    start_idx = js.find(start_sig)
+    
+    if start_idx < 0:
+        start_sig = 'if (CState ==='
+        start_idx = js.find('if (CState ===')
+        if start_idx >= 0:
+            print("3. Found new-style code, checking...")
+        else:
+            print("3. No old curtain code found, appending at end")
+            start_idx = len(js)
+    else:
+        print("3. Found old curtain code start at position", start_idx)
+    
+    if start_idx >= 0 and '/* 欢迎页切出幕布动画' not in js:
+        # Find the end of the old block - look for })(); after start
+        end_marker = '})();'
+        end_idx = js.find(end_marker, start_idx)
+        
+        if end_idx >= 0:
+            # Find the newline before })();
+            nl = js.rfind('\n', 0, end_idx - 1)
+            nl2 = js.rfind('\n', 0, nl - 1)
+            
+            # Check if the last line before })(); is commented curtain code
+            last_line = js[nl2:end_idx].strip()
+            if 'setTimeout' in last_line or 'updateCurtain' in last_line:
+                new_js = '''    /* ==========================================================
+       欢迎页切出幕布动画
+       ==========================================================
+       逻辑：
+       ① 第一次向下滚动 → 阻止页面滚动，白色幕布从底部升起
+       ② 幕布覆盖全屏后继续上升，同步渐变消散（上淡中浓下淡）
+       ③ 幕布背后同步滚动到 gallery
+       ④ 中途任何滚动 → 停止动画，直接跳转 gallery
+       ========================================================== */
+    var curtain = document.getElementById('curtain');
+    var CState = 'idle'; // idle | animating | done
+    var curtainTimer = null;
 
+    function isHeroInView() {
+        var h = document.querySelector('.hero');
+        var r = h.getBoundingClientRect();
+        return r.top < 100 && r.bottom > 0 && r.top >= -50;
+    }
+
+    function fastJumpToGallery() {
+        var g = document.querySelector('.gallery-wrapper');
+        if (g) {
+            window.scrollTo({ top: g.offsetTop, behavior: 'instant' });
+        }
+    }
+
+    function abortCurtain() {
+        if (CState !== 'animating') return;
+        CState = 'done';
+        if (curtainTimer) clearTimeout(curtainTimer);
+        curtainTimer = null;
+        curtain.style.display = 'none';
+        curtain.style.transform = '';
+        curtain.style.transition = 'none';
+        curtain.style.background = '#ffffff';
+        fastJumpToGallery();
+    }
+
+    function completeCurtain() {
+        if (CState !== 'animating') return;
+        CState = 'done';
+        curtainTimer = null;
+        curtain.style.display = 'none';
+        curtain.style.transform = '';
+        curtain.style.transition = 'none';
+        curtain.style.background = '#ffffff';
+        fastJumpToGallery();
+    }
+
+    function startCurtain() {
+        if (CState !== 'idle') return;
+        CState = 'animating';
+
+        // Phase 1: 白色从底部升起覆盖全屏（~1s）
+        curtain.style.display = 'block';
+        curtain.style.transition = 'none';
+        curtain.style.transform = 'translateY(100vh)';
+        curtain.style.background = '#ffffff';
+        requestAnimationFrame(function () {
+            curtain.style.transition = 'transform 1s cubic-bezier(0.4, 0, 0.2, 1)';
+            curtain.style.transform = 'translateY(0)';
+        });
+
+        // Phase 2: 幕布继续上升 + 渐变消散，同时幕后滚动
+        curtainTimer = setTimeout(function () {
+            // 幕后同步滚动到 gallery
+            var g = document.querySelector('.gallery-wrapper');
+            if (g) {
+                window.scrollTo({ top: g.offsetTop, behavior: 'instant' });
+            }
+            // 幕布改为渐变继续上升
+            curtain.style.background = 'linear-gradient(to bottom, transparent 0%, white 20%, white 80%, transparent 100%)';
+            curtain.style.transition = 'transform 1.3s ease-in';
+            curtain.style.transform = 'translateY(-100vh)';
+        }, 1000);
+
+        // 完成
+        curtainTimer = setTimeout(completeCurtain, 2300);
+    }
+
+    // 桌面端：wheel 事件拦截第一次滚动
+    window.addEventListener('wheel', function (e) {
+        if (CState === 'done') return;
+        if (CState === 'animating') {
+            abortCurtain();
+            return;
+        }
+        // 仅拦截向下滚动 + hero 在视口
+        if (e.deltaY > 0 && isHeroInView()) {
+            e.preventDefault();
+            startCurtain();
+        }
+    }, { passive: false });
+
+    // 移动端触摸
+    var touchStartY = 0;
+    window.addEventListener('touchstart', function (e) {
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+        if (CState === 'done') return;
+        if (CState === 'animating') {
+            abortCurtain();
+            return;
+        }
+        var dy = touchStartY - e.touches[0].clientY;
+        if (dy > 20 && isHeroInView()) {
+            e.preventDefault();
+            startCurtain();
+        }
+    }, { passive: false });
+
+    // 滚动事件：动画期间被触发则中止
+    window.addEventListener('scroll', function () {
+        if (CState === 'animating') {
+            abortCurtain();
+        }
+    }, { passive: true });
+'''
+                
+                # Replace from start of old commented block to just before })();
+                js = js[:start_idx] + new_js + '\n' + js[end_idx:]
+                print("3. Replaced old curtain JS with new animation code")
+            else:
+                print("3. Last line before })(); is:", repr(last_line))
+                print("3. Does not seem to be curtain code, not replacing")
+        else:
+            # No })(); found, append before it
+            end_idx = js.rfind(end_marker)
+            if end_idx >= 0:
+                js = js[:end_idx] + new_js + '\n' + js[end_idx:]
+                print("3. Appended new curtain code")
+            else:
+                print("3. ERROR: Could not find })();")
+
+with open('index.html', 'w', encoding='utf-8') as f:
+    f.write(html)
 with open('css/style.css', 'w', encoding='utf-8') as f:
-    f.write(c)
+    f.write(css)
+with open('js/main.js', 'w', encoding='utf-8') as f:
+    f.write(js)
 
-print('done')
+print('\nAll done!')

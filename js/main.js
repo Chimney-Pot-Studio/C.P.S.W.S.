@@ -227,42 +227,128 @@
     init();
 // 
 //     /* ==========================================================
-//        欢迎页切出幕布
-//        三阶段：
-//        ① 滚动 hero 时：白从底部升起覆盖 welcome
-//        ② hero 刚滚完：全白定格
-//        ③ gallery 滚动：白从顶部撤退，gallery 接上
-//        ========================================================== */
-//     var heroOverlay = document.querySelector('.hero-overlay');
-// 
-//     function updateCurtain() {
-//         var heroSection = document.querySelector('.hero');
-//         var heroH   = heroSection.offsetHeight;
-//         var scrolled = window.scrollY;
-//         var windowH  = window.innerHeight;
-// 
-//         // ── 阶段一：白从底部升起（top 缩进减少，白从下往上出现） ──
-//         if (scrolled < heroH) {
-//             var p = scrolled / heroH;
-//             // rise: 100vh=全隐 → 0vh=全显（白升起后覆盖整个视口）
-//             var rise = (1 - p) * 100;
-//             heroOverlay.style.clipPath = 'inset(' + rise + 'vh 0 0 0)';
-//             return;
-//         }
-// 
-//         // ── 阶段二：hero 刚滚完，全白覆盖 ──
-//         var extra = scrolled - heroH;
-//         if (extra < 80) {
-//             heroOverlay.style.clipPath = 'inset(0vh 0 0 0)';
-//             return;
-//         }
-// 
-//         // ── 阶段三：白撤退（bottom 缩进增加，白从底部缩回消失） ──
-//         var retreatP = Math.min(1, (extra - 80) / windowH);
-//         heroOverlay.style.clipPath = 'inset(0 0 ' + (retreatP * 100) + 'vh 0)';
-//     }
-// 
-//     window.addEventListener('scroll', updateCurtain, { passive: true });
-//     setTimeout(updateCurtain, 50);
+    /* ==========================================================
+       欢迎页切出幕布动画
+       ==========================================================
+       逻辑：
+       ① 第一次向下滚动 → 阻止页面滚动，白色幕布从底部升起
+       ② 幕布覆盖全屏后继续上升，同步渐变消散（上淡中浓下淡）
+       ③ 幕布背后同步滚动到 gallery
+       ④ 中途任何滚动 → 停止动画，直接跳转 gallery
+       ========================================================== */
+    var curtain = document.getElementById('curtain');
+    var CState = 'idle'; // idle | animating | done
+    var curtainTimer = null;
+    var _internalScroll = false; // 防止程序 scrollTo 误触发 abort
+
+    function isHeroInView() {
+        var h = document.querySelector('.hero');
+        var r = h.getBoundingClientRect();
+        return r.top < 100 && r.bottom > 0 && r.top >= -50;
+    }
+
+    function fastJumpToGallery() {
+        _internalScroll = true;
+        var g = document.querySelector('.gallery-wrapper');
+        if (g) {
+            window.scrollTo({ top: g.offsetTop });
+        }
+        _internalScroll = false;
+    }
+
+    function abortCurtain() {
+        if (CState !== 'animating') return;
+        CState = 'done';
+        if (curtainTimer) clearTimeout(curtainTimer);
+        curtainTimer = null;
+        curtain.style.display = 'none';
+        curtain.style.transform = '';
+        curtain.style.transition = 'none';
+        curtain.style.background = '#ffffff';
+        fastJumpToGallery();
+    }
+
+    function completeCurtain() {
+        if (CState !== 'animating') return;
+        CState = 'done';
+        curtainTimer = null;
+        curtain.style.display = 'none';
+        curtain.style.transform = '';
+        curtain.style.transition = 'none';
+        curtain.style.background = '#ffffff';
+        fastJumpToGallery();
+    }
+
+    function startCurtain() {
+        if (CState !== 'idle') return;
+        CState = 'animating';
+
+        // Phase 1: 白色从底部升起覆盖全屏（~1s）
+        curtain.style.display = 'block';
+        curtain.style.transition = 'none';
+        curtain.style.transform = 'translateY(100vh)';
+        curtain.style.background = '#ffffff';
+        requestAnimationFrame(function () {
+            curtain.style.transition = 'transform 1s cubic-bezier(0.4, 0, 0.2, 1)';
+            curtain.style.transform = 'translateY(0)';
+        });
+
+        // Phase 2: 幕布继续上升 + 渐变消散，同时幕后滚动
+        curtainTimer = setTimeout(function () {
+            // 幕后同步滚动到 gallery
+            var g = document.querySelector('.gallery-wrapper');
+            if (g) {
+                _internalScroll = true;
+            window.scrollTo({ top: g.offsetTop });
+            _internalScroll = false;
+            }
+            // 幕布改为渐变继续上升
+            curtain.style.background = 'linear-gradient(to bottom, transparent 0%, white 20%, white 80%, transparent 100%)';
+            curtain.style.transition = 'transform 1.3s ease-in';
+            curtain.style.transform = 'translateY(-100vh)';
+        }, 1000);
+
+        // 完成
+        curtainTimer = setTimeout(completeCurtain, 2300);
+    }
+
+    // 桌面端：wheel 事件拦截第一次滚动
+    window.addEventListener('wheel', function (e) {
+        if (CState === 'done') return;
+        if (CState === 'animating') {
+            abortCurtain();
+            return;
+        }
+        // 仅拦截向下滚动 + hero 在视口
+        if (e.deltaY > 0 && isHeroInView()) {
+            e.preventDefault();
+            startCurtain();
+        }
+    }, { passive: false });
+
+    // 移动端触摸
+    var touchStartY = 0;
+    window.addEventListener('touchstart', function (e) {
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+        if (CState === 'done') return;
+        if (CState === 'animating') {
+            abortCurtain();
+            return;
+        }
+        var dy = touchStartY - e.touches[0].clientY;
+        if (dy > 20 && isHeroInView()) {
+            e.preventDefault();
+            startCurtain();
+        }
+    }, { passive: false });
+
+    // 滚动事件：动画期间被触发则中止
+    window.addEventListener('scroll', function () {
+        if (CState === 'animating' && !_internalScroll) {
+            abortCurtain();
+        }
+    }, { passive: true });
 
 })();
