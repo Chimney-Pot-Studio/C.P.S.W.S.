@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="93mm"
+   height="77mm"
+   viewBox="0 0 93 77"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="logot.svg"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.0093364"
+     inkscape:cx="396.79535"
+     inkscape:cy="561.25984"
+     inkscape:window-width="2256"
+     inkscape:window-height="1410"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <defs
+     id="defs1">
+    <rect
+       x="160.35414"
+       y="403.01392"
+       width="589.62073"
+       height="412.23785"
+       id="rect9" />
+  </defs>
+  <g
+     id="layer1"
+     transform="translate(-60.286367,-117.95627)">
+    <path
+       d="M 100.67454,192.82635 H 62.676176 v -72.0434 H 71.9781 v 63.8112 h 28.69644 z"
+       id="text12"
+       style="font-size:95.2517px;font-family:'Microsoft YaHei';-inkscape-font-specification:'Microsoft YaHei';fill:#ffffff;stroke:#ffffff;stroke-width:4.029"
+       transform="scale(1.0024696,0.99753648)"
+       aria-label="L" />
+    <path
+       d="m 149.27708,141.38672 -20.37121,51.43963 h -9.2089 l -19.34801,-51.43963 h 9.95306 l 12.5576,36.7426 q 1.53482,4.41841 1.81388,7.39502 h 0.23254 q 0.4651,-3.9068 1.62784,-7.20899 l 13.16222,-36.92863 z"
+       id="text13"
+       style="font-size:95.2517px;font-family:'Microsoft YaHei';-inkscape-font-specification:'Microsoft YaHei';fill:#ffffff;stroke:#ffffff;stroke-width:4.029"
+       transform="scale(1.0024696,0.99753648)"
+       aria-label="v" />
+    <text
+       xml:space="preserve"
+       transform="scale(0.26458333)"
+       id="text9"
+       style="font-size:24px;font-family:'Microsoft YaHei';-inkscape-font-specification:'Microsoft YaHei';writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect9);fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:15.2277;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+  </g>
+</svg>
