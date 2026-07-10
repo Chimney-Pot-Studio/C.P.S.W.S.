@@ -225,44 +225,44 @@
     }
 
     init();
-
-    /* ==========================================================
-       欢迎页切出幕布
-       三阶段：
-       ① 滚动 hero 时：白从底部升起覆盖 welcome
-       ② hero 刚滚完：全白定格
-       ③ gallery 滚动：白从顶部撤退，gallery 接上
-       ========================================================== */
-    var heroOverlay = document.querySelector('.hero-overlay');
-
-    function updateCurtain() {
-        var heroSection = document.querySelector('.hero');
-        var heroH   = heroSection.offsetHeight;
-        var scrolled = window.scrollY;
-        var windowH  = window.innerHeight;
-
-        // ── 阶段一：白从底部升起（top 缩进减少，白从下往上出现） ──
-        if (scrolled < heroH) {
-            var p = scrolled / heroH;
-            // rise: 100vh=全隐 → 0vh=全显（白升起后覆盖整个视口）
-            var rise = (1 - p) * 100;
-            heroOverlay.style.clipPath = 'inset(' + rise + 'vh 0 0 0)';
-            return;
-        }
-
-        // ── 阶段二：hero 刚滚完，全白覆盖 ──
-        var extra = scrolled - heroH;
-        if (extra < 80) {
-            heroOverlay.style.clipPath = 'inset(0vh 0 0 0)';
-            return;
-        }
-
-        // ── 阶段三：白撤退（bottom 缩进增加，白从底部缩回消失） ──
-        var retreatP = Math.min(1, (extra - 80) / windowH);
-        heroOverlay.style.clipPath = 'inset(0 0 ' + (retreatP * 100) + 'vh 0)';
-    }
-
-    window.addEventListener('scroll', updateCurtain, { passive: true });
-    setTimeout(updateCurtain, 50);
+// 
+//     /* ==========================================================
+//        欢迎页切出幕布
+//        三阶段：
+//        ① 滚动 hero 时：白从底部升起覆盖 welcome
+//        ② hero 刚滚完：全白定格
+//        ③ gallery 滚动：白从顶部撤退，gallery 接上
+//        ========================================================== */
+//     var heroOverlay = document.querySelector('.hero-overlay');
+// 
+//     function updateCurtain() {
+//         var heroSection = document.querySelector('.hero');
+//         var heroH   = heroSection.offsetHeight;
+//         var scrolled = window.scrollY;
+//         var windowH  = window.innerHeight;
+// 
+//         // ── 阶段一：白从底部升起（top 缩进减少，白从下往上出现） ──
+//         if (scrolled < heroH) {
+//             var p = scrolled / heroH;
+//             // rise: 100vh=全隐 → 0vh=全显（白升起后覆盖整个视口）
+//             var rise = (1 - p) * 100;
+//             heroOverlay.style.clipPath = 'inset(' + rise + 'vh 0 0 0)';
+//             return;
+//         }
+// 
+//         // ── 阶段二：hero 刚滚完，全白覆盖 ──
+//         var extra = scrolled - heroH;
+//         if (extra < 80) {
+//             heroOverlay.style.clipPath = 'inset(0vh 0 0 0)';
+//             return;
+//         }
+// 
+//         // ── 阶段三：白撤退（bottom 缩进增加，白从底部缩回消失） ──
+//         var retreatP = Math.min(1, (extra - 80) / windowH);
+//         heroOverlay.style.clipPath = 'inset(0 0 ' + (retreatP * 100) + 'vh 0)';
+//     }
+// 
+//     window.addEventListener('scroll', updateCurtain, { passive: true });
+//     setTimeout(updateCurtain, 50);
 
 })();
