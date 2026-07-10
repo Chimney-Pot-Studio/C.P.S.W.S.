@@ -239,69 +239,56 @@
        - B 值：底部边距，0 = 覆盖到底，100vh = 完全隐藏
        ========================================================== */
     /* ==========================================================
-       欢迎页切出幕布（白色渐变覆盖 + 撤退效果）
+       欢迎页切出幕布（平滑动画版）
        ==========================================================
-       三阶段（纯 opacity + translateY，可靠无 clip-path 兼容问题）：
+       三阶段：
+       ① 滚动 hero 时：白从底部升起覆盖 welcome
+       ② hero 刚滚出：全白定格
+       ③ 滚动 gallery 时：白从顶部撤退，gallery 紧跟出现
 
-       ① 滚动 hero 时：白从底部升起，opacity 0→1，translateY 100%→0%
-       ② hero 刚滚出：全白定格，opacity=1，translateY=0
-       ③ 滚动 gallery 时：白从顶部撤退，opacity 1→0，translateY 0→-100%
+       动画原理：JS 只更新 CSS 变量 --curtain-y，
+       CSS transition 控制平滑过渡（不再是一跳一跳的）
        ========================================================== */
-    var curtain    = document.querySelector('.hero-curtain');
-    var tickingCur = false;
+    var curtain = document.querySelector('.hero-curtain');
 
     function updateCurtain() {
         var heroSection = document.querySelector('.hero');
-        var heroBottom  = heroSection.getBoundingClientRect().bottom;  // hero底部距视口顶部
-        var heroH       = heroSection.offsetHeight;                     // hero总高度（px）
+        var heroH       = heroSection.offsetHeight;   // hero 总高（≈ windowH）
+        var scrolled    = window.scrollY;             // 页面已滚动高度（px）
         var windowH     = window.innerHeight;
 
         // ── 阶段一：白幕上升，覆盖 hero ──
-        if (heroBottom > 0 && heroBottom <= windowH) {
-            // heroBottom: windowH → 0，白覆盖率 0% → 100%
-            var p = 1 - (heroBottom / windowH);   // 0=刚出现，1=完全覆盖
-            curtain.style.opacity    = p;
-            curtain.style.transform   = 'translateY(' + ((1 - p) * 100) + '%)';
+        if (scrolled < heroH) {
+            // scrolled: 0 → heroH，白从底部升起
+            // p = scrolled/heroH: 0=未滚，1=hero完全滚出
+            var p = scrolled / heroH;   // 0~1
+            // Y: 100%（完全在下方）→ 0%（铺满视口）
+            curtain.style.setProperty('--curtain-y', ((1 - p) * 100) + '%');
+            curtain.style.opacity = p;
             return;
         }
 
-        // ── 阶段二：hero 刚完全滚出，白全白定格 ──
-        if (heroBottom <= 0) {
-            var scrolled = Math.abs(heroBottom);   // hero已滚出视口的高度（px）
+        // ── 阶段二：hero 刚滚出视口，白全白定格 ──
+        var extra = scrolled - heroH;   // 超出 hero 的滚动量
 
-            // hero 未完全滚出时（刚过临界点），保持全白
-            if (scrolled < heroH) {
-                curtain.style.opacity  = 1;
-                curtain.style.transform = 'translateY(0)';
-                return;
-            }
-
-            // ── 阶段三：gallery 滚动，白从顶部撤退 ──
-            // extra = 超出 hero 高度的部分（= gallery 滚动量）
-            var extra     = scrolled - heroH;
-            // gallery 可滚动距离 ≈ windowH（大约一屏）
-            var retreatP  = Math.min(1, extra / windowH);  // 0→1，白撤退
-            curtain.style.opacity   = 1 - retreatP;
-            curtain.style.transform = 'translateY(' + (-retreatP * 100) + '%)';
+        if (extra < windowH * 0.3) {     // hero 刚滚出后的一小段（约0.3屏），保持全白
+            curtain.style.setProperty('--curtain-y', '0%');
+            curtain.style.opacity = 1;
             return;
         }
 
-        // hero 未开始离开，白幕隐藏
-        curtain.style.opacity   = 0;
-        curtain.style.transform = 'translateY(100%)';
+        // ── 阶段三：白从顶部撤退 ──
+        // extra 从 windowH*0.3 开始撤退，持续约 windowH（gallery 一屏）
+        var retreatStart = windowH * 0.3;
+        var retreatRange = windowH;     // 撤退全程约一屏滚动量
+        var retreatP = Math.min(1, (extra - retreatStart) / retreatRange);
+        // Y: 0% → -100%（白向上移动，白色区域在视口中逐渐上移）
+        curtain.style.setProperty('--curtain-y', (-retreatP * 100) + '%');
+        curtain.style.opacity = 1 - retreatP;
     }
 
-    function handleCurtainScroll() {
-        if (!tickingCur) {
-            window.requestAnimationFrame(function () {
-                updateCurtain();
-                tickingCur = false;
-            });
-            tickingCur = true;
-        }
-    }
-
-    window.addEventListener('scroll', handleCurtainScroll, { passive: true });
+    // 用原生 scroll 事件（不用 rAF 节流，让 transition 自己平滑）
+    window.addEventListener('scroll', updateCurtain, { passive: true });
     setTimeout(updateCurtain, 50);
 
 })();
