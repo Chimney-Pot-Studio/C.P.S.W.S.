@@ -261,20 +261,18 @@
     }
 
     function fastJumpToGallery() {
-        _internalScroll = true;
+        // 先跳转，再解锁滚动
         var g = document.querySelector('.gallery-wrapper');
         if (g) {
             window.scrollTo({ top: g.offsetTop });
         }
-        // 恢复用户原本的滚动位置（当 overflow:hidden 时设置无效，退出 hidden 后生效）
-        var savedY = window._savedScrollY;
-        setTimeout(function () {
-            document.body.style.overflow = '';
-            if (savedY !== undefined) {
-                window.scrollTo({ top: savedY });
-            }
-        }, 50);
-        _internalScroll = false;
+
+        // 恢复滚动（解锁）
+        document.documentElement.style.overflow = '';
+        document.documentElement.style.height = '';
+        document.body.style.overflow = '';
+        document.body.style.height = '';
+        _wheelLocked = false;
     }
 
     function abortCurtain() {
@@ -306,9 +304,6 @@
         if (CState !== 'idle') return;
         CState = 'animating';
 
-        // 物理锁死页面滚动，防止Chrome忽略preventDefault
-        document.body.style.overflow = 'hidden';
-
         // Phase 1: 白色从底部升起覆盖全屏
         curtain.style.display = 'block';
         curtain.style.transition = 'none';
@@ -336,11 +331,22 @@
         curtainTimer = setTimeout(completeCurtain, 6000);
     }
 
-    // 桌面端：wheel 向下 → 启动幕布（overflow 由 startCurtain 控制）
+    // 监听 wheel 事件：在 hero 区域向下滚动 → 立即锁死 + 启动幕布
+    // 注意：必须在 overflow:hidden 之前设置 passive:false，否则 Chrome 仍会滚动
+    var _wheelLocked = false;
     window.addEventListener('wheel', function (e) {
         if (CState !== 'idle') return;
         if (e.deltaY > 0 && isHeroInView()) {
-            window._savedScrollY = window.scrollY;
+            // 立即锁死滚动（在动画开始之前）
+            if (!_wheelLocked) {
+                _wheelLocked = true;
+                document.documentElement.style.overflow = 'hidden';
+                document.documentElement.style.height = '100%';
+                document.body.style.overflow = 'hidden';
+                document.body.style.height = '100%';
+                window._savedScrollY = window.scrollY;
+                window.scrollTo(0, 0); // 立即归零，防止惯性滚动
+            }
             startCurtain();
         }
     }, { passive: true });
