@@ -238,40 +238,82 @@
        clip-path: inset(T R B L)
        - B 值：底部边距，0 = 覆盖到底，100vh = 完全隐藏
        ========================================================== */
-    var curtain = document.querySelector('.hero-curtain');
+    /* ==========================================================
+       欢迎页切出幕布（白色渐变覆盖 + 撤退效果）
+       ==========================================================
+       三阶段：
+       ① 滚动 hero 时：白色从底部升起，完全覆盖 hero
+       ② hero 刚滚出时：全白定格
+       ③ 继续滚动 gallery：白色从顶部撤退，gallery 紧跟出现在白下方
+
+       clip-path: inset(T R B L)
+       B = 底部隐藏高度（vh），越大白越少
+       T = 顶部隐藏高度（vh），越大白越少
+       ========================================================== */
+    var curtain    = document.querySelector('.hero-curtain');
+    var tickingCur = false;
 
     function updateCurtain() {
-        var heroSection = document.querySelector('.hero');
-        var heroBottom  = heroSection.getBoundingClientRect().bottom;  // hero 底部距视口顶部的距离
-        var windowH     = window.innerHeight;
+        var heroSection    = document.querySelector('.hero');
+        var heroH          = heroSection.offsetHeight;
+        var heroBottom     = heroSection.getBoundingClientRect().bottom;
+        var windowH        = window.innerHeight;
+        var galleryWrapper = document.querySelector('.gallery-wrapper');
+        var galleryH       = galleryWrapper ? galleryWrapper.offsetHeight : 0;
 
-        // hero 还没完全滚出视口时，幕布随滚动逐渐升起
-        if (heroBottom > 0 && heroBottom <= windowH) {
-            // 进度：hero 底部从 windowH → 0 的过程（0=刚出现, 1=完全覆盖）
-            var progress = 1 - (heroBottom / windowH);
-            progress = Math.max(0, Math.min(1, progress));
-
-            // B = 剩余未覆盖的高度，progress=1 → B=0（完全覆盖）
-            var coverBottom = (1 - progress) * 100;  // 单位：vh
-            curtain.style.clipPath = 'inset(' + coverBottom + 'vh 0 0 0)';
-        }
-        // hero 完全滚出视口，幕布完全覆盖（纯白）
-        else if (heroBottom <= 0) {
-            curtain.style.clipPath = 'inset(0 0 0 0)';
-        }
-        // hero 未开始进入，幕布隐藏
-        else {
+        // hero 还未开始离开视口，白幕完全隐藏
+        if (heroBottom > windowH) {
             curtain.style.clipPath = 'inset(100% 0 0 0)';
+            return;
+        }
+
+        // ── 阶段一：白幕上升，完全覆盖 hero ──
+        if (heroBottom > 0 && heroBottom <= windowH) {
+            // heroBottom: windowH → 0，白幕覆盖率 0% → 100%
+            var coverProgress = 1 - (heroBottom / windowH);   // 0=刚出现，1=盖满
+            // B: 100vh（不可见）→ 0vh（完全覆盖）
+            var B = (1 - coverProgress) * 100;
+            curtain.style.clipPath = 'inset(' + B + 'vh 0 0 0)';
+            return;
+        }
+
+        // ── 阶段二：hero 刚完全滚出视口，白幕全白定格 ──
+        if (heroBottom <= 0) {
+            // 计算 hero 已被滚出多少
+            var heroScrolled = Math.abs(heroBottom);
+
+            // hero 总共可滚动距离 ≈ heroH（100vh）
+            // 在 hero 完全滚出后，白幕全白
+            if (heroScrolled < heroH) {
+                curtain.style.clipPath = 'inset(0 0 0 0)';   // 全白
+                return;
+            }
+
+            // ── 阶段三：白幕从顶部撤退，gallery 紧跟出现 ──
+            // heroScrolled 超出 heroH 的部分 = gallery 滚动量
+            var extraScrolled = heroScrolled - heroH;
+            // gallery 可滚动距离 ≈ galleryH - windowH（300vh - 100vh = 200vh）
+            var galleryScrollable = Math.max(1, galleryH - windowH);
+            // 白幕撤退进度：0 → 1（完全撤退）
+            var retreatProgress = Math.min(1, extraScrolled / galleryScrollable);
+            // T: 0 → 100vh，白从顶部消失
+            var T = retreatProgress * 100;
+            curtain.style.clipPath = 'inset(' + T + 'vh 0 0 0)';
         }
     }
 
     function handleCurtainScroll() {
-        window.requestAnimationFrame(function () {
-            updateCurtain();
-        });
+        if (!tickingCur) {
+            window.requestAnimationFrame(function () {
+                updateCurtain();
+                tickingCur = false;
+            });
+            tickingCur = true;
+        }
     }
 
-    // 在 init() 中追加幕布事件监听
     window.addEventListener('scroll', handleCurtainScroll, { passive: true });
+    // 初始执行一次
+    setTimeout(updateCurtain, 50);
 
 })();
