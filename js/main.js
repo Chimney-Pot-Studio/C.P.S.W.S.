@@ -282,6 +282,7 @@
         if (curtainTimer) clearTimeout(curtainTimer);
         curtainTimer = null;
         curtain.style.display = 'none';
+        curtain.style.opacity = '1';
         curtain.style.transform = '';
         curtain.style.transition = 'none';
         curtain.style.background = '#ffffff';
@@ -293,6 +294,7 @@
         CState = 'done';
         curtainTimer = null;
         curtain.style.display = 'none';
+        curtain.style.opacity = '1';
         curtain.style.transform = '';
         curtain.style.transition = 'none';
         curtain.style.background = '#ffffff';
@@ -309,26 +311,32 @@
         curtain.style.transition = 'none';
         curtain.style.transform = 'translateY(100vh)';
         curtain.style.background = '#ffffff';
+        curtain.style.opacity = '1';
         requestAnimationFrame(function () {
             curtain.style.transition = 'transform 1.5s cubic-bezier(0.4, 0, 0.2, 1)';
             curtain.style.transform = 'translateY(0)';
         });
 
-        // Phase 2: 暂停全白 1.5s，然后渐变消散 + 幕后滚动
+        // Phase 2: 升起完成后，解锁并跳到 gallery，白幕淡出
         curtainTimer = setTimeout(function () {
+            // 先解锁才能滚动
+            document.documentElement.style.overflow = '';
+            document.documentElement.style.height = '';
+            document.body.style.overflow = '';
+            document.body.style.height = '';
+            _wheelLocked = false;
+            // 滚动到 gallery（此时已解锁，白色仍覆盖全屏）
             var g = document.querySelector('.gallery-wrapper');
             if (g) {
-                _internalScroll = true;
                 window.scrollTo({ top: g.offsetTop });
-                _internalScroll = false;
             }
-            curtain.style.background = 'linear-gradient(to bottom, transparent 0%, white 25%, white 75%, transparent 100%)';
-            curtain.style.transition = 'transform 2.5s ease-out';
-            curtain.style.transform = 'translateY(-100vh)';
-        }, 3000); // 1.5s rise + 1.5s full-white pause
+            // 白幕整体淡出，露出 gallery
+            curtain.style.transition = 'opacity 1.5s ease-out';
+            curtain.style.opacity = '0';
+        }, 1500);
 
         // 完成
-        curtainTimer = setTimeout(completeCurtain, 6000);
+        curtainTimer = setTimeout(completeCurtain, 3500);
     }
 
     // 监听 wheel 事件：在 hero 区域向下滚动 → 立即锁死 + 启动幕布
