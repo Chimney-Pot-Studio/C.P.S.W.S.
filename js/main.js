@@ -326,13 +326,10 @@
         curtainTimer = setTimeout(completeCurtain, 2300);
     }
 
-    // 桌面端：wheel 向下 → 立即锁死 body 滚动 + 启动幕布（只触发一次）
+    // 桌面端：wheel 向下 → 启动幕布（overflow 由 startCurtain 控制）
     window.addEventListener('wheel', function (e) {
         if (CState !== 'idle') return;
         if (e.deltaY > 0 && isHeroInView()) {
-            // 立即锁死页面（防止 Chrome 惯性滚动冲掉动画）
-            document.body.style.overflow = 'hidden';
-            // 同时记录当前 scroll 位置，动画结束后恢复
             window._savedScrollY = window.scrollY;
             startCurtain();
         }
@@ -348,6 +345,7 @@
         var dy = touchStartY - e.touches[0].clientY;
         if (dy > 20 && isHeroInView()) {
             e.preventDefault();
+            window._savedScrollY = window.scrollY;
             startCurtain();
         }
     }, { passive: false });
