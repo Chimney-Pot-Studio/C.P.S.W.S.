@@ -236,8 +236,20 @@
        ③ 幕布背后同步滚动到 gallery
        ④ 中途任何滚动 → 停止动画，直接跳转 gallery
        ========================================================== */
+    // 确保 curtain 元素存在（HTML 可能未加载或被缓存）
     var curtain = document.getElementById('curtain');
-    if (!curtain) { console.error('[curtain] element #curtain not found in DOM'); }
+    if (!curtain) {
+        curtain = document.createElement('div');
+        curtain.id = 'curtain';
+        document.body.appendChild(curtain);
+    }
+    // 确保 curtain 样式存在（CSS 可能未加载或被缓存）
+    if (!document.getElementById('curtain-style')) {
+        var cs = document.createElement('style');
+        cs.id = 'curtain-style';
+        cs.textContent = '#curtain{position:fixed;left:0;top:0;width:100vw;height:100vh;background:#fff;z-index:999999;pointer-events:none;display:none;will-change:transform;}';
+        document.head.appendChild(cs);
+    }
     var CState = 'idle'; // idle | animating | done
     var curtainTimer = null;
     var _internalScroll = false; // 防止程序 scrollTo 误触发 abort
