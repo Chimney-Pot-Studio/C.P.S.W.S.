@@ -60,6 +60,7 @@ body {
 .hero-overlay {
     position: relative;                   /* 作用:作为 Logo 和文字内容层的定位容器 */
     z-index: 1;                            /* 作用:确保内容层在背景图上方 */
+    height: 100%;
     display: flex;                         /* 作用:让 Logo、标题、说明文字纵向排布 */
     flex-direction: column;               /* 作用:上下排列 */
     align-items: center;                  /* 可填值:center / flex-start / flex-end;作用:让内容整体居中 */
