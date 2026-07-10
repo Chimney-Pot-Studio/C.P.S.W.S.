@@ -210,7 +210,24 @@ body {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(10px); }   /* 只有 Y 轴移动，不带旋转 */
 }
-}
+
+/* 欢迎页切出幕布：白色从下往上渐变覆盖 */
+.hero-curtain {
+    position: fixed;                        /* 固定在视口，不随页面滚动 */
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(
+        to top,                              /* ★ 渐变方向：下→上 */
+        rgba(255,255,255,1)   0%,            /* 底部：纯白 */
+        rgba(255,255,255,0.8) 40%,            /* 中间：80%白 */
+        rgba(255,255,255,0)   100%            /* 顶部：完全透明 */
+    );
+    pointer-events: none;                   /* 不阻挡点击 */
+    z-index: 9999;                          /* ★ 层级：确保盖在最上面，可调 */
+    clip-path: inset(100% 0 0 0);          /* 初始完全隐藏（藏在视口下方） */
+    transition: clip-path 0s linear;         /* JS 控制，无需过渡 */
 }
 
 /* ============================================================
