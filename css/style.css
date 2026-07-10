@@ -41,7 +41,7 @@ body {
     text-align: center;                   /* 作用:让文字居中 */
     padding: 0 20px;                      /* 可填值:上下左右留白;作用:避免内容贴边 */
     position: relative;                   /* 作用:给内部绝对定位元素提供参考点 */
-    /* overflow: hidden;  移除：干扰 fixed 定位，改用 clip 方案 */
+    overflow: hidden;                     /* 作用:隐藏溢出的内容 */
 }
 
 .hero-bg {
@@ -60,7 +60,6 @@ body {
 .hero-overlay {
     position: relative;                   /* 作用:作为 Logo 和文字内容层的定位容器 */
     z-index: 1;                            /* 作用:确保内容层在背景图上方 */
-    height: 100%;  /*撑满父级，所有子元素绝对定位需显式高度*/
     display: flex;                         /* 作用:让 Logo、标题、说明文字纵向排布 */
     flex-direction: column;               /* 作用:上下排列 */
     align-items: center;                  /* 可填值:center / flex-start / flex-end;作用:让内容整体居中 */
@@ -211,24 +210,8 @@ body {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(10px); }   /* 只有 Y 轴移动，不带旋转 */
 }
-
-/* 欢迎页切出幕布：用 overlay::after 伪元素，白从下往上渐变覆盖 */
-.hero-overlay::after {
-    content: "";
-    position: absolute;
-    /* 撑满 overlay（左=0→右=100%，用 vh 控制高度覆盖视口） */
-    width: 100%;
-    height: 100vh;
-    left: 0;
-    bottom: 0;
-    background: #ffffff;
-    pointer-events: none;
-    z-index: 2;
-    /* 初始：top隐藏 100vh 即完全不可见 */
-    clip-path: inset(100vh 0 0 0);
 }
-
-/* 撤退时（阶段三）：JS 覆盖 clip-path: inset(0 0 N 0)，从底部缩进 */
+}
 
 /* ============================================================
    区域二:滚动翻页区域(Gallery Section)
