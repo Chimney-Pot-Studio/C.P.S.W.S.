@@ -244,7 +244,8 @@
     function isHeroInView() {
         var h = document.querySelector('.hero');
         var r = h.getBoundingClientRect();
-        return r.top < 100 && r.bottom > 0 && r.top >= -50;
+        console.log('[curtain] hero bounds:', r.top, r.bottom);
+        return r.top < 50 && r.bottom > window.innerHeight * 0.5;
     }
 
     function fastJumpToGallery() {
@@ -320,6 +321,7 @@
             return;
         }
         // 仅拦截向下滚动 + hero 在视口
+        console.log('[curtain] wheel deltaY:', e.deltaY, 'inView:', isHeroInView());
         if (e.deltaY > 0 && isHeroInView()) {
             e.preventDefault();
             startCurtain();
