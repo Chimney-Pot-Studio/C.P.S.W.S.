@@ -160,13 +160,14 @@ body {
    ============================================================ */
 .scroll-hint {
     position: absolute;
-    bottom: 80px;                         /* ★ 往下移，远离 logo */
+    bottom: 80px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
+    padding-top: 300px;                /* ★ 往下推整个内容（替代 margin-top） */
     color: rgba(255, 255, 255, 0.9);     /* ★ 提示文字颜色,可替换 */
     font-size: 0.9rem;
 }
@@ -177,7 +178,6 @@ body {
     height: 28px;
     border-left: 2px solid #d1d1d1;        /* ★ 箭头颜色,可替换 */
     border-bottom: 2px solid #cecece;      /* ★ 箭头颜色,可替换 */
-    margin-top: 20px;                      /* ★ 箭头在容器内再往下移 */
     animation: bounceArrow 2s infinite;
 }
 
