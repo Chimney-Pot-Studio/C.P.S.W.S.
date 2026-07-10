@@ -212,21 +212,22 @@ body {
 }
 
 /* 欢迎页切出幕布：白色从下往上渐变覆盖 */
+/* ★ 放在 body 直系子元素，position:fixed 不受 hero stacking context 影响 */
 .hero-curtain {
-    position: fixed;                        /* 固定在视口 */
+    position: fixed;                        /* 固定视口，独立于 hero */
     left: 0;
-    bottom: 0;                              /* ★ 对齐底部，渐变往上铺 */
+    top: 0;
     width: 100vw;
     height: 100vh;
     background: linear-gradient(
-        to top,                              /* ★ 底部纯白 → 顶部透明 */
+        to bottom,                           /* ★ 白在上（遮 welcome），透明在下（露 gallery） */
         rgba(255,255,255,1)    0%,
-        rgba(255,255,255,0.8)  30%,
-        rgba(255,255,255,0)    60%
+        rgba(255,255,255,0.9)  45%,
+        rgba(255,255,255,0)    65%
     );
     pointer-events: none;
-    z-index: 9999;
-    /* 初始：完全不可见（藏在底部） */
+    z-index: 99999;                         /* ★ 极高，确保在所有层之上 */
+    /* 初始藏在视口下方（translateY 相对于自身 100vh） */
     opacity: 0;
     transform: translateY(100%);
 }
