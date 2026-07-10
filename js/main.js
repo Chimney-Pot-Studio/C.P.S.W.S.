@@ -246,7 +246,7 @@
         if (scrolled < heroH) {
             var p = scrolled / heroH;
             curtain.style.opacity   = p;
-            curtain.style.transform = 'translateY(' + ((1 - p) * 100) + '%)';
+            curtain.style.transform = 'translateY(' + ((1 - p) * 100) + '%) translateZ(0)';
             return;
         }
 
@@ -254,14 +254,14 @@
         var extra = scrolled - heroH;
         if (extra < 80) {
             curtain.style.opacity   = 1;
-            curtain.style.transform = 'translateY(0)';
+            curtain.style.transform = 'translateY(0) translateZ(0)';
             return;
         }
 
         // ── 阶段三：白撤退，约一屏内完全消失 ──
         var retreatP = Math.min(1, (extra - 80) / windowH);
         curtain.style.opacity   = 1 - retreatP;
-        curtain.style.transform = 'translateY(' + (-retreatP * 100) + '%)';
+        curtain.style.transform = 'translateY(' + (-retreatP * 100) + '%) translateZ(0)';
     }
 
     window.addEventListener('scroll', updateCurtain, { passive: true });

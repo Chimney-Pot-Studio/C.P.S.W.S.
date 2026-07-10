@@ -212,24 +212,26 @@ body {
 }
 
 /* 欢迎页切出幕布：白色从下往上渐变覆盖 */
-/* ★ 放在 body 直系子元素，position:fixed 不受 hero stacking context 影响 */
+/* ★ 放在 body 最末尾，保证在任何层之上 */
 .hero-curtain {
-    position: fixed;                        /* 固定视口，独立于 hero */
+    position: fixed;                        /* 固定视口 */
     left: 0;
-    top: 0;
+    bottom: 0;                              /* ★ 锚定底部，白从下往上 */
     width: 100vw;
     height: 100vh;
     background: linear-gradient(
-        to bottom,                           /* ★ 白在上（遮 welcome），透明在下（露 gallery） */
+        to top,                              /* ★ 底部白→顶部透明 */
         rgba(255,255,255,1)    0%,
-        rgba(255,255,255,0.9)  45%,
-        rgba(255,255,255,0)    65%
+        rgba(255,255,255,0.9)  40%,
+        rgba(255,255,255,0)    60%
     );
     pointer-events: none;
-    z-index: 99999;                         /* ★ 极高，确保在所有层之上 */
-    /* 初始藏在视口下方（translateY 相对于自身 100vh） */
+    z-index: 99999;
+    /* 强制独立 GPU 层，确保 fixed 定位不受其他层干扰 */
+    transform: translateY(100%) translateZ(0);
+    will-change: transform, opacity;
+    /* 初始隐藏 */
     opacity: 0;
-    transform: translateY(100%);
 }
 
 /* ============================================================
