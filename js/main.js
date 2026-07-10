@@ -309,33 +309,31 @@
         // 物理锁死页面滚动，防止Chrome忽略preventDefault
         document.body.style.overflow = 'hidden';
 
-        // Phase 1: 白色从底部升起覆盖全屏（~1s）
+        // Phase 1: 白色从底部升起覆盖全屏
         curtain.style.display = 'block';
         curtain.style.transition = 'none';
         curtain.style.transform = 'translateY(100vh)';
         curtain.style.background = '#ffffff';
         requestAnimationFrame(function () {
-            curtain.style.transition = 'transform 1s cubic-bezier(0.4, 0, 0.2, 1)';
+            curtain.style.transition = 'transform 1.5s cubic-bezier(0.4, 0, 0.2, 1)';
             curtain.style.transform = 'translateY(0)';
         });
 
-        // Phase 2: 幕布继续上升 + 渐变消散，同时幕后滚动
+        // Phase 2: 暂停全白 1.5s，然后渐变消散 + 幕后滚动
         curtainTimer = setTimeout(function () {
-            // 幕后同步滚动到 gallery
             var g = document.querySelector('.gallery-wrapper');
             if (g) {
                 _internalScroll = true;
-            window.scrollTo({ top: g.offsetTop });
-            _internalScroll = false;
+                window.scrollTo({ top: g.offsetTop });
+                _internalScroll = false;
             }
-            // 幕布改为渐变继续上升
-            curtain.style.background = 'linear-gradient(to bottom, transparent 0%, white 20%, white 80%, transparent 100%)';
-            curtain.style.transition = 'transform 1.3s ease-in';
+            curtain.style.background = 'linear-gradient(to bottom, transparent 0%, white 25%, white 75%, transparent 100%)';
+            curtain.style.transition = 'transform 2.5s ease-out';
             curtain.style.transform = 'translateY(-100vh)';
-        }, 1000);
+        }, 3000); // 1.5s rise + 1.5s full-white pause
 
         // 完成
-        curtainTimer = setTimeout(completeCurtain, 2300);
+        curtainTimer = setTimeout(completeCurtain, 6000);
     }
 
     // 桌面端：wheel 向下 → 启动幕布（overflow 由 startCurtain 控制）
