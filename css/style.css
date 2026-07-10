@@ -60,6 +60,7 @@ body {
 .hero-overlay {
     position: relative;                   /* 作用:作为 Logo 和文字内容层的定位容器 */
     z-index: 1;                            /* 作用:确保内容层在背景图上方 */
+    height: 100%;  /*撑满父级，所有子元素绝对定位需显式高度*/
     display: flex;                         /* 作用:让 Logo、标题、说明文字纵向排布 */
     flex-direction: column;               /* 作用:上下排列 */
     align-items: center;                  /* 可填值:center / flex-start / flex-end;作用:让内容整体居中 */
@@ -215,12 +216,11 @@ body {
 .hero-overlay::after {
     content: "";
     position: absolute;
-    /* ★ 用固定视口尺寸（overlay 只有内容宽，100% 不对） */
-    width: 100vw;
+    /* 撑满 overlay（左=0→右=100%，用 vh 控制高度覆盖视口） */
+    width: 100%;
     height: 100vh;
-    left: 50%;
-    transform: translateX(-50%);          /* 相对视口居中 */
-    bottom: 0;                             /* 锚定底部 */
+    left: 0;
+    bottom: 0;
     background: linear-gradient(
         to top,
         rgba(255,255,255,1)    0%,
@@ -229,13 +229,8 @@ body {
     );
     pointer-events: none;
     z-index: 2;
-    /*
-     * 升起逻辑（阶段一）：
-     *   inset(100vh 0 0 0) = 完全藏在视口下方
-     *   inset(0 0 0 0)     = 完全升起，覆盖整个视口
-     * 用 vh 而非 % 确保是"视口高度"而非"元素高度"
-     */
-    clip-path: inset(calc(var(--curtain-rise, 100vh)) 0 0 0);
+    /* 初始：top隐藏 100vh 即完全不可见 */
+    clip-path: inset(100vh 0 0 0);
 }
 
 /* 撤退时（阶段三）：JS 覆盖 clip-path: inset(0 0 N 0)，从底部缩进 */
