@@ -245,8 +245,7 @@
     function isHeroInView() {
         var h = document.querySelector('.hero');
         var r = h.getBoundingClientRect();
-        console.log('[curtain] hero bounds:', r.top, r.bottom);
-        return r.top < 50 && r.bottom > window.innerHeight * 0.5;
+        return r.top < 100 && r.bottom > 0;
     }
 
     function fastJumpToGallery() {
@@ -255,6 +254,14 @@
         if (g) {
             window.scrollTo({ top: g.offsetTop });
         }
+        // 恢复用户原本的滚动位置（当 overflow:hidden 时设置无效，退出 hidden 后生效）
+        var savedY = window._savedScrollY;
+        setTimeout(function () {
+            document.body.style.overflow = '';
+            if (savedY !== undefined) {
+                window.scrollTo({ top: savedY });
+            }
+        }, 50);
         _internalScroll = false;
     }
 
@@ -287,6 +294,9 @@
         if (CState !== 'idle') return;
         CState = 'animating';
 
+        // 物理锁死页面滚动，防止Chrome忽略preventDefault
+        document.body.style.overflow = 'hidden';
+
         // Phase 1: 白色从底部升起覆盖全屏（~1s）
         curtain.style.display = 'block';
         curtain.style.transition = 'none';
@@ -316,32 +326,25 @@
         curtainTimer = setTimeout(completeCurtain, 2300);
     }
 
-    // 桌面端：wheel 事件拦截第一次滚动
+    // 桌面端：wheel 向下 → 立即锁死 body 滚动 + 启动幕布（只触发一次）
     window.addEventListener('wheel', function (e) {
-        if (CState === 'done') return;
-        if (CState === 'animating') {
-            abortCurtain();
-            return;
-        }
-        // 仅拦截向下滚动 + hero 在视口
-        console.log('[curtain] wheel deltaY:', e.deltaY, 'inView:', isHeroInView());
+        if (CState !== 'idle') return;
         if (e.deltaY > 0 && isHeroInView()) {
-            e.preventDefault();
+            // 立即锁死页面（防止 Chrome 惯性滚动冲掉动画）
+            document.body.style.overflow = 'hidden';
+            // 同时记录当前 scroll 位置，动画结束后恢复
+            window._savedScrollY = window.scrollY;
             startCurtain();
         }
-    }, { passive: false });
+    }, { passive: true });
 
-    // 移动端触摸
+    // 移动端：向下滑动 → 锁死页面 + 启动幕布（只触发一次）
     var touchStartY = 0;
     window.addEventListener('touchstart', function (e) {
         touchStartY = e.touches[0].clientY;
     }, { passive: true });
     window.addEventListener('touchmove', function (e) {
-        if (CState === 'done') return;
-        if (CState === 'animating') {
-            abortCurtain();
-            return;
-        }
+        if (CState !== 'idle') return;
         var dy = touchStartY - e.touches[0].clientY;
         if (dy > 20 && isHeroInView()) {
             e.preventDefault();
@@ -349,7 +352,7 @@
         }
     }, { passive: false });
 
-    // 滚动事件：动画期间被触发则中止
+    // scroll 事件：动画期间若有滚动（overflow hidden 失效时）则中止
     window.addEventListener('scroll', function () {
         if (CState === 'animating' && !_internalScroll) {
             abortCurtain();
