@@ -41,7 +41,7 @@ body {
     text-align: center;                   /* 作用:让文字居中 */
     padding: 0 20px;                      /* 可填值:上下左右留白;作用:避免内容贴边 */
     position: relative;                   /* 作用:给内部绝对定位元素提供参考点 */
-    overflow: hidden;                     /* 作用:隐藏溢出的内容 */
+    /* overflow: hidden;  移除：干扰 fixed 定位，改用 clip 方案 */
 }
 
 .hero-bg {
@@ -211,27 +211,23 @@ body {
     50% { transform: translateY(10px); }   /* 只有 Y 轴移动，不带旋转 */
 }
 
-/* 欢迎页切出幕布：白色从下往上渐变覆盖 */
-/* ★ 放在 body 最末尾，保证在任何层之上 */
+/* 欢迎页切出幕布：纯白从下往上覆盖 welcome */
 .hero-curtain {
-    position: fixed;                        /* 固定视口 */
+    position: fixed;
     left: 0;
-    bottom: 0;                              /* ★ 锚定底部，白从下往上 */
+    bottom: 0;                              /* 锚定底部，白往上铺 */
     width: 100vw;
     height: 100vh;
-    background: linear-gradient(
-        to top,                              /* ★ 底部白→顶部透明 */
-        rgba(255,255,255,1)    0%,
-        rgba(255,255,255,0.9)  40%,
-        rgba(255,255,255,0)    60%
-    );
+    background: #ffffff;
+    /* 底部留 5% 渐变，白→透明，让与 gallery 交界处柔和 */
+    mask-image: linear-gradient(to top, white 0%, white 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, white 0%, white 90%, transparent 100%);
     pointer-events: none;
     z-index: 99999;
-    /* 强制独立 GPU 层，确保 fixed 定位不受其他层干扰 */
+    /* 初始藏在视口下方 */
+    opacity: 0;
     transform: translateY(100%) translateZ(0);
     will-change: transform, opacity;
-    /* 初始隐藏 */
-    opacity: 0;
 }
 
 /* ============================================================
