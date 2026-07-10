@@ -241,65 +241,54 @@
     /* ==========================================================
        欢迎页切出幕布（白色渐变覆盖 + 撤退效果）
        ==========================================================
-       三阶段：
-       ① 滚动 hero 时：白色从底部升起，完全覆盖 hero
-       ② hero 刚滚出时：全白定格
-       ③ 继续滚动 gallery：白色从顶部撤退，gallery 紧跟出现在白下方
+       三阶段（纯 opacity + translateY，可靠无 clip-path 兼容问题）：
 
-       clip-path: inset(T R B L)
-       B = 底部隐藏高度（vh），越大白越少
-       T = 顶部隐藏高度（vh），越大白越少
+       ① 滚动 hero 时：白从底部升起，opacity 0→1，translateY 100%→0%
+       ② hero 刚滚出：全白定格，opacity=1，translateY=0
+       ③ 滚动 gallery 时：白从顶部撤退，opacity 1→0，translateY 0→-100%
        ========================================================== */
     var curtain    = document.querySelector('.hero-curtain');
     var tickingCur = false;
 
     function updateCurtain() {
-        var heroSection    = document.querySelector('.hero');
-        var heroH          = heroSection.offsetHeight;
-        var heroBottom     = heroSection.getBoundingClientRect().bottom;
-        var windowH        = window.innerHeight;
-        var galleryWrapper = document.querySelector('.gallery-wrapper');
-        var galleryH       = galleryWrapper ? galleryWrapper.offsetHeight : 0;
+        var heroSection = document.querySelector('.hero');
+        var heroBottom  = heroSection.getBoundingClientRect().bottom;  // hero底部距视口顶部
+        var heroH       = heroSection.offsetHeight;                     // hero总高度（px）
+        var windowH     = window.innerHeight;
 
-        // hero 还未开始离开视口，白幕完全隐藏
-        if (heroBottom > windowH) {
-            curtain.style.clipPath = 'inset(100% 0 0 0)';
-            return;
-        }
-
-        // ── 阶段一：白幕上升，完全覆盖 hero ──
+        // ── 阶段一：白幕上升，覆盖 hero ──
         if (heroBottom > 0 && heroBottom <= windowH) {
-            // heroBottom: windowH → 0，白幕覆盖率 0% → 100%
-            var coverProgress = 1 - (heroBottom / windowH);   // 0=刚出现，1=盖满
-            // B: 100vh（不可见）→ 0vh（完全覆盖）
-            var B = (1 - coverProgress) * 100;
-            curtain.style.clipPath = 'inset(' + B + 'vh 0 0 0)';
+            // heroBottom: windowH → 0，白覆盖率 0% → 100%
+            var p = 1 - (heroBottom / windowH);   // 0=刚出现，1=完全覆盖
+            curtain.style.opacity    = p;
+            curtain.style.transform   = 'translateY(' + ((1 - p) * 100) + '%)';
             return;
         }
 
-        // ── 阶段二：hero 刚完全滚出视口，白幕全白定格 ──
+        // ── 阶段二：hero 刚完全滚出，白全白定格 ──
         if (heroBottom <= 0) {
-            // 计算 hero 已被滚出多少
-            var heroScrolled = Math.abs(heroBottom);
+            var scrolled = Math.abs(heroBottom);   // hero已滚出视口的高度（px）
 
-            // hero 总共可滚动距离 ≈ heroH（100vh）
-            // 在 hero 完全滚出后，白幕全白
-            if (heroScrolled < heroH) {
-                curtain.style.clipPath = 'inset(0 0 0 0)';   // 全白
+            // hero 未完全滚出时（刚过临界点），保持全白
+            if (scrolled < heroH) {
+                curtain.style.opacity  = 1;
+                curtain.style.transform = 'translateY(0)';
                 return;
             }
 
-            // ── 阶段三：白幕从顶部撤退，gallery 紧跟出现 ──
-            // heroScrolled 超出 heroH 的部分 = gallery 滚动量
-            var extraScrolled = heroScrolled - heroH;
-            // gallery 可滚动距离 ≈ galleryH - windowH（300vh - 100vh = 200vh）
-            var galleryScrollable = Math.max(1, galleryH - windowH);
-            // 白幕撤退进度：0 → 1（完全撤退）
-            var retreatProgress = Math.min(1, extraScrolled / galleryScrollable);
-            // T: 0 → 100vh，白从顶部消失
-            var T = retreatProgress * 100;
-            curtain.style.clipPath = 'inset(' + T + 'vh 0 0 0)';
+            // ── 阶段三：gallery 滚动，白从顶部撤退 ──
+            // extra = 超出 hero 高度的部分（= gallery 滚动量）
+            var extra     = scrolled - heroH;
+            // gallery 可滚动距离 ≈ windowH（大约一屏）
+            var retreatP  = Math.min(1, extra / windowH);  // 0→1，白撤退
+            curtain.style.opacity   = 1 - retreatP;
+            curtain.style.transform = 'translateY(' + (-retreatP * 100) + '%)';
+            return;
         }
+
+        // hero 未开始离开，白幕隐藏
+        curtain.style.opacity   = 0;
+        curtain.style.transform = 'translateY(100%)';
     }
 
     function handleCurtainScroll() {
@@ -313,7 +302,6 @@
     }
 
     window.addEventListener('scroll', handleCurtainScroll, { passive: true });
-    // 初始执行一次
     setTimeout(updateCurtain, 50);
 
 })();
