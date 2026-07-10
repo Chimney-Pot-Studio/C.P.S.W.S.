@@ -227,67 +227,43 @@
     init();
 
     /* ==========================================================
-       欢迎页切出幕布（白色渐变覆盖效果）
-       ==========================================================
-       原理：
-       1. 幕布初始 clip-path: inset(100% 0 0 0) —— 完全藏在视口下方（不可见）
-       2. 滚动时，根据 hero 区域被滚出的比例，逐步将 clip-path 底部上移
-       3. 100% 时 clip-path: inset(0 0 0 0) —— 完全覆盖视口（纯白）
-       4. 超出 hero 区域后幕布淡出，gallery 自然接上
-
-       clip-path: inset(T R B L)
-       - B 值：底部边距，0 = 覆盖到底，100vh = 完全隐藏
-       ========================================================== */
-    /* ==========================================================
-       欢迎页切出幕布（平滑动画版）
+       欢迎页切出幕布（统一版：直接改 style，不用 CSS 变量）
        ==========================================================
        三阶段：
        ① 滚动 hero 时：白从底部升起覆盖 welcome
-       ② hero 刚滚出：全白定格
-       ③ 滚动 gallery 时：白从顶部撤退，gallery 紧跟出现
-
-       动画原理：JS 只更新 CSS 变量 --curtain-y，
-       CSS transition 控制平滑过渡（不再是一跳一跳的）
+       ② hero 刚滚完：全白极短暂留（约 80px）
+       ③ gallery 滚动：白从顶部撤退，完全消失
        ========================================================== */
     var curtain = document.querySelector('.hero-curtain');
 
     function updateCurtain() {
         var heroSection = document.querySelector('.hero');
-        var heroH       = heroSection.offsetHeight;   // hero 总高（≈ windowH）
-        var scrolled    = window.scrollY;             // 页面已滚动高度（px）
-        var windowH     = window.innerHeight;
+        var heroH    = heroSection.offsetHeight;
+        var scrolled = window.scrollY;
+        var windowH  = window.innerHeight;
 
-        // ── 阶段一：白幕上升，覆盖 hero ──
+        // ── 阶段一：白幕上升 ──
         if (scrolled < heroH) {
-            // scrolled: 0 → heroH，白从底部升起
-            // p = scrolled/heroH: 0=未滚，1=hero完全滚出
-            var p = scrolled / heroH;   // 0~1
-            // Y: 100%（完全在下方）→ 0%（铺满视口）
-            curtain.style.setProperty('--curtain-y', ((1 - p) * 100) + '%');
-            curtain.style.opacity = p;
+            var p = scrolled / heroH;
+            curtain.style.opacity   = p;
+            curtain.style.transform = 'translateY(' + ((1 - p) * 100) + '%)';
             return;
         }
 
-        // ── 阶段二：hero 刚滚出视口，白全白定格 ──
-        var extra = scrolled - heroH;   // 超出 hero 的滚动量
-
-        if (extra < windowH * 0.3) {     // hero 刚滚出后的一小段（约0.3屏），保持全白
-            curtain.style.setProperty('--curtain-y', '0%');
-            curtain.style.opacity = 1;
+        // ── 阶段二：hero 刚滚完，极短暂白 ──
+        var extra = scrolled - heroH;
+        if (extra < 80) {
+            curtain.style.opacity   = 1;
+            curtain.style.transform = 'translateY(0)';
             return;
         }
 
-        // ── 阶段三：白从顶部撤退 ──
-        // extra 从 windowH*0.3 开始撤退，持续约 windowH（gallery 一屏）
-        var retreatStart = windowH * 0.3;
-        var retreatRange = windowH;     // 撤退全程约一屏滚动量
-        var retreatP = Math.min(1, (extra - retreatStart) / retreatRange);
-        // Y: 0% → -100%（白向上移动，白色区域在视口中逐渐上移）
-        curtain.style.setProperty('--curtain-y', (-retreatP * 100) + '%');
-        curtain.style.opacity = 1 - retreatP;
+        // ── 阶段三：白撤退，约一屏内完全消失 ──
+        var retreatP = Math.min(1, (extra - 80) / windowH);
+        curtain.style.opacity   = 1 - retreatP;
+        curtain.style.transform = 'translateY(' + (-retreatP * 100) + '%)';
     }
 
-    // 用原生 scroll 事件（不用 rAF 节流，让 transition 自己平滑）
     window.addEventListener('scroll', updateCurtain, { passive: true });
     setTimeout(updateCurtain, 50);
 
