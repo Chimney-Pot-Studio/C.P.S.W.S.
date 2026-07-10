@@ -175,9 +175,9 @@ body {
 /* 双线箭头 - 用 ::before 和 ::after 画两个叠放的箭头 */
 .scroll-hint .arrow {
     width: 28px;
-    height: 28px;
+    height: 60px;                          /* 两条线的总高度 + 间距 */
     position: relative;
-    animation: bounceArrow 2s infinite;
+    animation: bounceArrow 2s infinite;    /* 动画加在容器上，整体上下移 */
 }
 
 /* 上面那条线 */
@@ -186,12 +186,11 @@ body {
     position: absolute;
     left: 0;
     top: 0;
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     border-left: 2px solid #d1d1d1;        /* ★ 箭头颜色,可替换 */
     border-bottom: 2px solid #d1d1d1;      /* ★ 箭头颜色,可替换 */
-    transform: rotate(-45deg);
-    animation: bounceArrow 2s infinite;
+    transform: rotate(-45deg);             /* 旋转固定在这里，动画只移动位置 */
 }
 
 /* 下面那条线 */
@@ -199,19 +198,18 @@ body {
     content: '';
     position: absolute;
     left: 0;
-    top: 12px;                             /* 两线间距，值越大间隔越远 */
-    width: 14px;
-    height: 14px;
+    top: 22px;                             /* 两线间距 */
+    width: 16px;
+    height: 16px;
     border-left: 2px solid #d1d1d1;        /* ★ 箭头颜色,可替换 */
     border-bottom: 2px solid #d1d1d1;      /* ★ 箭头颜色,可替换 */
-    transform: rotate(-45deg);
-    animation: bounceArrow 2s infinite;
-    animation-delay: 0.15s;               /* 下面这条延迟一点动，形成流水效果 */
+    transform: rotate(-45deg);             /* 旋转固定在这里，动画只移动位置 */
 }
 
 @keyframes bounceArrow {
-    0%, 100% { transform: rotate(-45deg) translateY(0); }
-    50% { transform: rotate(-45deg) translateY(8px); }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }   /* 只有 Y 轴移动，不带旋转 */
+}
 }
 }
 
