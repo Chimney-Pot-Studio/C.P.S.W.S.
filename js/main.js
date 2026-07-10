@@ -227,14 +227,13 @@
     init();
 
     /* ==========================================================
-       欢迎页切出幕布（统一版：直接改 style，不用 CSS 变量）
-       ==========================================================
+       欢迎页切出幕布
        三阶段：
        ① 滚动 hero 时：白从底部升起覆盖 welcome
-       ② hero 刚滚完：全白极短暂留（约 80px）
-       ③ gallery 滚动：白从顶部撤退，完全消失
+       ② hero 刚滚完：全白定格
+       ③ gallery 滚动：白从顶部撤退，gallery 接上
        ========================================================== */
-    var curtain = document.querySelector('.hero-curtain');
+    var heroOverlay = document.querySelector('.hero-overlay');
 
     function updateCurtain() {
         var heroSection = document.querySelector('.hero');
@@ -242,26 +241,27 @@
         var scrolled = window.scrollY;
         var windowH  = window.innerHeight;
 
-        // ── 阶段一：白幕上升 ──
+        // ── 阶段一：白从底部升起 ──
         if (scrolled < heroH) {
+            // p: 0=未滚，1=hero完全滚出
             var p = scrolled / heroH;
-            curtain.style.opacity   = p;
-            curtain.style.transform = 'translateY(' + ((1 - p) * 100) + '%) translateZ(0)';
+            // rise: 100%=全隐 → 0%=全显（白升起）
+            var rise = (1 - p) * 100;
+            heroOverlay.style.setProperty('--curtain-rise', rise.toFixed(2));
             return;
         }
 
-        // ── 阶段二：hero 刚滚完，极短暂白 ──
+        // ── 阶段二：hero 刚滚完，全白 ──
         var extra = scrolled - heroH;
         if (extra < 80) {
-            curtain.style.opacity   = 1;
-            curtain.style.transform = 'translateY(0) translateZ(0)';
+            heroOverlay.style.setProperty('--curtain-rise', '0');
             return;
         }
 
-        // ── 阶段三：白撤退，约一屏内完全消失 ──
+        // ── 阶段三：白撤退，约一屏内消失 ──
         var retreatP = Math.min(1, (extra - 80) / windowH);
-        curtain.style.opacity   = 1 - retreatP;
-        curtain.style.transform = 'translateY(' + (-retreatP * 100) + '%) translateZ(0)';
+        // rise: 0% → -100%（clip-path 底部为负，伪元素向上收缩，白从顶部退出）
+        heroOverlay.style.setProperty('--curtain-rise', (-retreatP * 100).toFixed(2));
     }
 
     window.addEventListener('scroll', updateCurtain, { passive: true });

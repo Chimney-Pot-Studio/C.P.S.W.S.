@@ -211,23 +211,24 @@ body {
     50% { transform: translateY(10px); }   /* 只有 Y 轴移动，不带旋转 */
 }
 
-/* 欢迎页切出幕布：纯白从下往上覆盖 welcome */
-.hero-curtain {
-    position: fixed;
+/* 欢迎页切出幕布：用 overlay::after 伪元素，白从下往上渐变覆盖 */
+.hero-overlay::after {
+    content: "";
+    position: absolute;
     left: 0;
-    bottom: 0;                              /* 锚定底部，白往上铺 */
-    width: 100vw;
-    height: 100vh;
-    background: #ffffff;
-    /* 底部留 5% 渐变，白→透明，让与 gallery 交界处柔和 */
-    mask-image: linear-gradient(to top, white 0%, white 90%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to top, white 0%, white 90%, transparent 100%);
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to top,
+        rgba(255,255,255,1)    0%,
+        rgba(255,255,255,0.88) 35%,
+        rgba(255,255,255,0)    60%
+    );
     pointer-events: none;
-    z-index: 99999;
-    /* 初始藏在视口下方 */
-    opacity: 0;
-    transform: translateY(100%) translateZ(0);
-    will-change: transform, opacity;
+    z-index: 2;
+    /* 初始藏在视口下方（inset bottom=100% 表示完全在下方） */
+    clip-path: inset(calc(var(--curtain-rise, 100) * 1%) 0 0 0);
 }
 
 /* ============================================================
