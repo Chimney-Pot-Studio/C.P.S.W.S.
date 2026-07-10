@@ -463,7 +463,7 @@ body {
     .logo-text2 {
         top: 10% !important;              /* ★ 超窄屏：紧贴图标下方 */
         left: 49% !important;             /* ★ 超窄屏：水平居中 */
-        width: 900% !important;           /* ★ 超窄屏：文字相对更窄 */
+        width: 90% !important;           /* ★ 超窄屏：文字相对更窄 */
     }
 }
 
