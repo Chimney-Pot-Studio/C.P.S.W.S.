@@ -220,45 +220,188 @@ body {
 
 
 /* ============================================================
-   区域二:图片画廊(静态网格)
+   区域二:滚动翻页区域(Gallery Section)
+   ============================================================
+   外层 wrapper:提供滚动空间
+   ★ 可替换:height 控制有多少屏的滚动空间
+     - 如果 5 张图:300vh  → 每张图占 60vh 的滚动距离
+     - 如果 8 张图:480vh  → 按比例增加
    ============================================================ */
-.gallery-section {
-    padding: 60px 40px;                  /* ★ 画廊上下左右边距 */
-    background: #ffffff;                  /* ★ 画廊背景色 */
+.gallery-wrapper {
+    height: 300vh;                        /* ★ 滚动空间,图片数 × 60vh 左右 */
+    position: relative;
+}
+
+/* 内层 sticky:固定在视口,制造"定格"效果 */
+.gallery-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;                        /* 固定占满一屏 */
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* ★ 可替换:画廊区域背景色 */
+    background: #ffffff;                   /* 当前全白,可改 */
+}
+
+/* 画廊内容容器 */
+.gallery-content {
+    width: 100%;
+    height: 100vh;
     display: flex;
     flex-direction: column;
-    gap: 16px;                          /* ★ 行之间间距 */
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    position: relative;
 }
 
-.gallery-row {
-    display: flex;
-    gap: 16px;                          /* ★ 图片之间间距 */
-}
-
-.gallery-card {
-    flex: 1;                             /* 每行平均分配宽度 */
-    border-radius: 4px;                  /* ★ 圆角大小 */
-    overflow: hidden;
-    background: #f0f0f0;                 /* 图片加载前占位色 */
-}
-
-.gallery-card img {
+/* ★ 可替换:画廊标题文字样式 */
+.gallery-title {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: #222222;                        /* ★ 标题颜色,可替换 */
+    font-weight: 600;
+    text-align: center;
     width: 100%;
-    height: 280px;                       /* ★ 图片高度，可调整 */
-    object-fit: cover;                  /* ★ 裁剪填满，或改为 contain 显示完整 */
-    display: block;
 }
 
-@media (max-width: 768px) {
-    .gallery-section {
-        padding: 30px 16px;
-        gap: 10px;
+/* ============================================================
+   图片舞台 - 全屏铺满,无圆角
+   ============================================================ */
+.image-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.image-container {
+    width: 100%;
+    height: 100%;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+/* ============================================================
+   图片标题
+   ============================================================ */
+.image-caption {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: #222222;
+    font-weight: 500;
+    text-align: center;
+    padding: 10px 30px;
+}
+
+/* ============================================================
+   进度条
+   ============================================================ */
+.progress-container {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.progress-label {
+    font-size: 0.9rem;
+    color: #666666;
+}
+
+.progress-track {
+    width: 240px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #333333;
+    width: 0%;
+    transition: width 0.05s linear;
+    border-radius: 4px;
+}
+
+.image-counter {
+    font-size: 0.9rem;
+    color: #333333;
+    font-weight: 600;
+    min-width: 60px;
+    text-align: center;
+}
+
+/* ============================================================
+   画廊内滚动提示
+   ============================================================ */
+.gallery-scroll-hint {
+    position: absolute;
+    bottom: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    color: #999999;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.gallery-scroll-hint .arrow-small {
+    width: 20px;
+    height: 20px;
+    border-left: 1.5px solid #999999;
+    border-bottom: 1.5px solid #999999;
+    transform: rotate(-45deg);
+}
+
+/* ============================================================
+   响应式 - 窄屏
+   ============================================================ */
+@media (max-aspect-ratio: 1/1) {
+    .progress-track {
+        width: 160px;
     }
-    .gallery-row {
-        gap: 10px;
+    .image-caption {
+        font-size: clamp(1.2rem, 5vw, 1.8rem);
+        bottom: 120px;
     }
-    .gallery-card img {
-        height: 160px;                   /* ★ 手机端图片高度 */
+    .gallery-scroll-hint {
+        bottom: 160px;
     }
 }
 

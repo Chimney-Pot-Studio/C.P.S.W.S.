@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ============================================================
+         页面标题 - 你可以改成你的产品/项目名称
+         ============================================================ -->
     <title>Lvoffice - home</title>
+
+    <!-- ============================================================
+         样式文件 - 统一在 style.css 中管理
+         ============================================================ -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/_nav.css">
     <link rel="stylesheet" href="css/_nav-btn.css">
@@ -24,21 +32,46 @@
                 <button class="nav-btn">关于</button>
             </div>
         </div>
+        </div>
     </nav>
 
-    <!-- 欢迎页 Hero -->
+    <!-- ============================================================
+         ★ 区域一：欢迎页（Hero Section）
+         ============================================================
+         作用：用户打开网页后看到的第一屏
+         高度：100vh = 占满整个浏览器视口高度
+         你可以替换的内容：
+           - h1 标签内文字 → 改成你的主标题
+           - p 标签内文字   → 改成你的副标题/口号
+           - .scroll-hint 内文字 → 改成你的引导语
+         ============================================================ -->
     <section class="hero">
         <div class="hero-bg">
             <img src="img/startb.jpg" alt="欢迎背景">
         </div>
         <div class="hero-overlay">
             <div class="logo-group">
+                <!-- ============================================================
+                     logo-icon-wrapper：包裹 logo-icon + logo-text 的定位容器
+                     内部 logo-icon 撑满整个 wrapper
+                     logo-text 用 left%/top% 定位在 logo-icon 正中间
+                     ============================================================ -->
                 <div class="logo-icon-wrapper">
+                    <!-- 左侧图标：六边形 Logo，作为定位参考基准 -->
                     <img src="img/logok.svg" alt="Logo 图标" class="logo-part logo-icon">
+                    <!-- 中间主文字：放在 logo-icon 正中间 -->
                     <img src="img/logot.svg" alt="Logo 文字" class="logo-part logo-text">
                 </div>
+                <!-- ============================================================
+                     logo-text2：独立放在 logo-icon-wrapper 右边
+                     用 left: 108% 相对于 logo-icon-wrapper 定位，保持固定空隙
+                     ============================================================ -->
                 <img src="img/logot1.svg" alt="Logo 标语" class="logo-part logo-text2">
             </div>
+
+            <h1></h1>
+            <p></p>
+
             <div class="scroll-hint">
                 <span>向下滚动查看更多</span>
                 <div class="arrow"></div>
@@ -46,56 +79,87 @@
         </div>
     </section>
 
-    <!-- Gallery 静态网格 -->
-    <section class="gallery-section">
-        <!-- ★ 在这里替换图片：改 src 路径即可 -->
-        <!-- 行 1 -->
-        <div class="gallery-row">
-            <div class="gallery-card">
-                <img src="https://picsum.photos/800/500?random=101" alt="">
-            </div>
-            <div class="gallery-card">
-                <img src="https://picsum.photos/800/500?random=102" alt="">
-            </div>
-            <div class="gallery-card">
-                <img src="https://picsum.photos/800/500?random=103" alt="">
-            </div>
-        </div>
-        <!-- 行 2 -->
-        <div class="gallery-row">
-            <div class="gallery-card">
-                <img src="https://picsum.photos/800/500?random=104" alt="">
-            </div>
-            <div class="gallery-card">
-                <img src="https://picsum.photos/800/500?random=105" alt="">
-            </div>
-            <div class="gallery-card">
-                <img src="https://picsum.photos/800/500?random=106" alt="">
-            </div>
-        </div>
-        <!-- 行 3 -->
-        <div class="gallery-row">
-            <div class="gallery-card">
-                <img src="https://picsum.photos/800/500?random=107" alt="">
-            </div>
-            <div class="gallery-card">
-                <img src="https://picsum.photos/800/500?random=108" alt="">
-            </div>
-            <div class="gallery-card">
-                <img src="https://picsum.photos/800/500?random=109" alt="">
-            </div>
-        </div>
-    </section>
+    <!-- ============================================================
+         ★ 区域二：滚动翻页区域（Gallery Section）
+         ============================================================
+         作用：滚动时图片/内容逐张切换，像 PPT 翻页
+         原理：外层 wrapper 提供滚动空间，内层 sticky 固定视口
+         你可以替换的内容：
+           - JS 中 images 数组的 url  → 替换成你的图片路径
+           - JS 中 images 数组的 caption → 替换成你的图片标题
+           - .gallery-title 文字 → 改成你的画廊标题
+         ============================================================ -->
+    <div class="gallery-wrapper">
+        <div class="gallery-sticky">
+            <div class="gallery-content">
 
-    <!-- Footer -->
+                <!-- ★ 可替换：画廊标题 -->
+                <h2 class="gallery-title"></h2>
+
+                <!-- ★ 核心：图片展示区 - 全屏铺满，无圆角 -->
+                <div class="image-stage">
+                    <div class="image-container">
+                        <!--
+                             ★ 可替换：图片路径
+                             默认使用占位图，替换为你的图片路径即可
+                             例如：src="img/product-1.jpg"
+                        -->
+                        <img 
+                            id="dynamicImage" 
+                            src="https://picsum.photos/1920/1080?random=1" 
+                            alt="展示图片"
+                        >
+                    </div>
+                </div>
+
+                <!-- ★ 可替换：图片标题文字 -->
+                <div class="image-caption" id="imageCaption">特性一</div>
+
+                <!-- 进度条区域 -->
+                <div class="progress-container">
+                    <span class="progress-label">进度</span>
+                    <div class="progress-track">
+                        <!-- JS 会动态设置这个 div 的宽度 -->
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <!-- ★ 可替换：图片计数器格式 -->
+                    <span class="image-counter" id="imageCounter">1 / 5</span>
+                </div>
+
+            </div>
+
+            <!-- ★ 可替换：画廊内滚动提示文字 -->
+            <div class="gallery-scroll-hint" id="galleryHint">
+                <span>继续滚动切换</span>
+                <div class="arrow-small"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         ★ 区域三：结束页（Footer Section）
+         ============================================================
+         作用：所有内容展示完后的收尾页
+         高度：100vh = 占满整个浏览器视口高度
+         你可以替换的内容：
+           - h2 标签内文字 → 改成你的结束标题
+           - p 标签内文字   → 改成你的联系方式/感谢语
+         ============================================================ -->
     <section class="footer">
         <div class="footer-content">
+            <!-- ★ 可替换：结束页标题 -->
             <h2>感谢观看</h2>
+            <!-- ★ 可替换：结束页描述 -->
             <p>了解更多详情，请联系我们</p>
         </div>
     </section>
 
-    <!-- 导航按钮 active 状态 -->
+    <!-- ============================================================
+         ★ JavaScript 文件
+         ============================================================ -->
+    <script src="js/main.js?v=6"></script>
+
+    <!-- 导航按钮 active 状态逻辑 -->
     <script>
     (function () {
         var btns = document.querySelectorAll('.nav-btn');

@@ -1,78 +1,57 @@
 /* ============================================================
    _nav-btn.css - 导航按钮样式
-   引用方式：在 index.html 中用 <link> 引入，放在 _nav.css 之后
    ============================================================ */
 
-/* ============================================================
-   ① 按钮容器
-   ============================================================ */
 .nav-btn-group {
     display: flex;
-    align-items: stretch;   /* 按钮高度撑满 nav（60px） */
-    gap: 0;                 /* 无间距 */
+    align-items: stretch;
+    gap: 0;
     height: 100%;
 }
 
-/* ============================================================
-   ② 按钮基础样式
-   ============================================================ */
 .nav-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
-    height: 100%;           /* 撑满 nav 高度（60px） */
-    padding: 0 20px;       /* ★ 左右内边距（上下 = 0） */
-    border-radius: 0;       /* 直角，无圆角 */
-
+    height: 100%;
+    padding: 0 20px;          /* ★ 按钮左右内边距 */
+    border-radius: 0;
     font-family: inherit;
-    font-size: 14px;       /* ★ 字号 */
+    font-size: 14px;          /* ★ 字号 */
     font-weight: 500;
     letter-spacing: 0.04em;
     color: rgba(255, 255, 255, 0.82); /* ★ 默认白字 */
     background: transparent;
-    border: none;          /* 不用原生 border */
+    border: none;
     outline: none;
     cursor: pointer;
     position: relative;
-
     transition: color 0.3s ease;
 }
 
-/* ============================================================
-   ③ ::before - hover 填充层（默认透明）
-   ============================================================ */
+/* hover 填充层：纯白，不透明 */
 .nav-btn::before {
     content: '';
     position: absolute;
     inset: 0;
     opacity: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.30) 0%,
-        rgba(255, 255, 255, 0.08) 100%
-    );
+    background: rgba(255, 255, 255, 1);  /* ★ 纯白填充 */
     transition: opacity 0.4s ease;
     pointer-events: none;
 }
 
-/* ============================================================
-   ④ ::after - 双线渐变边框（上粗下细）
-   ============================================================ */
+/* 双线渐变边框（上粗下细） */
 .nav-btn::after {
     content: '';
     position: absolute;
     inset: 0;
-    /* 多重背景：顶部粗线（5px）+ 底部细线（1px）*/
     background:
-        /* 顶部粗边框（5px 高度，渐变） */
         linear-gradient(
             to bottom,
             rgba(255, 255, 255, 0.80) 50%,
             rgba(255, 255, 255, 0.30) 110%
         )
         top / 100% 5px no-repeat,
-        /* 底部细边框（1px 高度，渐变） */
         linear-gradient(
             to bottom,
             rgba(255, 255, 255, 0.30) 50%,
@@ -83,29 +62,22 @@
     pointer-events: none;
 }
 
-/* ============================================================
-   ⑤ hover 状态：文字变深 + 填充显现
-   ============================================================ */
+/* hover：文字变深 + 纯白填充显现 */
 .nav-btn:hover {
     color: rgba(255, 255, 255, 0.35); /* ★ hover 文字（深色） */
 }
 .nav-btn:hover::before {
-    opacity: 1;            /* 渐变填充显现 */
+    opacity: 1;
 }
 
-/* ============================================================
-   ⑥ active 状态：点击后保持蓝色
-   ============================================================ */
+/* active：持久蓝字 */
 .nav-btn.is-active {
-    color: rgba(80, 140, 255, 0.95) !important; /* ★ 点击后蓝字 */
+    color: rgba(80, 140, 255, 0.95) !important;
 }
 .nav-btn.is-active::before {
     opacity: 1;
 }
 
-/* ============================================================
-   ⑦ 响应式
-   ============================================================ */
 @media (max-width: 768px) {
     .nav-btn {
         font-size: 13px;
