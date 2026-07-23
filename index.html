@@ -166,5 +166,28 @@
 
     <div id="curtain"></div>
 
+    <!-- 导航按钮 active 状态逻辑 -->
+    <script>
+    (function () {
+        var btns = document.querySelectorAll('.nav-btn');
+        btns.forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                // 取消所有按钮的 active
+                btns.forEach(function (b) { b.classList.remove('is-active'); });
+                // 给当前按钮加 active
+                btn.classList.add('is-active');
+                // 阻止事件冒溅，避免触发下面的 document click
+                e.stopPropagation();
+            });
+        });
+        // 点击导航栏外部 → 取消所有 active
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.nav-btn')) {
+                btns.forEach(function (b) { b.classList.remove('is-active'); });
+            }
+        });
+    })();
+    </script>
+
 </body>
 </html>

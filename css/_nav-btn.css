@@ -4,115 +4,111 @@
    ============================================================ */
 
 /* ============================================================
-   ① 按钮容器（统一控制按钮位置和尺寸）
-   ★ 在这里调整所有按钮的间距和尺寸，不影响按钮内部参数
+   ① 按钮容器
    ============================================================ */
 .nav-btn-group {
     display: flex;
-    align-items: center;       /* ★ 按钮垂直居中于导航栏 */
-    gap: 20px;                /* ★ 按钮之间的间距（可调整） */
+    align-items: stretch;   /* 按钮高度撑满 nav（60px） */
+    gap: 0;                 /* 无间距 */
+    height: 100%;
 }
 
 /* ============================================================
-   ② 按钮基础样式（空心矩形框 + 渐变描边）
+   ② 按钮基础样式
    ============================================================ */
 .nav-btn {
-    /* ★ 按钮尺寸参数，可直接调整，不影响容器布局 ★ */
-
-    /* 内含文字水平垂直居中 */
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    /* 尺寸：文字撑开，padding 控制内边距 */
-    padding: 7px 20px;      /* ★ 内边距：上下 7px，左右 20px */
+    height: 100%;           /* 撑满 nav 高度（60px） */
+    padding: 0 20px;       /* ★ 左右内边距（上下 = 0） */
+    border-radius: 0;       /* 直角，无圆角 */
 
-    /* 圆角 */
-    border-radius: 4px;      /* ★ 圆角大小 */
-
-    /* 字体 */
     font-family: inherit;
-    font-size: 14px;          /* ★ 字号 */
+    font-size: 14px;       /* ★ 字号 */
     font-weight: 500;
     letter-spacing: 0.04em;
-
-    /* 文字颜色 */
-    color: rgba(255, 255, 255, 0.82); /* ★ 默认状态文字颜色 */
-
-    /* 透明背景 */
+    color: rgba(255, 255, 255, 0.82); /* ★ 默认白字 */
     background: transparent;
-
-    /* 关键：透明描边，用 ::after 做渐变边框 */
-    position: relative;
-    border: none;             /* 不使用原生 border，改用 ::after */
+    border: none;          /* 不用原生 border */
     outline: none;
+    cursor: pointer;
+    position: relative;
 
-    /* 动画过渡 */
-    transition: color 0.45s ease;
-
-    /* 防止 hover 时文字抖动 */
-    will-change: color;
+    transition: color 0.3s ease;
 }
 
 /* ============================================================
-   ③ 渐变描边（::after 覆盖在按钮上方）
+   ③ ::before - hover 填充层（默认透明）
+   ============================================================ */
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.30) 0%,
+        rgba(255, 255, 255, 0.08) 100%
+    );
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+/* ============================================================
+   ④ ::after - 双线渐变边框（上粗下细）
    ============================================================ */
 .nav-btn::after {
     content: '';
     position: absolute;
-    inset: 0;                   /* 覆盖整个按钮 */
-    border-radius: inherit;     /* 继承按钮圆角 */
-
-    /* 渐变描边背景 */
-    background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.55) 0%,   /* ★ 顶部描边透明度 */
-        rgba(255, 255, 255, 0.20) 100%   /* ★ 底部描边透明度 */
-    );
-
-    /* 只显示边框区域（用 background-clip 裁剪） */
-    background-clip: padding-box;
-    -webkit-background-clip: padding-box;
-
-    /* 用 box-shadow 模拟外描边 */
-    box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.18) inset,
-        0 0 0 0   transparent;
-
-    z-index: -1;               /* 置于文字下方 */
-    transition: box-shadow 0.45s ease;
+    inset: 0;
+    /* 多重背景：顶部粗线（5px）+ 底部细线（1px）*/
+    background:
+        /* 顶部粗边框（5px 高度，渐变） */
+        linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.80) 0%,
+            rgba(255, 255, 255, 0.30) 100%
+        )
+        top / 100% 5px no-repeat,
+        /* 底部细边框（1px 高度，渐变） */
+        linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.30) 0%,
+            rgba(255, 255, 255, 0.08) 100%
+        )
+        bottom / 100% 1px no-repeat,
+        transparent;
+    pointer-events: none;
 }
 
 /* ============================================================
-   ④ hover 状态：蓝字 + 描边加亮
+   ⑤ hover 状态：文字变深 + 填充显现
    ============================================================ */
 .nav-btn:hover {
-    color: rgba(80, 150, 255, 0.95); /* ★ hover 文字颜色（蓝色） */
+    color: rgba(255, 255, 255, 0.35); /* ★ hover 文字（深色） */
 }
-
-.nav-btn:hover::after {
-    box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.40) inset,
-        0 0 0 0 transparent;
+.nav-btn:hover::before {
+    opacity: 1;            /* 渐变填充显现 */
 }
 
 /* ============================================================
-   ⑤ 按下状态
+   ⑥ active 状态：点击后保持蓝色
    ============================================================ */
-.nav-btn:active {
-    opacity: 0.85;            /* 按下时轻微变淡 */
-    transition: opacity 0.1s;
+.nav-btn.is-active {
+    color: rgba(80, 140, 255, 0.95) !important; /* ★ 点击后蓝字 */
+}
+.nav-btn.is-active::before {
+    opacity: 1;
 }
 
 /* ============================================================
-   ⑥ 响应式
+   ⑦ 响应式
    ============================================================ */
 @media (max-width: 768px) {
-    .nav-btn-group {
-        gap: 12px;             /* ★ 小屏按钮间距 */
-    }
     .nav-btn {
-        font-size: 13px;        /* ★ 小屏字号 */
-        padding: 6px 14px;     /* ★ 小屏内边距 */
+        font-size: 13px;
+        padding: 0 14px;
     }
 }
