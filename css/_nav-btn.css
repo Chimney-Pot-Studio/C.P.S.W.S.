@@ -4,102 +4,115 @@
    ============================================================ */
 
 /* ============================================================
-   ① 按钮基础样式（空心矩形框 + 渐变描边）
+   ① 按钮容器（统一控制按钮位置和尺寸）
+   ★ 在这里调整所有按钮的间距和尺寸，不影响按钮内部参数
+   ============================================================ */
+.nav-btn-group {
+    display: flex;
+    align-items: center;       /* ★ 按钮垂直居中于导航栏 */
+    gap: 20px;                /* ★ 按钮之间的间距（可调整） */
+}
+
+/* ============================================================
+   ② 按钮基础样式（空心矩形框 + 渐变描边）
    ============================================================ */
 .nav-btn {
-    /* ★ 基础外观参数，可在此处全局调整 ★ */
+    /* ★ 按钮尺寸参数，可直接调整，不影响容器布局 ★ */
 
     /* 内含文字水平垂直居中 */
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    /* ★ 按钮尺寸：由内容撑开，也可手动设 padding */
-    /* padding: 8px 18px; */  /* ★ 如需固定尺寸，取消注释并调整 */
+    /* 尺寸：文字撑开，padding 控制内边距 */
     padding: 7px 20px;      /* ★ 内边距：上下 7px，左右 20px */
 
-    /* 圆角：细矩形框风格 */
-    border-radius: 4px;      /* ★ 圆角大小，0px = 直角，4px = 微圆，8px = 明显圆角 */
+    /* 圆角 */
+    border-radius: 4px;      /* ★ 圆角大小 */
 
     /* 字体 */
     font-family: inherit;
-    font-size: 14px;          /* ★ 字号，14px = 标准，13px = 小字 */
+    font-size: 14px;          /* ★ 字号 */
     font-weight: 500;
     letter-spacing: 0.04em;
 
-    /* 文字颜色动画 */
-    color: rgba(255, 255, 255, 0.82); /* ★ 默认状态文字颜色（浅白） */
-    transition: color 0.3s ease;     /* ★ 文字颜色过渡时长 */
+    /* 文字颜色 */
+    color: rgba(255, 255, 255, 0.82); /* ★ 默认状态文字颜色 */
 
     /* 透明背景 */
     background: transparent;
 
-    /* ★ 关键：透明矩形框，渐变描边效果 */
+    /* 关键：透明描边，用 ::after 做渐变边框 */
     position: relative;
+    border: none;             /* 不使用原生 border，改用 ::after */
+    outline: none;
 
-    /* 上色前的透明描边（静态） */
-    border: 1px solid rgba(
-        255, 255, 255,
-        0.30    /* ★ 描边透明度：0.30 = 30% 白，越小越淡 */
-    );
+    /* 动画过渡 */
+    transition: color 0.45s ease;
 
-    /* 用 inset box-shadow 做渐变描边 */
-    box-shadow: inset 0 0 0 0 rgba(255, 255, 255, 0.15);
-    /* 动画：box-shadow 从 0 填充到满 */
-    transition:
-        box-shadow 0.45s ease,    /* ★ 填充动画时长，秒为单位 */
-        color 0.45s ease,         /* ★ 文字变色时长（与填充同步） */
-        border-color 0.45s ease;  /* ★ 描边变色时长 */
+    /* 防止 hover 时文字抖动 */
+    will-change: color;
 }
 
 /* ============================================================
-   ② 渐变填充动画：hover 时由上往下填充
+   ③ 渐变描边（::after 覆盖在按钮上方）
    ============================================================ */
-.nav-btn::before {
+.nav-btn::after {
     content: '';
     position: absolute;
     inset: 0;                   /* 覆盖整个按钮 */
     border-radius: inherit;     /* 继承按钮圆角 */
 
-    /* 渐变背景：上白下透明 */
+    /* 渐变描边背景 */
     background: linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.90) 0%,   /* 顶部：90% 不透明度白色 */
-        rgba(255, 255, 255, 0.30) 100%   /* 底部：30% 不透明度白色 */
+        rgba(255, 255, 255, 0.55) 0%,   /* ★ 顶部描边透明度 */
+        rgba(255, 255, 255, 0.20) 100%   /* ★ 底部描边透明度 */
     );
 
-    /* 初始状态：完全不显示 */
-    opacity: 0;
-    transition: opacity 0.45s ease;    /* ★ 填充动画时长 */
-}
+    /* 只显示边框区域（用 background-clip 裁剪） */
+    background-clip: padding-box;
+    -webkit-background-clip: padding-box;
 
-/* hover 时：显示填充层 */
-.nav-btn:hover::before {
-    opacity: 1;
+    /* 用 box-shadow 模拟外描边 */
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+        0 0 0 0   transparent;
+
+    z-index: -1;               /* 置于文字下方 */
+    transition: box-shadow 0.45s ease;
 }
 
 /* ============================================================
-   ③ hover 时的颜色变化（文字 + 描边）
+   ④ hover 状态：蓝字 + 描边加亮
    ============================================================ */
 .nav-btn:hover {
-    color: rgba(35, 35, 35, 0.90);   /* ★ hover 文字颜色（深灰） */
-    border-color: rgba(255, 255, 255, 0.45); /* ★ hover 描边颜色（稍亮） */
+    color: rgba(80, 150, 255, 0.95); /* ★ hover 文字颜色（蓝色） */
+}
+
+.nav-btn:hover::after {
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.40) inset,
+        0 0 0 0 transparent;
 }
 
 /* ============================================================
-   ④ 激活/按下状态
+   ⑤ 按下状态
    ============================================================ */
 .nav-btn:active {
-    transform: scale(0.97);     /* ★ 按下时轻微缩小反馈 */
-    transition: transform 0.1s;
+    opacity: 0.85;            /* 按下时轻微变淡 */
+    transition: opacity 0.1s;
 }
 
 /* ============================================================
-   ⑤ 响应式：小屏幕下适当缩小字号
+   ⑥ 响应式
    ============================================================ */
 @media (max-width: 768px) {
+    .nav-btn-group {
+        gap: 12px;             /* ★ 小屏按钮间距 */
+    }
     .nav-btn {
-        font-size: 13px;
-        padding: 6px 14px;
+        font-size: 13px;        /* ★ 小屏字号 */
+        padding: 6px 14px;     /* ★ 小屏内边距 */
     }
 }

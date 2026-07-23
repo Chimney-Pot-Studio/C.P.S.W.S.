@@ -70,7 +70,7 @@
 .nav-links {
     display: flex;
     align-items: center;        /* 按钮垂直居中 */
-    gap: 20px;                 /* ★ 按钮之间的间距 */
+    gap: -10px;                 /* ★ 按钮之间的间距 */
     height: 100%;              /* 撑满导航栏高度，按钮自动垂直居中 */
 }
 
