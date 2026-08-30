@@ -22,11 +22,11 @@
     justify-content: center;
 
     height: 100%;           /* 撑满 nav 高度（6vmin） */
-    padding: 0 3vmin;       /* ★ 左右内边距（上下 = 0），随视口等比例缩放 - 增大以填充更多空间 */
+    padding: 0 6vmin;       /* ★ 左右内边距（上下 = 0），随视口等比例缩放 - 增大以填充更多空间 */
     border-radius: 0;       /* 直角，无圆角 */
 
     font-family: inherit;
-    font-size: 1.4vmin;     /* ★ 字号，随视口等比例缩放 */
+    font-size: 3vmin;     /* ★ 字号，随视口等比例缩放 */
     font-weight: 500;
     letter-spacing: 0.04em;
     color: rgba(255, 255, 255, 0.82); /* ★ 默认白字 */
