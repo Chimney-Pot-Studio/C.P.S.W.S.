@@ -22,7 +22,7 @@
     justify-content: center;
 
     height: 100%;           /* 撑满 nav 高度（6vmin） */
-    padding: 0 2vmin;       /* ★ 左右内边距（上下 = 0），随视口等比例缩放 */
+    padding: 0 3vmin;       /* ★ 左右内边距（上下 = 0），随视口等比例缩放 - 增大以填充更多空间 */
     border-radius: 0;       /* 直角，无圆角 */
 
     font-family: inherit;
@@ -106,6 +106,6 @@
 @media (max-width: 768px) {
     .nav-btn {
         font-size: 1.3vmin; /* ★ 小屏字号 */
-        padding: 0 1.4vmin; /* ★ 小屏内边距 */
+        padding: 0 2.1vmin; /* ★ 小屏内边距 - 相应增加 */
     }
 }
