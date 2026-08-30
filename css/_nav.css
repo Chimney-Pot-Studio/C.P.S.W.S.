@@ -47,14 +47,11 @@
    ★ 接口：后期实现时替换 <div class=\"nav-logo\"> 内容即可
    ============================================================ */
 .nav-logo {
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
     display: flex;
     align-items: center;
     gap: 10px;
     text-decoration: none;
+    height: 100%;
 }
 
 .nav-logo-icon {
