@@ -47,8 +47,9 @@
    ★ 接口：后期实现时替换 <div class="nav-logo"> 内容即可
    ============================================================ */
 .nav-logo {
+    position: absolute;
     display: flex;
-    align-items: center;
+    align-items: right;
     gap: 10px;
     text-decoration: none;
     /* 占位高度 = 导航栏高度，用于支撑右侧按钮垂直居中 */
@@ -56,14 +57,16 @@
 }
 
 .nav-logo-icon {
-    height: 28px;              /* ★ Logo 图标高度 */
-    width: auto;
+    height: 100%;              /* ★ Logo 图标高度 */
+    width: 100%;
     display: block;
 }
 
 .nav-logo-text {
-    height: 18px;              /* ★ Logo 文字高度 */
-    width: auto;
+    height: 4vmin;              /* ★ Logo 文字高度 */
+    width: 4vmin;
+    left: 0;
+    top: 3%;
     display: block;
 }
 
@@ -72,7 +75,7 @@
    ============================================================ */
 .nav-links {
     display: flex;
-    align-items: center;        /* 按钮垂直居中 */
+    align-items: left;        /* 按钮垂直居中 */
     gap: 0;                    /* ★ 按钮之间的间距 */
     height: 100%;              /* 撑满导航栏高度，按钮自动垂直居中 */
 }
