@@ -61,7 +61,7 @@
 }
 
 .nav-logo-text {
-    height: 4vmin;              /* ★ Logo 文字高度 */
+    height: 100%;              /* ★ Logo 文字高度 - 固定为导航栏高度，不随视口变化 */
     width: auto;               /* 保持原始宽高比 */
     display: block;
     margin-left: -5px;          /* 向左移动一点 */
