@@ -1,0 +1,21 @@
+/* ============================================================
+   _hexagon.css - 纯 CSS 六边形（替换 logok.svg）
+   引用方式：在 HTML 中用 <link> 引入
+   使用方式：<div class="css-hexagon"></div>（配合现有 .nav-logo-icon / .logo-icon 类）
+   ============================================================ */
+
+/* 六边形基础样式 */
+.css-hexagon {
+    display: inline-block;      /* 让 width: auto / height: auto 按 aspect-ratio 正确计算 */
+    position: relative;
+    background-color: #ffffff;  /* 六边形填充色（原 SVG 为白色描边；如需空心请改为 transparent 并加 border） */
+    aspect-ratio: 205 / 181;    /* 与原始 SVG 比例一致，保持等比缩放 */
+    clip-path: polygon(
+        25% 0%,
+        75% 0%,
+        100% 50%,
+        75% 100%,
+        25% 100%,
+        0% 50%
+    );
+}
