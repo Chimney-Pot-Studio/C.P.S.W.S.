@@ -55,8 +55,8 @@
 }
 
 .nav-logo-icon {
-    height: 100%;               /* ★ Logo 图标高度，相对于导航栏 */
-    width: auto;                /* 保持原始宽高比 */
+    height: 6vmin;               /* ★ Logo 图标高度，相对于导航栏（8vmin），留出上下边距避免过大 */
+    width: auto;                 /* 保持原始宽高比（SVG viewBox 205:181） */
     display: block;
 }
 
