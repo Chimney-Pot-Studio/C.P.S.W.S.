@@ -122,8 +122,7 @@ body {
     position: absolute;
     left: 40%;
     top: 45%;                            /* ★ 可调：垂直位置，值越大越靠下 */
-    width: 7
-0%;                          /* ★ 可调：logo-group 宽度的 65% */
+    width: 70%;                          /* ★ 可调：logo-group 宽度的 65% */
     transform: translate(-50%, -50%);
 }
 
