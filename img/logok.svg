@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 213 189" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 225 201" preserveAspectRatio="xMidYMid meet">
   <!-- 正六边形空心边框，flat-top，顶点按原 clip-path 比例 -->
-  <!-- viewBox 左/上各扩展 4 单位，给 stroke-width=8 的描边留出伸出空间，避免被截断 -->
+  <!-- viewBox 左/上各扩展 10 单位，给 stroke-width=8 + miter 连接留出足够空间，
+       防止尖角处的描边被截断 -->
   <!-- V0: 左上 (25%, 0%)   V1: 右上 (75%, 0%)   V2: 右中 (100%, 50%) -->
   <!-- V3: 右下 (75%, 100%) V4: 左下 (25%, 100%) V5: 左中 (0%, 50%)   -->
   <path d="M 51.25 0 L 153.75 0 L 205 90.5 L 153.75 181 L 51.25 181 L 0 90.5 Z"
         fill="none"
         stroke="#ffffff"
         stroke-width="8"
-        stroke-linejoin="round"/>
+        stroke-linejoin="miter"
+        stroke-miterlimit="10"/>
 </svg>
