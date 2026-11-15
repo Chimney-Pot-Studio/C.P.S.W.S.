@@ -1,36 +1,63 @@
 /* ============================================================
-   _hexagon.css - 纯 CSS 六边形（替换 logok.svg）
-   引用方式：在 HTML 中用 <link> 引入
+   _hexagon.css - 纯几何公式空心正六边形（替换 logok.svg）
+   引用方式：在 HTML 中用 <link rel="stylesheet" href="css/_hexagon.css">
    使用方式：<div class="css-hexagon"></div>
-   只画白色边框，不填充，中间完全透明
+
+   核心原理（flat-top 正六边形，中心 (50%, 50%)）：
+     设元素为宽=高=100% 的正方形，外接圆半径 R=50%
+     六个顶点按顺时针坐标：
+       V0 = (25%,  0%)   —— 左上
+       V1 = (75%,  0%)   —— 右上
+       V2 = (100%, 50%)  —— 右中
+       V3 = (75%,  100%) —— 右下
+       V4 = (25%,  100%) —— 左下
+       V5 = (0%,   50%)  —— 左中
+
+   实现方式：
+     1. border 沿元素矩形四边绘制白色边框（厚度 ≈ 0.5vmin）
+     2. clip-path 用上述六边形顶点公式截取矩形，只保留六条线段
+     3. background: transparent 保证内部区域完全空心，不填充任何颜色
+     4. 不存在 ::before / ::after 伪元素，不存在“先填实心再抹除”的中间状态
    ============================================================ */
 
-/* 六边形容器：透明填充、六边形剪裁、box-shadow 外描边 */
+/* 通用：所有 .css-hexagon 元素 —— 纯几何公式，只画边框，不填充 */
 .css-hexagon {
-    position: relative;
-    background: transparent;            /* 不填充，中间完全透明 */
-    clip-path: polygon(
-        25% 0%,
-        75% 0%,
-        100% 50%,
-        75% 100%,
-        25% 100%,
-        0% 50%
-    );
-    /* box-shadow 不受 clip-path 裁剪，在六边形外围画出白色边框 */
-    box-shadow: 0 0 0 0.5vmin #ffffff;
-    box-sizing: border-box;
+  position: relative;
+  box-sizing: border-box;
+  background: transparent;            /* 中间完全空心，不填充 */
+  border: 0.5vmin solid #ffffff;      /* 白色边框，沿四边绘制 */
+  clip-path: polygon(                 /* 六边形顶点公式截取 */
+    25% 0%,
+    75% 0%,
+    100% 50%,
+    75% 100%,
+    25% 100%,
+    0% 50%
+  );
+  overflow: visible;
 }
 
-/* 导航栏场景：高度由 .top-nav 决定（height: 100%），宽度由 JS 设置 */
-.nav-logo-icon.css-hexagon {
-    height: 100%;
-    flex-shrink: 0;
+/* 导航栏场景：高度由 .top-nav 决定（height: 100%），宽度固定 vmin */
+.nav-logo-icon.css-hexagon,
+.css-hexagon.nav-logo-icon {
+  height: 100%;
+  width: 9vmin;
+  flex-shrink: 0;
 }
 
-/* Hero 场景：宽度由父容器决定（width: 50%），高度由 aspect-ratio 计算 */
-.logo-icon.css-hexagon {
-    width: 50%;
-    height: auto;
-    aspect-ratio: 205 / 181;
+/* Hero 场景：宽度占比 50%，高度按 205:181 比例自适应 */
+.logo-icon.css-hexagon,
+.css-hexagon.logo-icon {
+  width: 50%;
+  height: auto;
+  aspect-ratio: 205 / 181;
+}
+
+/* Hero 内部如果包裹了 img/svg/object，撑满六边形容器 */
+.css-hexagon.logo-icon > img,
+.css-hexagon.logo-icon > svg,
+.css-hexagon.logo-icon > object {
+  width: 100%;
+  height: 100%;
+  display: block;
 }

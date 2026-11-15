@@ -1,46 +1,10 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-
-<svg
-   width="205mm"
-   height="181mm"
-   viewBox="0 0 205 181"
-   version="1.1"
-   id="svg1"
-   sodipodi:docname="logok.svg"
-   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
-     id="namedview1"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="mm"
-     inkscape:zoom="1.0093364"
-     inkscape:cx="397.29073"
-     inkscape:cy="561.25984"
-     inkscape:window-width="2256"
-     inkscape:window-height="1410"
-     inkscape:window-x="-11"
-     inkscape:window-y="-11"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="svg1" />
-  <defs
-     id="defs1" />
-  <g
-     id="layer1"
-     transform="translate(-0.2572411,-72.087379)">
-    <path
-       style="fill:#f70000;fill-opacity:0;stroke:#ffffff;stroke-width:15.56;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
-       id="path5"
-       d="M 159.57069,220.77075 55.951087,220.77507 4.1375504,131.04002 55.943612,41.300659 159.56321,41.296343 211.37675,131.03139 Z"
-       transform="matrix(0.90249268,0,0,0.92592354,5.626126,41.43307)" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 181" preserveAspectRatio="xMidYMid meet">
+  <!-- 正六边形空心边框，flat-top，顶点按原 clip-path 比例 -->
+  <!-- V0: 左上 (25%, 0%)   V1: 右上 (75%, 0%)   V2: 右中 (100%, 50%) -->
+  <!-- V3: 右下 (75%, 100%) V4: 左下 (25%, 100%) V5: 左中 (0%, 50%)   -->
+  <path d="M 51.25 0 L 153.75 0 L 205 90.5 L 153.75 181 L 51.25 181 L 0 90.5 Z"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="8"
+        stroke-linejoin="round"/>
 </svg>
