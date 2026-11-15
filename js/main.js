@@ -296,30 +296,7 @@
         canvas = null;
     }
 
-    /* ==========================================================
-       六边形尺寸辅助：为 .css-hexagon 设置明确内联尺寸，
-          边框、颜色、剪裁全部由 css/_hexagon.css 统一控制，
-          JS 仅负责防止空 div 坍塌
-          ========================================================== */
-       function initHexagonSizing() {
-           var hexagons = document.querySelectorAll('.css-hexagon');
-           hexagons.forEach(function (hex) {
-               hex.style.boxSizing = 'border-box';
-
-               // 导航栏场景：高度由 .top-nav 决定（height: 100%），宽度固定 vmin
-               if (hex.classList.contains('nav-logo-icon')) {
-                   hex.style.height = '100%';
-                   hex.style.width = '9vmin';           /* 8vmin × 205/181 ≈ 9vmin */
-                   hex.style.flexShrink = '0';
-               }
-               // Hero 场景：宽度占比 50%，高度按 205:181 比例自适应
-               if (hex.classList.contains('logo-icon')) {
-                   hex.style.width = '50%';
-                   hex.style.height = 'auto';
-                   hex.style.aspectRatio = '205 / 181';
-               }
-           });
-       }
+    /* 六边形尺寸辅助：已移除（SVG 自带宽高比，无需 JS 干预） */
 
     // 初始化采样功能
     function initNavColorSampling() {
@@ -363,8 +340,8 @@
         imgElement.src = images[0].url;
         captionElement.textContent = images[0].caption;
 
-        // 初始化六边形尺寸（防止空 div 坍塌）
-        initHexagonSizing();
+        // 初始化六边形尺寸（SVG 自带宽高比，无需 JS 干预）
+        // initHexagonSizing();
 
         window.addEventListener('scroll', handleScroll, { passive: true });
 
