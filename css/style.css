@@ -152,6 +152,20 @@ body {
     width: 50%;                          /* ★ 可调：logo-group 宽度的 55% */
 }
 
+/* studio 副标题：六边形和 Chimney Pot 下方，字母间距随视口缩放 */
+.logo-studio {
+    position: absolute;
+    left: 40%;                          /* 与六边形水平对齐 */
+    top: 78%;                           /* 六边形下方 */
+    transform: translate(-50%, 0);
+    font-size: 3vmin;                   /* ★ 字体大小随视口缩放 */
+    letter-spacing: 2.5vmin;            /* ★ 字母间距随视口缩放 */
+    color: #ffffff;
+    text-transform: uppercase;
+    translate: no;
+    white-space: nowrap;
+}
+
 .logo-part {
     height: auto;
     display: block;
