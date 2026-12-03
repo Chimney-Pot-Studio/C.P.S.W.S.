@@ -156,7 +156,7 @@ body {
 .logo-studio {
     position: absolute;
     left: 55%;                          /* 六边形(40%)和Chimney Pot(70%)的中间 */
-    top: 82%;                           /* 两者下方 */
+    top: 60%;                           /* 两者下方 */
     transform: translate(-50%, 0);
     font-size: 5vmin;                   /* ★ 字号调大，随视口缩放 */
     letter-spacing: 3vmin;              /* ★ 字母间距随视口缩放 */
@@ -169,8 +169,8 @@ body {
 /* 竖屏/窄屏模式：studio 在 Chimney Pot 下面（复用项目已有的 max-aspect-ratio: 1/1） */
 @media (max-aspect-ratio: 1/1) {
     .logo-studio {
-        left: 70%;                      /* 与 Chimney Pot 水平对齐 */
-        top: 75%;                       /* Chimney Pot 下方 */
+        left: 50%;                      /* 与 Chimney Pot 水平对齐 */
+        top: 80%;                       /* Chimney Pot 下方 */
         font-size: 4vmin;               /* 字号随视口缩放 */
         letter-spacing: 2.5vmin;        /* 字母间距随视口缩放 */
     }
@@ -504,8 +504,8 @@ body {
         width: 93%;                        /* ★ 竖屏：相对整页更窄 */
     }
     .logo-text2 {
-        top: 70%;                         /* ★ 竖屏：紧贴图标下方 */
-        left: 49%;                            /* ★ 竖屏：水平居中 */
+        top: 60%;                         /* ★ 竖屏：紧贴图标下方 */
+        left: 50%;                            /* ★ 竖屏：水平居中 */
         width: 70%;                        /* ★ 竖屏：文字相对更窄 */
     }
 
