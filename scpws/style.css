@@ -1,0 +1,224 @@
+/* ============================================================
+   scpws - SCP 基金会仿 Wikidot UI 布局
+   参考：SCP Wiki Sigma-9 / Sigma-10 主题
+   结构：#top-bar 顶部导航 | #side-bar 左侧边栏 | #main-content 主内容
+   ============================================================ */
+
+:root {
+    /* Sigma-9/Sigma-10 配色 */
+    --bg-color: #f4f4f4;
+    --side-bg: #e2e4e7;
+    --header-bg: #fafafa;
+    --border-color: #bbb;
+    --text-color: #000;
+    --link-color: #4682b4;
+    --link-hover: #1a4a6f;
+    --white: #ffffff;
+}
+
+/* ===== 全局重置 ===== */
+* {
+    box-sizing: border-box;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* 链接 */
+a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+}
+
+/* ===== 顶部导航栏 (#top-bar) ===== */
+#top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 5px 15px;
+    font-size: 14px;
+    z-index: 100;
+}
+
+#top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#logo {
+    font-weight: bold;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--text-color);
+}
+
+#site-title {
+    font-size: 14px;
+    color: #555;
+    font-weight: bold;
+}
+
+#top-bar-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+#top-bar-right a {
+    font-size: 13px;
+    color: var(--link-color);
+    white-space: nowrap;
+}
+
+/* ===== 主体容器 ===== */
+#container {
+    display: flex;
+    max-width: 1000px;
+    margin: 20px auto;
+    gap: 0;
+}
+
+/* ===== 左侧边栏 (#side-bar) ===== */
+#side-bar {
+    width: 200px;
+    background: var(--side-bg);
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.side-block {
+    margin-bottom: 15px;
+}
+
+.side-block .heading {
+    font-weight: bold;
+    font-size: 12px;
+    margin-bottom: 5px;
+    color: #000;
+    border-bottom: 1px solid #999;
+    padding-bottom: 2px;
+}
+
+.side-block ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.side-block ul li {
+    margin-bottom: 3px;
+}
+.side-block ul li a {
+    color: var(--link-color);
+    font-size: 12px;
+}
+
+/* ===== 主要内容区域 (#main-content) ===== */
+#main-content {
+    flex: 1;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 15px 20px;
+    min-height: 400px;
+}
+
+/* 页面标题 */
+#page-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+/* 内容文本 */
+#page-content p {
+    margin: 1em 0;
+    text-align: justify;
+}
+
+/* SCP 项目块 */
+.scp-block {
+    border: 1px solid #999;
+    padding: 10px;
+    margin: 15px 0;
+    background: #fafafa;
+}
+.scp-item-number {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+.scp-item-class {
+    font-size: 13px;
+    margin: 3px 0;
+}
+
+/* 文章列表 */
+.article-list {
+    list-style: disc inside;
+    padding-left: 0;
+}
+.article-list li {
+    margin: 6px 0;
+}
+.article-list li a {
+    font-weight: bold;
+}
+.rating {
+    font-size: 11px;
+    color: #666;
+    margin-left: 8px;
+    font-weight: normal;
+}
+
+/* 标题 */
+#main-content h2 {
+    font-size: 16px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+/* ===== 页脚 ===== */
+#footer {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 15px;
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ===== 响应式：窄屏 ===== */
+@media (max-width: 768px) {
+    #container {
+        flex-direction: column;
+        margin: 10px;
+    }
+    #side-bar {
+        width: 100%;
+    }
+    #top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    #top-bar-right {
+        flex-wrap: wrap;
+    }
+}
