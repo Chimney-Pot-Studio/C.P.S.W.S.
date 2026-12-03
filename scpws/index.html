@@ -8,105 +8,180 @@
 </head>
 <body>
     <!-- 顶部导航栏 -->
-    <div id="top-bar">
+    <nav id="top-bar">
         <div id="top-bar-left">
             <div id="logo">SCP基金会</div>
             <div id="site-title">SCPWS — 特殊收容措施维基</div>
         </div>
         <div id="top-bar-right">
-            <a href="#">首页</a>
-            <a href="#">SCP 数据库</a>
-            <a href="#">故事</a>
-            <a href="#">GoI 格式</a>
-            <a href="#">新闻</a>
-            <a href="#">关于</a>
-            <a href="#">随机 SCP</a>
-            <a href="#">系统</a>
+            <a href="#home" class="nav-link tab-link" data-tab="home">首页</a>
+            <a href="#site-rules" class="nav-link tab-link" data-tab="site-rules">站规</a>
+            <a href="#scp-database" class="nav-link tab-link" data-tab="scp-database">SCP 数据库</a>
+            <a href="#tales" class="nav-link tab-link" data-tab="tales">故事库</a>
+            <a href="#about" class="nav-link tab-link" data-tab="about">关于</a>
+            <a href="#random-scp" class="nav-link tab-link" data-tab="random-scp">随机 SCP</a>
         </div>
-    </div>
+    </nav>
 
     <!-- 主体布局：侧边栏 + 内容 -->
     <div id="container">
         <!-- 左侧边栏 -->
-        <div id="side-bar">
+        <aside id="side-bar">
             <div class="side-block">
                 <div class="heading">导航</div>
-                <ul>
-                    <li><a href="#">SCP 数据库</a></li>
-                    <li><a href="#">系列 I</a></li>
-                    <li><a href="#">系列 II</a></li>
-                    <li><a href="#">系列 III</a></li>
-                    <li><a href="#">系列 IV</a></li>
-                    <li><a href="#">系列 V</a></li>
-                    <li><a href="#">系列 VI</a></li>
-                    <li><a href="#">系列 VII</a></li>
-                    <li><a href="#">系列 VIII</a></li>
+                <ul class="side-menu">
+                    <li><a href="#home" class="tab-link" data-tab="home">首页</a></li>
+                    <li><a href="#site-rules" class="tab-link" data-tab="site-rules">站规</a></li>
+                    <li><a href="#scp-database" class="tab-link" data-tab="scp-database">SCP 数据库</a></li>
+                    <li><a href="#tales" class="tab-link" data-tab="tales">故事库</a></li>
+                    <li><a href="#about" class="tab-link" data-tab="about">关于</a></li>
                 </ul>
             </div>
 
             <div class="side-block">
-                <div class="heading">其他资源</div>
-                <ul>
-                    <li><a href="#">故事库</a></li>
-                    <li><a href="#">GoI 格式</a></li>
-                    <li><a href="#">漫画</a></li>
-                    <li><a href="#">音频</a></li>
-                    <li><a href="#">艺术作品</a></li>
-                </ul>
-            </div>
-
-            <div class="side-block">
-                <div class="heading">社区</div>
-                <ul>
-                    <li><a href="#">论坛</a></li>
-                    <li><a href="#">最近发表</a></li>
-                    <li><a href="#">最近修改</a></li>
-                    <li><a href="#">成员列表</a></li>
-                    <li><a href="#">站点管理</a></li>
+                <div class="heading">SCP 系列</div>
+                <ul class="side-menu">
+                    <li><a href="#scp-series-1" class="tab-link" data-tab="scp-series-1">系列 I</a></li>
+                    <li><a href="#scp-series-2" class="tab-link" data-tab="scp-series-2">系列 II</a></li>
+                    <li><a href="#scp-series-3" class="tab-link" data-tab="scp-series-3">系列 III</a></li>
+                    <li><a href="#scp-series-4" class="tab-link" data-tab="scp-series-4">系列 IV</a></li>
+                    <li><a href="#scp-series-5" class="tab-link" data-tab="scp-series-5">系列 V</a></li>
+                    <li><a href="#scp-series-6" class="tab-link" data-tab="scp-series-6">系列 VI</a></li>
+                    <li><a href="#scp-series-7" class="tab-link" data-tab="scp-series-7">系列 VII</a></li>
+                    <li><a href="#scp-series-8" class="tab-link" data-tab="scp-series-8">系列 VIII</a></li>
+                    <li><a href="#scp-series-9" class="tab-link" data-tab="scp-series-9">系列 IX</a></li>
+                    <li><a href="#scp-series-10" class="tab-link" data-tab="scp-series-10">系列 X</a></li>
                 </ul>
             </div>
 
             <div class="side-block">
                 <div class="heading">工具</div>
-                <ul>
-                    <li><a href="#">随机 SCP</a></li>
-                    <li><a href="#">标签云</a></li>
-                    <li><a href="#">沙盒</a></li>
-                    <li><a href="#">成员工具箱</a></li>
+                <ul class="side-menu">
+                    <li><a href="#random-scp" class="tab-link" data-tab="random-scp">随机 SCP</a></li>
                 </ul>
             </div>
-        </div>
+        </aside>
 
         <!-- 主要内容区域 -->
-        <div id="main-content">
-            <div id="page-title">欢迎来到 SCPWS</div>
-            <div id="page-content">
-                <p>SCP 基金会是一个虚构的秘密组织，致力于收容和研究异常实体、物品和地点。本站点是 SCP 基金会的中文镜像与存档站。</p>
+        <main id="main-content">
+            <header id="page-header">
+                <h1 id="page-title">欢迎来到 SCPWS</h1>
+                <div id="page-subtitle"></div>
+            </header>
 
-                <div class="scp-block">
-                    <div class="scp-item-number">SCP-001</div>
-                    <div class="scp-item-class">物品编号：SCP-001</div>
-                    <div class="scp-item-class">等级：未定 (Uncontained)</div>
-                    <div class="scp-item-class">特殊收容措施：</div>
-                    <p>SCP-001 目前无法被收容。基金会正在对相关异常现象进行监控与掩盖。</p>
-                    <div class="scp-item-class">描述：</div>
-                    <p>SCP-001 是一类……</p>
-                </div>
+            <div id="tab-panels">
+                <!-- 首页 -->
+                <section class="tab-panel" id="panel-home" data-tab="home">
+                    <p>SCP 基金会是一个虚构的秘密组织，致力于收容和研究异常实体、物品和地点。本站点是 SCP 基金会的中文档案站。</p>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3>SCP 数据库</h3>
+                            <p>浏览所有收容中的异常项目，按系列分类。</p>
+                            <a href="#scp-database" class="btn tab-link" data-tab="scp-database">进入数据库</a>
+                        </div>
+                        <div class="feature-card">
+                            <h3>故事库</h3>
+                            <p>阅读基于 SCP 设定创作的原创故事。</p>
+                            <a href="#tales" class="btn tab-link" data-tab="tales">进入故事库</a>
+                        </div>
+                        <div class="feature-card">
+                            <h3>关于站点</h3>
+                            <p>了解 SCPWS 的建站目的与规则。</p>
+                            <a href="#about" class="btn tab-link" data-tab="about">了解更多</a>
+                        </div>
+                    </div>
+                </section>
 
-                <h2>最新文章</h2>
-                <ul class="article-list">
-                    <li><a href="#">SCP-8000</a> — 《某种标题》 <span class="rating">+12</span></li>
-                    <li><a href="#">SCP-7999</a> — 《某种标题》 <span class="rating">+8</span></li>
-                    <li><a href="#">SCP-7998</a> — 《某种标题》 <span class="rating">+5</span></li>
-                </ul>
+                <!-- 站规 -->
+                <section class="tab-panel" id="panel-site-rules" data-tab="site-rules">
+                    <h2>站点规则</h2>
+                    <div class="rules-content">
+                        <h3>1. 发布规范</h3>
+                        <p>所有 SCP 项目必须使用标准格式发布，包括物品编号、等级、特殊收容措施和描述。</p>
+
+                        <h3>2. 许可协议</h3>
+                        <p>本站点内容采用 <a href="#">CC BY-SA 3.0</a> 协议发布，转载请保留署名。</p>
+
+                        <h3>3. 行为准则</h3>
+                        <p>禁止在评论区发表攻击性、歧视性或无关内容。违规者将被警告或封禁。</p>
+
+                        <h3>4. 内容审核</h3>
+                        <p>新发表的文章需经过社区评分与审核，低于 -10 分的文章将被删除。</p>
+
+                        <h3>5. 免责声明</h3>
+                        <p>本站点为非官方档案站，所有内容为虚构创作，与现实世界无关。</p>
+                    </div>
+                </section>
+
+                <!-- 其他标签页占位（简化） -->
+                <section class="tab-panel" id="panel-scp-database" data-tab="scp-database">
+                    <h2>SCP 数据库</h2>
+                    <p class="placeholder">此页面内容构建中，敬请期待。</p>
+                </section>
+                <section class="tab-panel" id="panel-tales" data-tab="tales">
+                    <h2>故事库</h2>
+                    <p class="placeholder">此页面内容构建中，敬请期待。</p>
+                </section>
+                <section class="tab-panel" id="panel-about" data-tab="about">
+                    <h2>关于 SCPWS</h2>
+                    <p class="placeholder">本站点是基于 SCP Wikidot 布局风格构建的 SCP 基金会档案站。</p>
+                </section>
+                <section class="tab-panel" id="panel-random-scp" data-tab="random-scp">
+                    <h2>随机 SCP</h2>
+                    <p class="placeholder">此功能构建中，敬请期待。</p>
+                </section>
+
+                <!-- SCP 系列占位 -->
+                <section class="tab-panel" id="panel-scp-series-1" data-tab="scp-series-1">
+                    <h2>系列 I</h2>
+                    <p class="placeholder">此页面内容构建中，敬请期待。</p>
+                </section>
+                <section class="tab-panel" id="panel-scp-series-2" data-tab="scp-series-2">
+                    <h2>系列 II</h2>
+                    <p class="placeholder">此页面内容构建中，敬请期待。</p>
+                </section>
+                <section class="tab-panel" id="panel-scp-series-3" data-tab="scp-series-3">
+                    <h2>系列 III</h2>
+                    <p class="placeholder">此页面内容构建中，敬请期待。</p>
+                </section>
+                <section class="tab-panel" id="panel-scp-series-4" data-tab="scp-series-4">
+                    <h2>系列 IV</h2>
+                    <p class="placeholder">此页面内容构建中，敬请期待。</p>
+                </section>
+                <section class="tab-panel" id="panel-scp-series-5" data-tab="scp-series-5">
+                    <h2>系列 V</h2>
+                    <p class="placeholder">此页面内容构建中，敬请期待。</p>
+                </section>
+                <section class="tab-panel" id="panel-scp-series-6" data-tab="scp-series-6">
+                    <h2>系列 VI</h2>
+                    <p class="placeholder">此页面内容构建中，敬请期待。</p>
+                </section>
+                <section class="tab-panel" id="panel-scp-series-7" data-tab="scp-series-7">
+                    <h2>系列 VII</h2>
+                    <p class="placeholder">此页面内容构建中，敬请期待。</p>
+                </section>
+                <section class="tab-panel" id="panel-scp-series-8" data-tab="scp-series-8">
+                    <h2>系列 VIII</h2>
+                    <p class="placeholder">此页面内容构建中，敬请期待。</p>
+                </section>
+                <section class="tab-panel" id="panel-scp-series-9" data-tab="scp-series-9">
+                    <h2>系列 IX</h2>
+                    <p class="placeholder">此页面内容构建中，敬请期待。</p>
+                </section>
+                <section class="tab-panel" id="panel-scp-series-10" data-tab="scp-series-10">
+                    <h2>系列 X</h2>
+                    <p class="placeholder">此页面内容构建中，敬请期待。</p>
+                </section>
             </div>
-        </div>
+        </main>
     </div>
 
     <!-- 页脚 -->
-    <div id="footer">
+    <footer id="footer">
         <p>SCPWS — 基于 Wikidot 布局风格构建的 SCP 基金会档案站</p>
         <p>© 2026 SCP 基金会。保留所有权利。</p>
-    </div>
+    </footer>
+
+    <script src="app.js"></script>
 </body>
 </html>

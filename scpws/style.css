@@ -1,36 +1,36 @@
 /* ============================================================
-   scpws - SCP 基金会仿 Wikidot UI 布局
-   参考：SCP Wiki Sigma-9 / Sigma-10 主题
-   结构：#top-bar 顶部导航 | #side-bar 左侧边栏 | #main-content 主内容
+   scpws - SCP 基金会仿 Wikidot UI 布局（扁平化）
+   无拟物化阴影、渐变、圆角按钮；纯扁平色块 + 细边框
    ============================================================ */
 
 :root {
-    /* Sigma-9/Sigma-10 配色 */
     --bg-color: #f4f4f4;
     --side-bg: #e2e4e7;
     --header-bg: #fafafa;
+    --content-bg: #ffffff;
     --border-color: #bbb;
     --text-color: #000;
     --link-color: #4682b4;
     --link-hover: #1a4a6f;
     --white: #ffffff;
+    --placeholder-bg: #fafafa;
 }
 
-/* ===== 全局重置 ===== */
 * {
     box-sizing: border-box;
-}
-html, body {
     margin: 0;
     padding: 0;
+}
+
+html, body {
     background: var(--bg-color);
     color: var(--text-color);
     font-family: "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
     font-size: 13px;
     line-height: 1.5;
+    height: 100%;
 }
 
-/* 链接 */
 a {
     color: var(--link-color);
     text-decoration: none;
@@ -47,39 +47,57 @@ a:hover {
     justify-content: space-between;
     background: var(--header-bg);
     border-bottom: 1px solid var(--border-color);
-    padding: 5px 15px;
+    padding: 6px 16px;
     font-size: 14px;
+    position: sticky;
+    top: 0;
     z-index: 100;
 }
 
 #top-bar-left {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 14px;
 }
 
 #logo {
     font-weight: bold;
-    font-size: 18px;
-    letter-spacing: 1px;
+    font-size: 17px;
+    letter-spacing: 0.5px;
     color: var(--text-color);
 }
 
 #site-title {
-    font-size: 14px;
-    color: #555;
+    font-size: 13px;
+    color: #666;
     font-weight: bold;
 }
 
 #top-bar-right {
     display: flex;
-    gap: 10px;
+    gap: 6px;
     align-items: center;
 }
-#top-bar-right a {
+
+#top-bar-right .nav-link {
     font-size: 13px;
     color: var(--link-color);
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: transparent;
     white-space: nowrap;
+}
+#top-bar-right .nav-link:hover {
+    background: rgba(0,0,0,0.04);
+    border-color: var(--border-color);
+    text-decoration: none;
+}
+#top-bar-right .nav-link.active {
+    background: #e8e8e8;
+    border-color: var(--border-color);
+    color: var(--text-color);
+    font-weight: bold;
 }
 
 /* ===== 主体容器 ===== */
@@ -88,6 +106,7 @@ a:hover {
     max-width: 1000px;
     margin: 20px auto;
     gap: 0;
+    min-height: calc(100vh - 120px);
 }
 
 /* ===== 左侧边栏 (#side-bar) ===== */
@@ -95,102 +114,159 @@ a:hover {
     width: 200px;
     background: var(--side-bg);
     border: 1px solid var(--border-color);
-    padding: 10px;
+    padding: 12px;
     font-size: 12px;
     flex-shrink: 0;
 }
 
 .side-block {
-    margin-bottom: 15px;
+    margin-bottom: 14px;
 }
 
 .side-block .heading {
     font-weight: bold;
     font-size: 12px;
-    margin-bottom: 5px;
-    color: #000;
+    margin-bottom: 6px;
+    color: var(--text-color);
     border-bottom: 1px solid #999;
-    padding-bottom: 2px;
+    padding-bottom: 3px;
 }
 
-.side-block ul {
+.side-menu {
     list-style: none;
-    margin: 0;
-    padding: 0;
 }
-.side-block ul li {
-    margin-bottom: 3px;
+.side-menu li {
+    margin-bottom: 4px;
 }
-.side-block ul li a {
+.side-menu li a {
     color: var(--link-color);
     font-size: 12px;
+    display: block;
+    padding: 2px 4px;
+    border: 1px solid transparent;
+    border-radius: 0;
+}
+.side-menu li a:hover {
+    background: rgba(0,0,0,0.06);
+    border-color: var(--border-color);
+    text-decoration: none;
+}
+.side-menu li a.active {
+    background: #e8e8e8;
+    border-color: var(--border-color);
+    color: var(--text-color);
+    font-weight: bold;
 }
 
 /* ===== 主要内容区域 (#main-content) ===== */
 #main-content {
     flex: 1;
-    background: var(--white);
+    background: var(--content-bg);
     border: 1px solid var(--border-color);
-    padding: 15px 20px;
-    min-height: 400px;
+    padding: 20px;
+    overflow-y: auto;
 }
 
 /* 页面标题 */
-#page-title {
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 15px;
+#page-header {
+    margin-bottom: 18px;
     border-bottom: 1px solid var(--border-color);
-    padding-bottom: 5px;
+    padding-bottom: 8px;
+}
+#page-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: var(--text-color);
+}
+#page-subtitle {
+    font-size: 13px;
+    color: #666;
 }
 
-/* 内容文本 */
-#page-content p {
-    margin: 1em 0;
+/* ===== 标签页内容 ===== */
+#tab-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.tab-panel {
+    display: none;
+    animation: none;
+}
+.tab-panel.active {
+    display: block;
+}
+
+.tab-panel h2 {
+    font-size: 18px;
+    margin: 16px 0 10px;
+    color: var(--text-color);
+}
+.tab-panel h3 {
+    font-size: 15px;
+    margin: 12px 0 6px;
+    color: var(--text-color);
+}
+.tab-panel p {
+    margin: 10px 0;
     text-align: justify;
 }
-
-/* SCP 项目块 */
-.scp-block {
-    border: 1px solid #999;
-    padding: 10px;
-    margin: 15px 0;
-    background: #fafafa;
-}
-.scp-item-number {
-    font-weight: bold;
-    font-size: 16px;
-    margin-bottom: 5px;
-}
-.scp-item-class {
-    font-size: 13px;
-    margin: 3px 0;
+.tab-panel .placeholder {
+    color: #888;
+    font-style: italic;
+    background: var(--placeholder-bg);
+    padding: 12px;
+    border: 1px dashed var(--border-color);
+    display: inline-block;
 }
 
-/* 文章列表 */
-.article-list {
-    list-style: disc inside;
-    padding-left: 0;
+/* ===== 首页功能卡片 ===== */
+.feature-grid {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+    flex-wrap: wrap;
 }
-.article-list li {
-    margin: 6px 0;
+.feature-card {
+    flex: 1;
+    min-width: 200px;
+    background: var(--placeholder-bg);
+    border: 1px solid var(--border-color);
+    padding: 14px;
+    border-radius: 0;
 }
-.article-list li a {
-    font-weight: bold;
+.feature-card h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: var(--text-color);
 }
-.rating {
-    font-size: 11px;
-    color: #666;
-    margin-left: 8px;
-    font-weight: normal;
-}
-
-/* 标题 */
-#main-content h2 {
-    font-size: 16px;
-    margin-top: 20px;
+.feature-card p {
+    font-size: 12px;
     margin-bottom: 10px;
-    color: #000;
+    color: #333;
+}
+
+/* ===== 按钮（扁平化，无阴影无渐变无圆角）===== */
+.btn {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 12px;
+    background: #e8e8e8;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+.btn:hover {
+    background: #d8d8d8;
+    border-color: #999;
+    text-decoration: none;
+}
+.btn:active {
+    background: #c8c8c8;
 }
 
 /* ===== 页脚 ===== */
@@ -204,7 +280,7 @@ a:hover {
     border-top: 1px solid var(--border-color);
 }
 
-/* ===== 响应式：窄屏 ===== */
+/* ===== 响应式 ===== */
 @media (max-width: 768px) {
     #container {
         flex-direction: column;
@@ -220,5 +296,8 @@ a:hover {
     }
     #top-bar-right {
         flex-wrap: wrap;
+    }
+    .feature-grid {
+        flex-direction: column;
     }
 }
