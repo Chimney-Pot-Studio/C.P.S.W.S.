@@ -1,5 +1,6 @@
 /* ============================================================
    scpws - SCP 基金会仿 Wikidot UI 布局（扁平化）
+   仿 SCP Wiki Sigma-9 深色顶栏：高顶栏 + 大徽标 + Secure, Contain, Protect
    无拟物化阴影、渐变、圆角按钮；内容直接画在整个界面上（无中间框）
    背景：偏黄纸张质感 + 纯 CSS 粗糙纹理
    ============================================================ */
@@ -15,6 +16,12 @@
     --link-hover: #5d3a16;
     --placeholder-bg: #faf8f0;
     --divider-color: rgba(184, 169, 142, 0.5);
+
+    /* 顶栏（Sigma-9 深色）：包裹标题 + 导航按钮 */
+    --scp-bar-bg: #1a1a1a;
+    --scp-bar-text: #e8e8e8;
+    --scp-bar-link: #c8b89a;
+    --scp-bar-link-hover: #ffffff;
 
     /* 纸张粗糙质感：纯 CSS 多层渐变，模拟纸纤维与颗粒
        radial-gradient 做细微颗粒感，repeating-linear-gradient 做纸纤维丝 */
@@ -48,8 +55,7 @@ html, body {
     background-position: var(--paper-texture-position);
 }
 
-/* 顶栏与侧边栏叠加纸纹（其他地方透明，直接透出 body 纸纹） */
-#top-bar,
+/* 侧边栏与卡片叠加纸纹（其他地方透明，直接透出 body 纸纹） */
 #side-bar,
 .feature-card,
 .btn,
@@ -68,71 +74,119 @@ a:hover {
     text-decoration: underline;
 }
 
-/* ===== 顶部导航栏 (#top-bar) ===== */
+/* ============================================================
+   顶部栏（#top-bar）— 仿 SCP Wiki Sigma-9
+   ============================================================ */
 #top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--header-bg);
-    border-bottom: 1px solid var(--border-color);
-    padding: 6px 24px;
-    font-size: 14px;
+    background: var(--scp-bar-bg);
+    color: var(--scp-bar-text);
     position: sticky;
     top: 0;
     z-index: 100;
+    border-bottom: 3px solid #8a5a2b;
 }
 
+/* 第二层横条（SCP Wiki 顶部细条） */
+#top-bar::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: #8a5a2b;
+}
+
+/* 顶栏内部行：左徽标标题 / 右导航 */
+#top-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 28px;
+    flex-wrap: wrap;
+}
+
+/* 左侧：徽标 + 标题区 */
 #top-bar-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 16px;
 }
 
+/* ★ 徽标：大尺寸，专门展示 */
 .top-bar-logo {
-    height: 26px;
-    width: auto;
+    height: 56px;
+    width: 56px;
     display: block;
-    margin-right: 2px;
+    flex-shrink: 0;
+    border: 1px solid #444;
+    background: #ffffff;
+    padding: 2px;
+}
+
+/* 标题块：主标题 + Secure, Contain, Protect */
+#top-bar-heading {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
 }
 
 #logo {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+#logo .site-name {
     font-weight: bold;
-    font-size: 17px;
-    letter-spacing: 0.5px;
-    color: var(--text-color);
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--scp-bar-text);
+    text-transform: uppercase;
+}
+
+#logo .site-sub {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c8b89a;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
 #site-title {
-    font-size: 13px;
-    color: #666;
+    font-size: 12px;
+    color: #9a9a9a;
     font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 3px;
 }
 
+/* 右侧导航：大写小字 + hover 下划线（SCP Wiki 风格） */
 #top-bar-right {
     display: flex;
-    gap: 6px;
+    gap: 18px;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 #top-bar-right .nav-link {
-    font-size: 13px;
-    color: var(--link-color);
-    padding: 4px 8px;
-    border: 1px solid transparent;
-    border-radius: 0;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--scp-bar-link);
+    padding: 4px 2px;
+    border: none;
+    border-bottom: 2px solid transparent;
     background: transparent;
     white-space: nowrap;
 }
 #top-bar-right .nav-link:hover {
-    background: rgba(0,0,0,0.04);
-    border-color: var(--divider-color);
+    color: var(--scp-bar-link-hover);
+    border-bottom-color: var(--scp-bar-link-hover);
     text-decoration: none;
 }
 #top-bar-right .nav-link.active {
-    background: rgba(138, 90, 43, 0.12);
-    border-color: var(--border-color);
-    color: var(--link-hover);
-    font-weight: bold;
+    color: var(--scp-bar-link-hover);
+    border-bottom-color: #8a5a2b;
 }
 
 /* ===== 主体容器：全宽，无框，直接铺满界面 ===== */
@@ -348,13 +402,20 @@ a:hover {
     #main-content {
         padding: 20px;
     }
-    #top-bar {
+    #top-bar-inner {
         flex-direction: column;
         align-items: flex-start;
-        gap: 10px;
+        padding: 12px 16px;
+    }
+    .top-bar-logo {
+        height: 48px;
+        width: 48px;
+    }
+    #logo .site-name {
+        font-size: 20px;
     }
     #top-bar-right {
-        flex-wrap: wrap;
+        gap: 12px;
     }
     .feature-grid {
         flex-direction: column;
