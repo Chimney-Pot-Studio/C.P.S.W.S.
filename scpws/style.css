@@ -117,9 +117,6 @@ a:hover {
     width: 56px;
     display: block;
     flex-shrink: 0;
-    border: 1px solid #444;
-    background: #ffffff;
-    padding: 2px;
 }
 
 /* 标题块：主标题在上，格言在下（竖排） */
