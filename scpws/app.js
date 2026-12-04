@@ -11,16 +11,7 @@
         'tales',
         'about',
         'random-scp',
-        'scp-series-1',
-        'scp-series-2',
-        'scp-series-3',
-        'scp-series-4',
-        'scp-series-5',
-        'scp-series-6',
-        'scp-series-7',
-        'scp-series-8',
-        'scp-series-9',
-        'scp-series-10'
+        'scp-free'
     ];
 
     // DOM 元素缓存

@@ -1,19 +1,21 @@
 /* ============================================================
    scpws - SCP 基金会仿 Wikidot UI 布局（扁平化）
    无拟物化阴影、渐变、圆角按钮；纯扁平色块 + 细边框
+   背景：偏黄纸张质感
    ============================================================ */
 
 :root {
-    --bg-color: #f4f4f4;
-    --side-bg: #e2e4e7;
-    --header-bg: #fafafa;
-    --content-bg: #ffffff;
-    --border-color: #bbb;
-    --text-color: #000;
-    --link-color: #4682b4;
-    --link-hover: #1a4a6f;
+    /* 纸张质感偏黄配色 */
+    --bg-color: #f4efe1;
+    --side-bg: #e8e3d5;
+    --header-bg: #f2ede1;
+    --content-bg: #fffdf7;
+    --border-color: #b8a98e;
+    --text-color: #2b2418;
+    --link-color: #8a5a2b;
+    --link-hover: #5d3a16;
     --white: #ffffff;
-    --placeholder-bg: #fafafa;
+    --placeholder-bg: #faf8f0;
 }
 
 * {
