@@ -20,8 +20,9 @@
 
     <!-- 顶部导航栏 -->
     <nav class="top-nav">
-        <div class="nav-logo">
+        <div class="nav-logo" id="navLogoTrigger" role="button" tabindex="0" aria-label="打开侧栏" aria-expanded="false">
             <img src="img/logok.svg" alt="Lvoffice" class="nav-logo-icon">
+            <span class="nav-logo-cps">C.P.S.</span>
             <img src="img/cpsl.svg" alt="Lvoffice" class="nav-logo-text">
         </div>
         <div class="nav-links">
@@ -30,7 +31,7 @@
                 <div class="nav-item nav-item--dropdown">
                     <button class="nav-btn" id="navProductBtn" aria-haspopup="true" aria-expanded="false">产品</button>
                     <div class="nav-dropdown" id="navProductDropdown">
-                        <a href="./scpws/" class="nav-dropdown-link">scp-free写作网站</a>
+                        <a href="./scpws/index.html" class="nav-dropdown-link">scp-free写作网站</a>
                     </div>
                 </div>
                 <button class="nav-btn">下载</button>
@@ -40,6 +41,18 @@
         </div>
         </div>
     </nav>
+
+    <!-- 左侧抽屉：点击六边形 / C.P.S. 划出，点击空白处收起 -->
+    <div class="nav-drawer-overlay" id="navDrawerOverlay"></div>
+    <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+        <div class="nav-drawer-head">
+            <span class="nav-drawer-title">C.P.S.</span>
+            <button class="nav-drawer-close" id="navDrawerClose" aria-label="关闭侧栏">&times;</button>
+        </div>
+        <ul class="nav-drawer-list">
+            <li><a href="./scpws/index.html" class="nav-drawer-link">scp-free写作网站</a></li>
+        </ul>
+    </aside>
 
     <!-- ============================================================
          ★ 区域一：欢迎页（Hero Section）

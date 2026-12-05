@@ -299,6 +299,65 @@
     /* 六边形尺寸辅助：已移除（SVG 自带宽高比，无需 JS 干预） */
 
     /* ==========================================================
+       左侧抽屉：点击六边形 / C.P.S. 展开，点空白处/遮罩/ESC 收起
+       ========================================================== */
+    function initNavDrawer() {
+        var trigger = document.getElementById('navLogoTrigger');
+        var drawer = document.getElementById('navDrawer');
+        var overlay = document.getElementById('navDrawerOverlay');
+        var closeBtn = document.getElementById('navDrawerClose');
+        if (!trigger || !drawer || !overlay) return;
+
+        function open() {
+            drawer.classList.add('is-open');
+            overlay.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+            drawer.setAttribute('aria-hidden', 'false');
+        }
+
+        function close() {
+            drawer.classList.remove('is-open');
+            overlay.classList.remove('is-open');
+            trigger.setAttribute('aria-expanded', 'false');
+            drawer.setAttribute('aria-hidden', 'true');
+        }
+
+        // 六边形 / C.P.S. 点击 + 键盘回车/空格
+        trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (drawer.classList.contains('is-open')) close(); else open();
+        });
+        trigger.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                if (drawer.classList.contains('is-open')) close(); else open();
+            }
+        });
+
+        // 关闭按钮
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                close();
+            });
+        }
+
+        // ★ 点击空白处（遮罩）收起
+        overlay.addEventListener('click', close);
+
+        // 抽屉内点击不关闭（点条目跳转除外）
+        drawer.addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
+
+        // ESC 关闭
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && drawer.classList.contains('is-open')) close();
+        });
+    }
+
+    /* ==========================================================
        产品按钮下拉：点击切换，点外部/ESC 关闭
        ========================================================== */
     function initNavDropdown() {
@@ -389,6 +448,9 @@
         setTimeout(function () {
             handleScroll();
         }, 50);
+
+        // 初始化左侧抽屉
+        initNavDrawer();
 
         // 初始化产品按钮下拉
         initNavDropdown();
