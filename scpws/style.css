@@ -242,8 +242,12 @@ a:hover {
     padding: 20px 16px;
     font-size: 12px;
     flex-shrink: 0;
-    /* ★ 侧栏整页滚动：跟随主内容，不 sticky、不内部滚动 */
-    align-self: stretch;
+    /* ★ 侧栏固定在视口：不随整页滚动；自带滚动条，内容不多时不会触发 */
+    position: sticky;
+    top: var(--bar-sticky-top, 0px);          /* 避让顶栏，JS 同步其真实高度 */
+    height: calc(100vh - var(--bar-sticky-top, 0px));
+    overflow-y: auto;                          /* 内容超长才出现滚动条 */
+    overscroll-behavior: contain;              /* 滚到底不把页面带着滚 */
 }
 
 .side-block {
