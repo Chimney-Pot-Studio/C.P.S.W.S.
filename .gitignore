@@ -1,0 +1,5 @@
+scp-free/.hermes/
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
