@@ -369,7 +369,7 @@ body {
     height: clamp(1.9rem, 4.6vw, 3.2rem); /* ★ 同步放大 */
     width: auto;
     display: block;
-    margin-left: clamp(-17rem, -6vw, 6rem);  /* ★ 左移，与六边形重叠一点 */
+    margin-left: clamp(-4.6rem, -11vw, -2.4rem);  /* ★ 左移进六边形中部 */
 }
 
 /* ---- 主题适配：SVG 与按钮 ----
