@@ -115,23 +115,32 @@ GH_API_RESOLVE=140.82.113.6 node ghfile.js get ...
 | 读公开文件 | `get --repo octocat/Spoon-Knife --path README.md --raw` | 200，内容正确输出 |
 | 取 sha | `get --repo octocat/Spoon-Knife --path README.md` | JSON 含 `sha`/`size` |
 | PUT 请求构造 | `put` 带无效 token | `401 Bad credentials`（证明 base64/headers/body 构造正确，仅缺有效 token） |
-| 目标测试仓库 | `C.P.S.-scp-free-articles` | `404` —— 仓库当前不存在或已转私有，无法测试写入 |
+| 目标仓库（空仓库） | `get` on empty repo | `404 "This repository is empty."` —— 正确行为，不是仓库不存在 |
 
 ---
 
-## 5. 待完成
+## 5. 实测记录（已通过，fine-grained token）
 
-需要你提供：
-1. 一个**有效的 GitHub token**（fine-grained，`Contents: write`，范围限目标仓库即可）
-2. 一个**可写的测试仓库**（`C.P.S.-scp-free-articles` 目前 404；可在 GitHub 网页重新创建同名仓库，或指定其他仓库名）
+测试仓库：`Chimney-Pot-Studio/C.P.S.-scp-free-articles`（公开、默认分支 main）
 
-之后即可跑通写入实测：
+| 场景 | 命令 | 结果 |
+|------|------|------|
+| 添加新文件 | `put --path test/hello.txt --text "..."` | **201 Created**，sha `27f1250...`，size 36 |
+| 更新不带 sha | 同内容再 PUT | **422** `"sha" wasn't supplied` → 证明更新必须带 sha |
+| 更新带 sha | 先 GET 取 sha，再 PUT | **200 OK**，内容追加第三行成功 |
+| 读回校验 | `get --raw` | 输出三行内容，与写入完全一致 |
 
-```bash
-export GH_TOKEN=<你的token>
-GH_API_RESOLVE=140.82.113.6 node ghfile.js put \
-    --repo Chimney-Pot-Studio/C.P.S.-scp-free-articles \
-    --path test.txt --text "hello" --message "test: add file"
-```
+Ger美国 Catholic 结论：`put` 的自动判别逻辑（GET 取 sha → 决定带不带 sha）正确，
+201（创建）/ 200（更新）两条路径均验证通过。
 
-预期：首次 `201 Created`，再跑一次同样的命令 → `200 OK`（自动走更改分支）。
+### 已知坑
+
+1. **必须用 API IP，不能用网页 IP**：`140.82.113.6` 是 `github.com` 网页 IP，
+   对 api.github.com 用它会得到 HTML 400 页。可用的 API IP：
+   `140.82.112.6`、`140.82.113.5`、`140.82.114.5`。
+2. **Node https 不如 curl 稳定**：同样参数 curl 能拿到 JSON，Node 可能拿到
+   HTML 错误页（中间设备干扰）。若工具报 HTML 400，用 curl 复现可绕过。
+   长期方案见 TODO。
+3. **token 权限**：fine-grained token 必须显式勾 `Contents: Read and write`，
+   只勾 `Read` 会得到 `403 Resource not accessible by personal access token`
+   （注意：此时账号本身对该仓库是 admin，报错容易误判）。
