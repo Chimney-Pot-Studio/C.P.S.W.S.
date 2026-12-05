@@ -104,6 +104,7 @@
     const introBrand    = document.querySelector('.intro-brand');
     const introNotes    = document.querySelector('.intro-notes');
     const introCopy     = document.querySelector('.intro-copy');
+    const imageStage     = document.querySelector('.image-stage');
     const captionElement = document.getElementById('imageCaption');
     const progressFill  = document.getElementById('progressFill');
     const imageCounter  = document.getElementById('imageCounter');
@@ -119,6 +120,18 @@
        作用：提前加载图片到浏览器缓存，切换时无等待
        无需修改
        ========================================================== */
+    /* ==========================================================
+       函数：切换展示页背景主题
+       - 'dark'  → 黑底（第一页）
+       - 'light' → 白底（第二页）
+       配合 CSS .theme-dark / .theme-light 与 0.6s 过渡
+       ========================================================== */
+    function applyStageTheme(theme) {
+        if (!imageStage) return;
+        imageStage.classList.remove('theme-dark', 'theme-light');
+        imageStage.classList.add(theme === 'dark' ? 'theme-dark' : 'theme-light');
+    }
+
     function preloadImages() {
         // 已改为介绍语，无需预加载图片；保留以维持调用处不变
     }
@@ -148,6 +161,7 @@
 
             // 布局切换：brand = 自身介绍页；copy = 介绍语 + 按钮页
             var isBrand = (item.layout === 'brand' || (!item.body && !item.kicker));
+            applyStageTheme(isBrand ? 'dark' : 'light');
             if (introBrand) introBrand.hidden = !isBrand;
             if (introNotes) introNotes.hidden = !isBrand;
             if (introCopy)  introCopy.hidden  = isBrand;
@@ -504,6 +518,7 @@
 
         var first = intros[0];
         var firstIsBrand = (first.layout === 'brand' || (!first.body && !first.kicker));
+        applyStageTheme(firstIsBrand ? 'dark' : 'light');
         if (introBrand) introBrand.hidden = !firstIsBrand;
         if (introNotes) introNotes.hidden = !firstIsBrand;
         if (introCopy)  introCopy.hidden  = firstIsBrand;

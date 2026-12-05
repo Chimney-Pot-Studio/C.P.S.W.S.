@@ -310,7 +310,22 @@ body {
     border-radius: 0;
     box-shadow: none;
     overflow: hidden;
-    background: #ffffff;
+    /* ★ 背景随页切换：默认浅色（白），深色页加 .theme-dark */
+    background: var(--stage-bg, #ffffff);
+    color: var(--stage-fg, #2b2418);
+    transition: background 0.6s ease, color 0.6s ease;
+}
+
+/* 深色页：黑底 + 浅色前景 */
+.image-stage.theme-dark {
+    --stage-bg: #000000;
+    --stage-fg: #ffffff;
+}
+
+/* 浅色页：白底 + 深色前景 */
+.image-stage.theme-light {
+    --stage-bg: #ffffff;
+    --stage-fg: #2b2418;
 }
 
 .image-container {
@@ -356,6 +371,29 @@ body {
     display: block;
 }
 
+/* ---- 主题适配：SVG 与按钮 ----
+   黑底（theme-dark）时：深色 SVG 反白、按钮改描边浅色
+   白底（theme-light）时：默认深色 + 实底按钮 */
+.image-stage.theme-dark .intro-brand-hex,
+.image-stage.theme-dark .intro-brand-text {
+    filter: brightness(0) invert(1);
+}
+
+.image-stage.theme-light .intro-brand-hex,
+.image-stage.theme-light .intro-brand-text {
+    filter: none;
+}
+
+.image-stage.theme-dark .intro-cta {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+}
+.image-stage.theme-dark .intro-cta:hover {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(255, 255, 255, 0.85);
+}
+
 /* ---- 三个关键词 ---- */
 .intro-keywords {
     display: flex;
@@ -368,16 +406,20 @@ body {
     font-size: clamp(1.4rem, 3.6vw, 2.6rem);
     font-weight: 600;
     letter-spacing: 0.28em;              /* 关键词拉开字距 */
-    color: #2b2418;
+    color: var(--stage-fg, #2b2418);     /* 跟随背景主题（黑底白字/白底黑字） */
     padding: 0.1em 0.15em;
-    border-bottom: 2px solid rgba(138, 90, 43, 0.45);   /* 下划线强调 */
+    border-bottom: 2px solid currentColor;   /* 下划线跟随文字色 */
+    opacity: 1;
+    transition: color 0.6s ease, border-color 0.6s ease;
 }
 
 /* ---- 待填桩：后续把省略号换成实际文字即可 ---- */
 .intro-notes {
     font-size: clamp(1rem, 2.2vw, 1.5rem);
     line-height: 2.1;
-    color: rgba(43, 36, 24, 0.55);
+    color: var(--stage-fg, #2b2418);
+    opacity: 0.6;                        /* 用透明度区分层次，颜色仍跟随主题 */
+    transition: color 0.6s ease, opacity 0.6s ease;
 }
 
 .intro-notes p {
@@ -426,8 +468,10 @@ body {
     font-weight: 700;
     letter-spacing: 0.42em;
     text-transform: uppercase;
-    color: #8a5a2b;
+    color: var(--stage-fg, #2b2418);
+    opacity: 0.65;
     margin-bottom: 2rem;
+    transition: color 0.6s ease, opacity 0.6s ease;
 }
 
 /* 正文介绍语 */
@@ -435,8 +479,9 @@ body {
     font-size: clamp(1.25rem, 3.2vw, 2.4rem);
     line-height: 1.75;
     font-weight: 500;
-    color: #2b2418;
+    color: var(--stage-fg, #2b2418);
     letter-spacing: 0.02em;
+    transition: color 0.6s ease;
 }
 
 /* 深色文字下保持纸纹可读 */
