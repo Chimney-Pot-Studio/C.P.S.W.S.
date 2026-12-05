@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SCP 基金会 - SCPWS</title>
     <link rel="stylesheet" href="style.css?v=15">
+    <link rel="stylesheet" href="editor.css?v=1">
 </head>
 <body>
     <!-- 顶部导航栏 -->
@@ -151,6 +152,60 @@
         <p>© 2026 SCP 基金会。保留所有权利。</p>
     </footer>
 
-    <script src="app.js?v=6"></script>
+    <script src="js/app.js?v=6"></script>
+
+    <!-- ============================================================
+         本地页面编辑器（仿 Wikidot 编辑界面）
+         - 每个 tab-panel 底部会出现「编辑本页」按钮
+         - 点击后从右侧滑出编辑器，可编辑 HTML / JS / CSS
+         - 本机离线保存到 localStorage，刷新后生效
+         - 结构：遮罩 + 面板（工具条 / 源页签 / 编辑区+预览 / 状态栏）
+         ============================================================ -->
+    <div class="editor-overlay" id="editorOverlay"></div>
+    <aside class="editor-panel" id="editorPanel" aria-hidden="true" role="dialog" aria-label="页面编辑器">
+
+        <!-- 工具条 -->
+        <div class="editor-toolbar">
+            <span class="editor-title">页面编辑<span class="editor-page-id" id="editorPageId"></span></span>
+            <button class="editor-btn" id="editorPreviewToggle" type="button">预览</button>
+            <button class="editor-btn editor-btn--danger" id="editorResetBtn" type="button">重置</button>
+            <button class="editor-btn" id="editorCloseBtn" type="button">关闭</button>
+            <button class="editor-btn editor-btn--primary" id="editorSaveBtn" type="button">保存</button>
+        </div>
+
+        <!-- 源页签 -->
+        <div class="editor-tabs" id="editorTabs">
+            <button class="editor-tab is-active" type="button" data-source="html">HTML</button>
+            <button class="editor-tab" type="button" data-source="js">JS</button>
+            <button class="editor-tab" type="button" data-source="css">CSS</button>
+        </div>
+
+        <!-- 主体：三个编辑区 + 预览 -->
+        <div class="editor-body">
+            <div class="editor-pane is-active" data-source="html">
+                <textarea class="editor-textarea" id="editorSourceHtml" spellcheck="false"
+                          placeholder="在此编辑该页面的 HTML……"></textarea>
+            </div>
+            <div class="editor-pane" data-source="js">
+                <textarea class="editor-textarea" id="editorSourceJs" spellcheck="false"
+                          placeholder="该页暂无独立 JS。此处内容仅在预览中注入，暂不应用到线上页面。"></textarea>
+            </div>
+            <div class="editor-pane" data-source="css">
+                <textarea class="editor-textarea" id="editorSourceCss" spellcheck="false"
+                          placeholder="该页暂无独立 CSS。此处内容仅在预览中注入，暂不应用到线上页面。"></textarea>
+            </div>
+            <iframe class="editor-preview" id="editorPreview" title="预览"
+                    sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+
+        <!-- 状态栏 -->
+        <div class="editor-status" id="editorStatus">
+            <span id="editorStatusDirty">已保存</span>
+            <span id="editorStatusCount"></span>
+            <span id="editorStatusSaved"></span>
+        </div>
+    </aside>
+
+    <script src="js/editor.js?v=1" defer></script>
 </body>
 </html>
