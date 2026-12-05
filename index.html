@@ -12,7 +12,7 @@
     <!-- ============================================================
          样式文件 - 统一在 style.css 中管理
          ============================================================ -->
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=3">
     <link rel="stylesheet" href="css/_nav.css">
     <link rel="stylesheet" href="css/_nav-btn.css">
 </head>
@@ -31,7 +31,7 @@
                 <div class="nav-item nav-item--dropdown">
                     <button class="nav-btn" id="navProductBtn" aria-haspopup="true" aria-expanded="false">产品</button>
                     <div class="nav-dropdown" id="navProductDropdown">
-                        <a href="./scpws/index.html" class="nav-dropdown-link">scp-free写作网站</a>
+                        <a href="./scp-free/index.html" class="nav-dropdown-link">scp-free写作网站</a>
                     </div>
                 </div>
                 <button class="nav-btn">下载</button>
@@ -50,7 +50,7 @@
             <button class="nav-drawer-close" id="navDrawerClose" aria-label="关闭侧栏">&times;</button>
         </div>
         <ul class="nav-drawer-list">
-            <li><a href="./scpws/index.html" class="nav-drawer-link">scp-free写作网站</a></li>
+            <li><a href="./scp-free/index.html" class="nav-drawer-link">scp-free写作网站</a></li>
         </ul>
     </aside>
 
@@ -125,16 +125,45 @@
                 <!-- ★ 可替换：画廊标题 -->
                 <h2 class="gallery-title"></h2>
 
-                <!-- ★ 核心：介绍语展示区 - 全屏铺满，无圆角
-                     （结构未变：仍是单一 #dynamicImage 容器供 JS 淡入淡出） -->
+                <!-- ★ 核心：介绍区 - 全屏铺满，无圆角
+                     （#dynamicImage 容器不变，JS 淡入淡出特效不变）
+                     · 第一页：左上角 Logo + 三个关键词 + 待填桩
+                     · 第二页：介绍语 + 淡入的跳转按钮 -->
                 <div class="image-stage">
                     <div class="image-container">
                         <div class="intro-card" id="dynamicImage">
                             <div class="intro-card-inner">
-                                <div class="intro-card-kicker" id="introKicker">C.P.S.</div>
-                                <div class="intro-card-body" id="introBody">
-                                    Chimney Pot Studio 成立于对创作工具的执念。
+
+                                <!-- 左上角偏下：六边形 + cpsl.svg -->
+                                <div class="intro-brand">
+                                    <img src="img/logok.svg" alt="Logo" class="intro-brand-hex">
+                                    <img src="img/cpsl.svg" alt="C.P.S." class="intro-brand-text">
                                 </div>
+
+                                <!-- 关键词 -->
+                                <div class="intro-keywords">
+                                    <span class="intro-keyword">创新</span>
+                                    <span class="intro-keyword">易用</span>
+                                    <span class="intro-keyword">高效</span>
+                                </div>
+
+                                <!-- ★ 待填桩：后续把省略号换成实际文字即可 -->
+                                <div class="intro-notes" id="introNotes">
+                                    <p>…………</p>
+                                    <p>…………</p>
+                                    <p>…………</p>
+                                </div>
+
+                                <!-- 介绍语（JS 淡入淡出，默认隐藏，由内容切换显示） -->
+                                <div class="intro-copy">
+                                    <div class="intro-card-kicker" id="introKicker"></div>
+                                    <div class="intro-card-body" id="introBody"></div>
+                                    <!-- 跳转按钮（淡入出现，第二页内容填入时显示） -->
+                                    <a class="intro-cta" id="introCta" href="./scp-free/index.html" hidden>
+                                        进入 SCP-FREE
+                                    </a>
+                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -185,7 +214,7 @@
     <!-- ============================================================
          ★ JavaScript 文件
          ============================================================ -->
-    <script src="js/main.js?v=8"></script>
+    <script src="js/main.js?v=9"></script>
 
     <!-- 导航按钮 active 状态逻辑 -->
     <script>

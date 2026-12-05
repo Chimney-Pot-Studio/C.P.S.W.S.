@@ -34,21 +34,30 @@
             { kicker: 'C.P.S.', caption: '理念', body: '我们相信工具应当服务创作。' }
 
        ========================================================== */
+    /* ★ 只启用两页；其余页尚未完成，先注释掉
+       需要启用时，取消对应条目注释即可 */
     const intros = [
         {
-            kicker: 'C.P.S.',
-            caption: '理念',
-            body: 'Chimney Pot Studio 成立于一个简单的执念——创作工具应当服从创作者，而不是相反。'
+            /* 第一页：自身介绍 —— 显示左上角 Logo + 三个关键词 + 待填桩
+               （body 留空：文案由 HTML 的 .intro-brand / .intro-notes 提供） */
+            kicker: '',
+            caption: '创新 · 易用 · 高效',
+            body: '',
+            layout: 'brand'
         },
+        {
+            /* 第二页：引导到 scp-free —— 介绍语 + 淡入的跳转按钮 */
+            kicker: 'SCP-FREE',
+            caption: '去写点什么',
+            body: '想要自由发挥您的想象力写一些志怪文章，亦或想要抒发自己的感情，请到 scp-free。',
+            layout: 'copy',
+            cta: { text: '进入 SCP-FREE', href: './scp-free/index.html' }
+        }
+        /* —— 以下页面尚未完成，暂时停用 ——
         {
             kicker: 'C.P.S.',
             caption: '方向',
             body: '我们做轻量、专注、不打扰的写作与阅读工具，去掉一切与创作无关的噪音。'
-        },
-        {
-            kicker: 'C.P.S.',
-            caption: 'SCP-FREE',
-            body: 'SCP-Free 写作网站是我们交出的第一份答卷：一个干净的档案馆，让文字自己说话。'
         },
         {
             kicker: 'C.P.S.',
@@ -60,6 +69,7 @@
             caption: '承诺',
             body: '没有弹窗，没有追踪，没有为了留存而设计的陷阱。打开就能写，关掉也不会有负担。'
         }
+        */
     ];
 
     /* ★ 可扩展：想增加更多介绍页？按下面格式继续加即可
@@ -90,6 +100,10 @@
     const introCard     = document.getElementById('dynamicImage');
     const introKicker   = document.getElementById('introKicker');
     const introBody     = document.getElementById('introBody');
+    const introCta      = document.getElementById('introCta');
+    const introBrand    = document.querySelector('.intro-brand');
+    const introNotes    = document.querySelector('.intro-notes');
+    const introCopy     = document.querySelector('.intro-copy');
     const captionElement = document.getElementById('imageCaption');
     const progressFill  = document.getElementById('progressFill');
     const imageCounter  = document.getElementById('imageCounter');
@@ -128,11 +142,33 @@
         introCard.style.opacity = '0';
         introCard.style.transform = 'scale(1.02)';
 
-        // 延时后更换介绍语并淡入
+        // 延时后更换内容并淡入
         setTimeout(function () {
-            introKicker.textContent = intros[index].kicker;
-            introBody.textContent = intros[index].body;
-            captionElement.textContent = intros[index].caption;
+            var item = intros[index];
+
+            // 布局切换：brand = 自身介绍页；copy = 介绍语 + 按钮页
+            var isBrand = (item.layout === 'brand' || (!item.body && !item.kicker));
+            if (introBrand) introBrand.hidden = !isBrand;
+            if (introNotes) introNotes.hidden = !isBrand;
+            if (introCopy)  introCopy.hidden  = isBrand;
+
+            // 介绍语内容
+            introKicker.textContent = item.kicker || '';
+            introBody.textContent   = item.body || '';
+            captionElement.textContent = item.caption;
+
+            // 跳转按钮：仅 copy 布局且配置了 cta 时显示
+            if (introCta) {
+                if (!isBrand && item.cta && item.cta.href) {
+                    introCta.href = item.cta.href;
+                    introCta.textContent = item.cta.text || '了解更多';
+                    introCta.hidden = false;
+                    introCta.classList.add('is-visible');   // 触发 CSS 淡入
+                } else {
+                    introCta.hidden = true;
+                    introCta.classList.remove('is-visible');
+                }
+            }
 
             // ★ 淡入阶段 —— 与原来的图片切换完全一致
             introCard.style.opacity = '1';
@@ -466,9 +502,15 @@
         preloadImages();
         updateProgressUI(0);
 
-        introKicker.textContent = intros[0].kicker;
-        introBody.textContent = intros[0].body;
-        captionElement.textContent = intros[0].caption;
+        var first = intros[0];
+        var firstIsBrand = (first.layout === 'brand' || (!first.body && !first.kicker));
+        if (introBrand) introBrand.hidden = !firstIsBrand;
+        if (introNotes) introNotes.hidden = !firstIsBrand;
+        if (introCopy)  introCopy.hidden  = firstIsBrand;
+        if (introCta) introCta.hidden = true;
+        introKicker.textContent = '';
+        introBody.textContent = '';
+        captionElement.textContent = first.caption;
 
         // 初始化六边形尺寸（SVG 自带宽高比，无需 JS 干预）
         // initHexagonSizing();

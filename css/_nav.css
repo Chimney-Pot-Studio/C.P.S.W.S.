@@ -64,7 +64,7 @@
     height: 40%;               /* ★ Logo 文字高度，相对于导航栏 */
     width: auto;                /* 保持原始宽高比 */
     display: block;
-    margin-left: -6.5vmin;      /* 向左移动一点，随视口等比例缩放 */
+    margin-left: -15vmin;      /* ★ C.P.S. 插入后调小，避免文字被推出六边形 */
 }
 
 /* ============================================================
@@ -101,7 +101,7 @@
     font-family: "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
     font-size: 2.6vmin;               /* ★ 字号，随视口等比缩放 */
     font-weight: 700;
-    letter-spacing: 0.32em;           /* ★ 大写字距 */
+    letter-spacing: 0.1em;           /* ★ 大写字距 */
     color: #ffffff;                   /* 白色，压在深色渐变上 */
     margin-left: 0.4vmin;
     margin-right: -1.2vmin;           /* 抵掉 link-text 的左偏移，保持紧凑 */
@@ -111,7 +111,7 @@
 }
 
 .nav-logo:hover .nav-logo-cps {
-    color: rgba(80, 140, 255, 0.95);  /* 悬停变蓝，与其他按钮一致 */
+/*    color: rgba(80, 140, 255, 0.95);  /* 悬停变蓝，与其他按钮一致 */
 }
 
 @media (max-width: 768px) {

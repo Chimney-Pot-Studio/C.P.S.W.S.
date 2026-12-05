@@ -331,8 +331,93 @@ body {
 }
 
 .intro-card-inner {
-    max-width: 60rem;
-    text-align: center;
+    max-width: 62rem;
+    width: 100%;
+    text-align: left;                /* 居中改左对齐，配合左上角品牌区 */
+}
+
+/* ---- 第一页：左上角偏下的品牌区 ---- */
+.intro-brand {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.6rem, 1.6vw, 1.4rem);
+    margin-bottom: clamp(1.2rem, 3vh, 2.4rem);
+}
+
+.intro-brand-hex {
+    height: clamp(2.4rem, 6vw, 4.2rem);   /* ★ 适中大小，随视口缩放 */
+    width: auto;
+    display: block;
+}
+
+.intro-brand-text {
+    height: clamp(1.1rem, 2.8vw, 1.9rem);
+    width: auto;
+    display: block;
+}
+
+/* ---- 三个关键词 ---- */
+.intro-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.8rem, 2.4vw, 2rem);
+    margin-bottom: clamp(1.2rem, 3vh, 2.2rem);
+}
+
+.intro-keyword {
+    font-size: clamp(1.4rem, 3.6vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: 0.28em;              /* 关键词拉开字距 */
+    color: #2b2418;
+    padding: 0.1em 0.15em;
+    border-bottom: 2px solid rgba(138, 90, 43, 0.45);   /* 下划线强调 */
+}
+
+/* ---- 待填桩：后续把省略号换成实际文字即可 ---- */
+.intro-notes {
+    font-size: clamp(1rem, 2.2vw, 1.5rem);
+    line-height: 2.1;
+    color: rgba(43, 36, 24, 0.55);
+}
+
+.intro-notes p {
+    margin: 0;
+}
+
+
+/* ★ 跳转按钮：opacity 淡入出现，带轻微上移动画 */
+.intro-cta {
+    display: inline-block;
+    margin-top: clamp(1.6rem, 4vh, 2.6rem);
+    padding: 0.85em 2.4em;
+    font-family: inherit;
+    font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #ffffff;
+    text-decoration: none;
+    background: #8a5a2b;
+    border: 1px solid #6f461f;
+    border-radius: 0;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.45s ease, transform 0.45s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.intro-cta:hover {
+    background: #6f461f;
+    border-color: #573617;
+}
+
+/* JS 切换内容后加上此类，触发淡入 */
+.intro-cta.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.intro-copy {
+    text-align: left;
 }
 
 /* 小标语（原图注上方的引导词） */
