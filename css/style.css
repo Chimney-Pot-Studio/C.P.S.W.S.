@@ -355,7 +355,7 @@ body {
 .intro-brand {
     display: flex;
     align-items: center;
-    gap: clamp(0.4rem, 1.2vw, 1rem);
+    gap: clamp(0.4rem, 1.2vh, 1rem);
     margin-bottom: clamp(1.2rem, 3vh, 2.4rem);
 }
 
@@ -369,7 +369,7 @@ body {
     height: clamp(1.9rem, 4.6vw, 3.2rem); /* ★ 同步放大 */
     width: auto;
     display: block;
-    margin-left: clamp(-2.6rem, -6vw, -1.2rem);  /* ★ 左移，与六边形重叠一点 */
+    margin-left: clamp(-17rem, -6vw, 6rem);  /* ★ 左移，与六边形重叠一点 */
 }
 
 /* ---- 主题适配：SVG 与按钮 ----
