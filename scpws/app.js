@@ -56,57 +56,45 @@
     /* 顶栏滚动收起
        关键：只用滚动阈值做一次性的类切换（大栏 / 小栏两种状态），
        缩放完全交给 CSS transition 播放（0.28s），
-       不根据 scrollY 连续计算尺寸 —— 否则中间帧高度不确定会闪烁。
-       --bar-sticky-top 只在状态切换后的固定延迟（动画结束）后更新一次。 */
+       不根据 scrollTop 连续计算尺寸 —— 否则中间帧高度不确定会闪烁。 */
     function initTopBarCollapse() {
         const bar = document.getElementById('top-bar');
         if (!bar) return;
 
-        const COLLAPSE_AT = 60;      // 向下滚动超过 60px 触发收起
+        const scroller = document.getElementById('main-content');
+        const COLLAPSE_AT = 60;      // 主区域向下滚过 60px 触发收起
         const EXPAND_AT = 20;        // 回到 20px 以内展开（迟滞，避免边界抖动）
         let collapsed = false;
         let settleTimer = null;
         let ticking = false;
+        let lastY = -1;
 
-        function syncSidebarOffset() {
-            var h = bar.getBoundingClientRect().height;
-            document.documentElement.style.setProperty(
-                '--bar-sticky-top', h + 'px');
+        function update() {
+            // ★ 页面改为内部区域滚动，读主内容区的 scrollTop
+            var y = scroller ? scroller.scrollTop : window.scrollY;
+            if (y === lastY) { ticking = false; return; }
+            lastY = y;
+            if (!collapsed && y > COLLAPSE_AT) setCollapsed(true);
+            else if (collapsed && y < EXPAND_AT) setCollapsed(false);
+            ticking = false;
         }
 
         function setCollapsed(next) {
             if (next === collapsed) return;
             collapsed = next;
             bar.classList.toggle('is-collapsed', collapsed);
-
-            // ★ 等动画播完再测高度，中间帧不测，避免闪烁
-            clearTimeout(settleTimer);
-            settleTimer = setTimeout(syncSidebarOffset, 300);
         }
 
-        function update() {
-            var y = window.scrollY;
-            if (!collapsed && y > COLLAPSE_AT) setCollapsed(true);
-            else if (collapsed && y < EXPAND_AT) setCollapsed(false);
-            ticking = false;
+        if (scroller) {
+            scroller.addEventListener('scroll', function () {
+                if (!ticking) {
+                    window.requestAnimationFrame(update);
+                    ticking = true;
+                }
+            }, { passive: true });
         }
 
-        window.addEventListener('scroll', function () {
-            if (!ticking) {
-                window.requestAnimationFrame(update);
-                ticking = true;
-            }
-        }, { passive: true });
-
-        // 窗口尺寸变化时重新测量（此时无动画，可直接测）
-        let resizeTimer = null;
-        window.addEventListener('resize', function () {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(syncSidebarOffset, 150);
-        });
-
-        // 初始化：立即写入一次偏移
-        syncSidebarOffset();
+        update();
     }
 
     function switchTab(tabId) {
