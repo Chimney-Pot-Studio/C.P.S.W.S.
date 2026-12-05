@@ -298,6 +298,46 @@
 
     /* 六边形尺寸辅助：已移除（SVG 自带宽高比，无需 JS 干预） */
 
+    /* ==========================================================
+       产品按钮下拉：点击切换，点外部/ESC 关闭
+       ========================================================== */
+    function initNavDropdown() {
+        var productBtn = document.getElementById('navProductBtn');
+        var productItem = productBtn ? productBtn.closest('.nav-item--dropdown') : null;
+        if (!productBtn || !productItem) return;
+
+        productBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = productItem.classList.toggle('is-open');
+            productBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        // 点击框内链接后收起
+        var link = productItem.querySelector('.nav-dropdown-link');
+        if (link) {
+            link.addEventListener('click', function () {
+                productItem.classList.remove('is-open');
+                productBtn.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        // 点击外部关闭
+        document.addEventListener('click', function (e) {
+            if (!productItem.contains(e.target)) {
+                productItem.classList.remove('is-open');
+                productBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // ESC 关闭
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                productItem.classList.remove('is-open');
+                productBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
     // 初始化采样功能
     function initNavColorSampling() {
         // 页面加载时采样一次
@@ -349,6 +389,9 @@
         setTimeout(function () {
             handleScroll();
         }, 50);
+
+        // 初始化产品按钮下拉
+        initNavDropdown();
 
         // 初始化导航栏颜色采样
         initNavColorSampling();

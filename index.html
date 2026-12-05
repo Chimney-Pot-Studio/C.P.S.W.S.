@@ -26,7 +26,13 @@
         </div>
         <div class="nav-links">
             <div class="nav-btn-group">
-                <button class="nav-btn">产品</button>
+                <!-- 产品：带下拉白框 -->
+                <div class="nav-item nav-item--dropdown">
+                    <button class="nav-btn" id="navProductBtn" aria-haspopup="true" aria-expanded="false">产品</button>
+                    <div class="nav-dropdown" id="navProductDropdown">
+                        <a href="../scpws/" class="nav-dropdown-link">scp-free写作网站</a>
+                    </div>
+                </div>
                 <button class="nav-btn">下载</button>
                 <button class="nav-btn">文档</button>
                 <button class="nav-btn">关于</button>

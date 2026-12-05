@@ -121,3 +121,93 @@
         padding: 0 2.1vmin; /* ★ 小屏内边距 - 相应增加 */
     }
 }
+/* ============================================================
+   ⑨ 产品按钮下拉白框
+   ============================================================ */
+.nav-item {
+    position: relative;                 /* 作为下拉框的定位基准 */
+    display: inline-flex;
+}
+
+/* 白框本体：默认隐藏 */
+.nav-dropdown {
+    position: absolute;
+    top: 100%;                          /* 紧贴按钮下沿 */
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 22vmin;
+    margin-top: 0.8vmin;
+    padding: 1.6vmin 2vmin;
+    background: #ffffff;                /* ★ 白方框 */
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 0;                   /* 直角，配合整站扁平风格 */
+    box-shadow: 0 0.6vmin 1.6vmin rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(-0.6vmin);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+    z-index: 1100;                      /* 高于导航栏其他内容 */
+}
+
+/* 小三角指向按钮 */
+.nav-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -1.2vmin;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 1.2vmin;
+    height: 1.2vmin;
+    background: #ffffff;
+    border-left: 1px solid rgba(0, 0, 0, 0.15);
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* 悬停展开（鼠标） */
+.nav-item--dropdown:hover .nav-dropdown,
+/* 点击展开（JS 加 .is-open，触屏/键盘可用） */
+.nav-item--dropdown.is-open .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 展开时按钮自身也同步白底 */
+.nav-item--dropdown:hover .nav-btn,
+.nav-item--dropdown.is-open .nav-btn {
+    color: rgba(0, 0, 0, 0.85);
+}
+.nav-item--dropdown:hover .nav-btn::before,
+.nav-item--dropdown.is-open .nav-btn::before {
+    opacity: 1;
+}
+
+/* 框内文字链接 */
+.nav-dropdown-link {
+    display: block;
+    font-family: inherit;
+    font-size: 2.4vmin;                 /* ★ 字号，随视口等比例缩放 */
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgba(0, 0, 0, 0.85);         /* 白底上的深色字 */
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.6vmin 1vmin;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-dropdown-link:hover {
+    color: rgba(80, 140, 255, 0.95);    /* 悬停变蓝 */
+    background: rgba(0, 0, 0, 0.04);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .nav-dropdown {
+        min-width: 30vmin;
+        padding: 2vmin 2.6vmin;
+    }
+    .nav-dropdown-link {
+        font-size: 1.6vmin;
+    }
+}
