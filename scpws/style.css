@@ -105,10 +105,12 @@ a:hover {
 #top-bar.is-collapsed #top-bar-inner {
     padding: 6px 32px;
     gap: 14px;
+    min-height: 0;
 }
 #top-bar.is-collapsed .top-bar-logo {
     height: 44px;
     width: 44px;
+    margin-bottom: 0;
 }
 #top-bar.is-collapsed #logo .site-name {
     font-size: 19px;
@@ -128,7 +130,7 @@ a:hover {
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding: 18px 32px;
+    padding: 8px 32px;
     flex-wrap: wrap;
     transition: padding 0.25s ease;
 }
@@ -146,7 +148,15 @@ a:hover {
     width: 96px;
     display: block;
     flex-shrink: 0;
-    transition: height 0.25s ease, width 0.25s ease;
+    transition: height 0.25s ease, width 0.25s ease, margin 0.25s ease;
+}
+
+/* ★ 顶栏限高：Logo 用负 margin 向下溢出，不把顶栏撑高 */
+#top-bar-inner {
+    min-height: 96px;
+}
+.top-bar-logo {
+    margin-bottom: -18px;          /* 96px logo 溢出边界，视觉更大但不增高顶栏 */
 }
 
 /* 标题块：主标题在上，格言在下（竖排） */
@@ -225,6 +235,12 @@ a:hover {
     padding: 20px 16px;
     font-size: 12px;
     flex-shrink: 0;
+    /* ★ 侧栏独立 sticky：顶栏遮不住侧栏内容 */
+    position: sticky;
+    top: var(--bar-sticky-top, 0px);
+    height: calc(100vh - var(--bar-sticky-top, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .side-block {
@@ -272,7 +288,7 @@ a:hover {
     flex: 1;
     background: transparent;
     padding: 28px 40px;
-    overflow-y: auto;
+    min-width: 0;
 }
 
 /* 页面标题 */

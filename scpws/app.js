@@ -53,7 +53,8 @@
         initTopBarCollapse();
     }
 
-    /* 顶栏滚动收起：向下滚动加 .is-collapsed，回到顶部移除 */
+    /* 顶栏滚动收起：向下滚动加 .is-collapsed，回到顶部移除
+       并同步把实际顶栏高度写入 --bar-sticky-top，让 sticky 侧栏不被遮住 */
     function initTopBarCollapse() {
         const bar = document.getElementById('top-bar');
         if (!bar) return;
@@ -65,6 +66,12 @@
             } else {
                 bar.classList.remove('is-collapsed');
             }
+            // 顶栏高度可能正处在过渡中，延迟一帧读取真实高度
+            window.requestAnimationFrame(function () {
+                var h = bar.getBoundingClientRect().height;
+                document.documentElement.style.setProperty(
+                    '--bar-sticky-top', h + 'px');
+            });
             ticking = false;
         }
 
@@ -74,6 +81,13 @@
                 ticking = true;
             }
         }, { passive: true });
+
+        // 窗口尺寸变化时也要重新测量
+        window.addEventListener('resize', function () {
+            var h = bar.getBoundingClientRect().height;
+            document.documentElement.style.setProperty(
+                '--bar-sticky-top', h + 'px');
+        });
 
         update();
     }
