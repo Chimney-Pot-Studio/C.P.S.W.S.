@@ -242,12 +242,8 @@ a:hover {
     padding: 20px 16px;
     font-size: 12px;
     flex-shrink: 0;
-    /* ★ 侧栏独立 sticky：顶栏遮不住侧栏内容 */
-    position: sticky;
-    top: var(--bar-sticky-top, 0px);
-    height: calc(100vh - var(--bar-sticky-top, 0px));
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    /* ★ 侧栏整页滚动：跟随主内容，不 sticky、不内部滚动 */
+    align-self: stretch;
 }
 
 .side-block {
