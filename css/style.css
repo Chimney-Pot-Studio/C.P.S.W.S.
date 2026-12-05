@@ -365,11 +365,29 @@ body {
     display: block;
 }
 
+/* ★ 定位基准：容器尺寸由六边形决定 */
+.intro-brand-mark {
+    position: relative;
+    display: block;
+    line-height: 0;
+}
+
+.intro-brand-hex {
+    height: clamp(4.2rem, 10vw, 7.2rem);  /* ★ 放大：随视口缩放 */
+    width: auto;
+    display: block;
+}
+
+/* ★ cpsl.svg 绝对居中于六边形 —— 左偏移用百分比，
+   与六边形同比例缩放，任何分辨率下都稳定在中部 */
 .intro-brand-text {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     height: clamp(1.9rem, 4.6vw, 3.2rem); /* ★ 同步放大 */
     width: auto;
     display: block;
-    margin-left: clamp(-4.6rem, -11vw, -2.4rem);  /* ★ 左移进六边形中部 */
 }
 
 /* ---- 主题适配：SVG 与按钮 ----
