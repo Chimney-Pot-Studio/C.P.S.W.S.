@@ -25,26 +25,45 @@
        ★ 配置区 —— 从这里开始改
        ========================================================== */
 
-    /* 1. images 数组：定义所有要展示的图片
-          - url     : 图片路径（相对路径或绝对 URL）
-          - caption : 图片对应的标题文字
+    /* 1. intros 数组：定义滚动翻页要展示的介绍语
+          - kicker  : 小标语（卡片上方的大写引导词）
+          - caption : 图片标题（底部字幕，保留原字段名）
+          - body    : 介绍语正文
 
           示例：
-            { url: 'img/product-1.jpg', caption: '产品外观' }
-            { url: 'img/product-2.jpg', caption: '核心功能' }
+            { kicker: 'C.P.S.', caption: '理念', body: '我们相信工具应当服务创作。' }
 
        ========================================================== */
-    const images = [
-        { url: 'https://picsum.photos/1920/1080?random=101', caption: '特性一：极简设计' },
-        { url: 'https://picsum.photos/1920/1080?random=102', caption: '特性二：强劲性能' },
-        { url: 'https://picsum.photos/1920/1080?random=103', caption: '特性三：智能体验' },
-        { url: 'https://picsum.photos/1920/1080?random=104', caption: '特性四：安全可靠' },
-        { url: 'https://picsum.photos/1920/1080?random=105', caption: '特性五：全球服务' },
+    const intros = [
+        {
+            kicker: 'C.P.S.',
+            caption: '理念',
+            body: 'Chimney Pot Studio 成立于一个简单的执念——创作工具应当服从创作者，而不是相反。'
+        },
+        {
+            kicker: 'C.P.S.',
+            caption: '方向',
+            body: '我们做轻量、专注、不打扰的写作与阅读工具，去掉一切与创作无关的噪音。'
+        },
+        {
+            kicker: 'C.P.S.',
+            caption: 'SCP-FREE',
+            body: 'SCP-Free 写作网站是我们交出的第一份答卷：一个干净的档案馆，让文字自己说话。'
+        },
+        {
+            kicker: 'C.P.S.',
+            caption: '工程',
+            body: '同样一套手工打磨的渲染与排版内核，支撑起从桌面到移动端的一致的阅读体验。'
+        },
+        {
+            kicker: 'C.P.S.',
+            caption: '承诺',
+            body: '没有弹窗，没有追踪，没有为了留存而设计的陷阱。打开就能写，关掉也不会有负担。'
+        }
     ];
 
-    /* ★ 可扩展：想增加更多图片？按下面格式继续加即可
-    { url: 'img/product-6.jpg', caption: '特性六：...' },
-    { url: 'img/product-7.jpg', caption: '特性七：...' },
+    /* ★ 可扩展：想增加更多介绍页？按下面格式继续加即可
+    { kicker: 'C.P.S.', caption: '新的一页', body: '……' },
     */
 
     /* ==========================================================
@@ -64,10 +83,13 @@
        以下为内部逻辑，一般不需要修改
        ========================================================== */
 
-    const totalImages = images.length;
+    const totalIntros = intros.length;
+    const totalImages = totalIntros;
 
-    // DOM 元素引用
-    const imgElement    = document.getElementById('dynamicImage');
+    // DOM 元素引用（介绍语卡片）
+    const introCard     = document.getElementById('dynamicImage');
+    const introKicker   = document.getElementById('introKicker');
+    const introBody     = document.getElementById('introBody');
     const captionElement = document.getElementById('imageCaption');
     const progressFill  = document.getElementById('progressFill');
     const imageCounter  = document.getElementById('imageCounter');
@@ -84,10 +106,7 @@
        无需修改
        ========================================================== */
     function preloadImages() {
-        images.forEach(function (img) {
-            var image = new Image();
-            image.src = img.url;
-        });
+        // 已改为介绍语，无需预加载图片；保留以维持调用处不变
     }
 
     /* ==========================================================
@@ -105,18 +124,19 @@
 
         currentIndex = index;
 
-        // ★ 淡出阶段 —— 可调整 opacity 和 transform 效果
-        imgElement.style.opacity = '0';
-        imgElement.style.transform = 'scale(1.02)';
+        // ★ 淡出阶段 —— 与原来的图片切换完全一致
+        introCard.style.opacity = '0';
+        introCard.style.transform = 'scale(1.02)';
 
-        // 延时后更换图片并淡入
+        // 延时后更换介绍语并淡入
         setTimeout(function () {
-            imgElement.src = images[index].url;
-            captionElement.textContent = images[index].caption;
+            introKicker.textContent = intros[index].kicker;
+            introBody.textContent = intros[index].body;
+            captionElement.textContent = intros[index].caption;
 
-            // ★ 淡入阶段 —— 可调整 opacity 和 transform 效果
-            imgElement.style.opacity = '1';
-            imgElement.style.transform = 'scale(1)';
+            // ★ 淡入阶段 —— 与原来的图片切换完全一致
+            introCard.style.opacity = '1';
+            introCard.style.transform = 'scale(1)';
 
             // 更新进度条和计数器
             updateProgressUI(index);
@@ -446,8 +466,9 @@
         preloadImages();
         updateProgressUI(0);
 
-        imgElement.src = images[0].url;
-        captionElement.textContent = images[0].caption;
+        introKicker.textContent = intros[0].kicker;
+        introBody.textContent = intros[0].body;
+        captionElement.textContent = intros[0].caption;
 
         // 初始化六边形尺寸（SVG 自带宽高比，无需 JS 干预）
         // initHexagonSizing();

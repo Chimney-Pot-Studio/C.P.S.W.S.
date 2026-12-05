@@ -12,7 +12,7 @@
     <!-- ============================================================
          样式文件 - 统一在 style.css 中管理
          ============================================================ -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
     <link rel="stylesheet" href="css/_nav.css">
     <link rel="stylesheet" href="css/_nav-btn.css">
 </head>
@@ -125,19 +125,18 @@
                 <!-- ★ 可替换：画廊标题 -->
                 <h2 class="gallery-title"></h2>
 
-                <!-- ★ 核心：图片展示区 - 全屏铺满，无圆角 -->
+                <!-- ★ 核心：介绍语展示区 - 全屏铺满，无圆角
+                     （结构未变：仍是单一 #dynamicImage 容器供 JS 淡入淡出） -->
                 <div class="image-stage">
                     <div class="image-container">
-                        <!--
-                             ★ 可替换：图片路径
-                             默认使用占位图，替换为你的图片路径即可
-                             例如：src="img/product-1.jpg"
-                        -->
-                        <img 
-                            id="dynamicImage" 
-                            src="https://picsum.photos/1920/1080?random=1" 
-                            alt="展示图片"
-                        >
+                        <div class="intro-card" id="dynamicImage">
+                            <div class="intro-card-inner">
+                                <div class="intro-card-kicker" id="introKicker">C.P.S.</div>
+                                <div class="intro-card-body" id="introBody">
+                                    Chimney Pot Studio 成立于对创作工具的执念。
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -186,7 +185,7 @@
     <!-- ============================================================
          ★ JavaScript 文件
          ============================================================ -->
-    <script src="js/main.js?v=7"></script>
+    <script src="js/main.js?v=8"></script>
 
     <!-- 导航按钮 active 状态逻辑 -->
     <script>
