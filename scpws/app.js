@@ -48,6 +48,34 @@
         const initialHash = window.location.hash.replace('#', '');
         const startTab = tabs.includes(initialHash) ? initialHash : 'home';
         switchTab(startTab);
+
+        // 向下滚动时收起顶栏
+        initTopBarCollapse();
+    }
+
+    /* 顶栏滚动收起：向下滚动加 .is-collapsed，回到顶部移除 */
+    function initTopBarCollapse() {
+        const bar = document.getElementById('top-bar');
+        if (!bar) return;
+
+        let ticking = false;
+        function update() {
+            if (window.scrollY > 40) {
+                bar.classList.add('is-collapsed');
+            } else {
+                bar.classList.remove('is-collapsed');
+            }
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                window.requestAnimationFrame(update);
+                ticking = true;
+            }
+        }, { passive: true });
+
+        update();
     }
 
     function switchTab(tabId) {
