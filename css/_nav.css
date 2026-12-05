@@ -60,11 +60,23 @@
     display: block;
 }
 
-.nav-logo-text {
-    height: 40%;               /* ★ Logo 文字高度，相对于导航栏 */
-    width: auto;                /* 保持原始宽高比 */
+/* ★ 定位基准：容器尺寸由六边形决定，cpsl.svg 基于它居中，
+   不受视口单位影响 —— 任何分辨率下都稳定在六边形中部 */
+.nav-logo-mark {
+    position: relative;
     display: block;
-    margin-left: -15vmin;      /* ★ C.P.S. 插入后调小，避免文字被推出六边形 */
+    line-height: 0;
+    flex-shrink: 0;
+}
+
+.nav-logo-text {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 40%;               /* ★ Logo 文字高度，随六边形缩放 */
+    width: auto;
+    display: block;
 }
 
 /* ============================================================
