@@ -17,6 +17,10 @@
     --placeholder-bg: #faf8f0;
     --divider-color: rgba(184, 169, 142, 0.5);
 
+    /* ★★ 徽标调整入口 ★★ */
+    --scp-logo-color: #ffffff;      /* 徽标颜色 */
+    --scp-logo-stroke: 6;           /* 线条粗细（viewBox 100 单位） */
+
     /* 顶栏（Sigma-9 深色）：包裹标题 + 导航按钮 */
     --scp-bar-bg: #1a1a1a;
     --scp-bar-text: #e8e8e8;
@@ -78,6 +82,8 @@ a:hover {
    顶部栏（#top-bar）— 仿 SCP Wiki Sigma-9
    ============================================================ */
 #top-bar {
+    --scp-logo-color: var(--scp-bar-text);
+    --scp-logo-stroke: 6;
     background: var(--scp-bar-bg);
     color: var(--scp-bar-text);
     position: sticky;

@@ -4,14 +4,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SCP 基金会 - SCPWS</title>
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
     <!-- 顶部导航栏 -->
     <nav id="top-bar">
         <div id="top-bar-inner">
             <div id="top-bar-left">
-                <img src="img/scp-logo.svg" alt="SCP 徽标" class="top-bar-logo">
+                <svg class="top-bar-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="SCP 徽标">
+  <!-- ============================================================
+       SCP 基金会徽标 — 手绘单色版
+       参照官方 header-logo.svg 结构重绘：
+         外圈：带上下缺口的圆环
+         内部：三个朝内箭头组成的三角形 + 中心下箭头
+       ★ 调整入口（改这里即可，全部用 CSS 变量）
+         颜色   --scp-logo-color   (默认 #ffffff 白)
+         粗细   --scp-logo-stroke  (默认 6)
+       ★ 结构尺寸都在 viewBox 100 坐标系内，等比缩放不失真
+       ============================================================ -->
+
+  <g fill="none"
+     stroke="var(--scp-logo-color, #ffffff)"
+     stroke-width="var(--scp-logo-stroke, 6)"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <!-- ① 外圈圆环：带上下两个缺口（左右绘弧，上下开口）
+           半径 40，缺口在顶部 (90,10)-(50,50) 与底部 (50,50)-(10,90)
+           用 path 避免 stroke-dasharray 端口不齐 -->
+    <path d="M 10.7 26.5
+             A 40 40 0 1 1 10.7 73.5" />
+
+    <!-- ② 外圈缺口封口短线（让断口平整，近似官方的双缺口） -->
+
+    <!-- ③ 内部三角：三个朝内箭头
+            顶点：上(50,22) 左下(24,68) 右下(76,68)
+            每条边从中点断开，两端画箭头杆，形成官方"三箭头环抱"样式 -->
+    <!-- 上箭头：从顶点竖直向下 -->
+    <path d="M 50 22 L 50 42" />
+    <path d="M 50 42 L 44 34" />
+    <path d="M 50 42 L 56 34" />
+
+    <!-- 左下箭头：从左下顶点朝右上 -->
+    <path d="M 24 68 L 39 56" />
+    <path d="M 39 56 L 33 48" />
+    <path d="M 39 56 L 42 64" />
+
+    <!-- 右下箭头：从右下顶点朝左上 -->
+    <path d="M 76 68 L 61 56" />
+    <path d="M 61 56 L 67 48" />
+    <path d="M 61 56 L 58 64" />
+
+    <!-- ④ 中心下箭头（官方中心圆内的向下箭头） -->
+    <path d="M 50 48 L 50 68" />
+    <path d="M 50 68 L 43 61" />
+    <path d="M 50 68 L 57 61" />
+
+    <!-- ⑤ 中心小圆（包裹下箭头） -->
+    <circle cx="50" cy="56" r="17" stroke-width="var(--scp-logo-stroke, 6)" />
+  </g>
+</svg>
                 <div id="top-bar-heading">
                     <div id="logo">
                         <span class="site-name">SCP Foundation</span>
