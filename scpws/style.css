@@ -98,19 +98,32 @@ a:hover {
     background: #8a5a2b;
 }
 
-/* ===== 滚动收起态：向下滚动后 JS 加 .is-collapsed ===== */
+/* ===== 滚动收起态：一次性类切换 + 单一 transition，不随滚动位置渐变 ===== */
+#top-bar,
+#top-bar-inner {
+    will-change: padding;
+}
+
+#top-bar .top-bar-logo,
+#top-bar #logo .site-name,
+#top-bar #logo .site-sub,
+#top-bar .nav-link,
+#top-bar-inner {
+    transition-duration: 0.28s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 #top-bar.is-collapsed {
     border-bottom-width: 2px;
 }
 #top-bar.is-collapsed #top-bar-inner {
-    padding: 6px 32px;
+    padding: 4px 32px;
     gap: 14px;
-    min-height: 0;
 }
 #top-bar.is-collapsed .top-bar-logo {
-    height: 44px;
-    width: 44px;
-    margin-bottom: 0;
+    height: 40px;
+    width: 40px;
+    margin-top: 0;
 }
 #top-bar.is-collapsed #logo .site-name {
     font-size: 19px;
@@ -132,7 +145,7 @@ a:hover {
     gap: 24px;
     padding: 8px 32px;
     flex-wrap: wrap;
-    transition: padding 0.25s ease;
+    align-items: flex-start;
 }
 
 /* 左侧：徽标 + 标题区 */
@@ -142,21 +155,15 @@ a:hover {
     gap: 16px;
 }
 
-/* ★ 徽标：大尺寸，专门展示 */
+/* ★ 徽标：72px，向上对齐 */
 .top-bar-logo {
-    height: 96px;
-    width: 96px;
+    height: 72px;
+    width: 72px;
     display: block;
     flex-shrink: 0;
+    align-self: flex-start;                 /* 贴顶不居中 */
+    margin-top: -12px;                      /* 再往上挪一点 */
     transition: height 0.25s ease, width 0.25s ease, margin 0.25s ease;
-}
-
-/* ★ 顶栏限高：Logo 用负 margin 向下溢出，不把顶栏撑高 */
-#top-bar-inner {
-    min-height: 96px;
-}
-.top-bar-logo {
-    margin-bottom: -18px;          /* 96px logo 溢出边界，视觉更大但不增高顶栏 */
 }
 
 /* 标题块：主标题在上，格言在下（竖排） */
