@@ -421,6 +421,15 @@ body {
     margin-bottom: clamp(1.2rem, 3vh, 2.2rem);
 }
 
+/* ★ 关键：作者样式的 display 会覆盖 UA 的 [hidden]{display:none}，
+   必须显式声明，否则 hidden 属性对 flex 元素失效 */
+.intro-brand[hidden],
+.intro-keywords[hidden],
+.intro-notes[hidden],
+.intro-copy[hidden] {
+    display: none !important;
+}
+
 .intro-keyword {
     font-size: clamp(1.4rem, 3.6vw, 2.6rem);
     font-weight: 600;
