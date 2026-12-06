@@ -103,6 +103,7 @@
     const introCta      = document.getElementById('introCta');
     const introBrand    = document.querySelector('.intro-brand');
     const introNotes    = document.querySelector('.intro-notes');
+    const introKeywords = document.querySelector('.intro-keywords');
     const introCopy     = document.querySelector('.intro-copy');
     const imageStage     = document.querySelector('.image-stage');
     const captionElement = document.getElementById('imageCaption');
@@ -164,6 +165,7 @@
             applyStageTheme(isBrand ? 'dark' : 'light');
             if (introBrand) introBrand.hidden = !isBrand;
             if (introNotes) introNotes.hidden = !isBrand;
+            if (introKeywords) introKeywords.hidden = !isBrand;   /* 关键词只属于第一页 */
             if (introCopy)  introCopy.hidden  = isBrand;
 
             // 介绍语内容
@@ -521,6 +523,7 @@
         applyStageTheme(firstIsBrand ? 'dark' : 'light');
         if (introBrand) introBrand.hidden = !firstIsBrand;
         if (introNotes) introNotes.hidden = !firstIsBrand;
+        if (introKeywords) introKeywords.hidden = !firstIsBrand;
         if (introCopy)  introCopy.hidden  = firstIsBrand;
         if (introCta) introCta.hidden = true;
         introKicker.textContent = '';
