@@ -34,6 +34,9 @@
                     <button class="nav-btn" id="navProductBtn" aria-haspopup="true" aria-expanded="false">产品</button>
                     <div class="nav-dropdown" id="navProductDropdown">
                         <a href="./scp-free/index.html" class="nav-dropdown-link">scp-free写作网站</a>
+                        <div class="nav-dropdown-divider"></div>
+                        <div class="nav-dropdown-heading">产品发布</div>
+                        <ul class="nav-dropdown-releases" id="navDropdownReleases"></ul>
                     </div>
                 </div>
                 <button class="nav-btn">下载</button>
@@ -54,6 +57,14 @@
         <ul class="nav-drawer-list">
             <li><a href="./scp-free/index.html" class="nav-drawer-link">scp-free写作网站</a></li>
         </ul>
+
+        <!-- 产品发布区域 -->
+        <div class="nav-drawer-section">
+            <div class="nav-drawer-section-title">产品发布</div>
+            <ul class="nav-drawer-release-list" id="navDrawerReleases">
+                <!-- 由 JS 动态填充 -->
+            </ul>
+        </div>
     </aside>
 
     <!-- ============================================================
@@ -219,6 +230,7 @@
          ★ JavaScript 文件
          ============================================================ -->
     <script src="js/main.js?v=12"></script>
+    <script src="js/releases.js?v=1"></script>
 
     <!-- 导航按钮 active 状态逻辑 -->
     <script>

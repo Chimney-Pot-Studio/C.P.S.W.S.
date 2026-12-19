@@ -211,3 +211,63 @@
         font-size: 1.6vmin;
     }
 }
+
+/* 下拉框内：产品发布列表 */
+.nav-dropdown-divider {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.12);
+    margin: 0.6vmin 0;
+}
+
+.nav-dropdown-heading {
+    font-family: "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.4vmin;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: rgba(0, 0, 0, 0.45);
+    padding: 0.4vmin 1vmin 0.6vmin;
+}
+
+.nav-dropdown-releases {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 40vh;
+    overflow-y: auto;
+}
+
+.nav-dropdown-releases .nav-drawer-release-item {
+    padding: 0.6vmin 1vmin;
+    font-size: 1.6vmin;
+}
+
+.nav-dropdown-releases .nav-drawer-release-version {
+    font-size: 1.2vmin;
+}
+
+.nav-dropdown-releases .nav-drawer-release-group-title {
+    padding: 0.8vmin 1vmin 0.3vmin;
+    font-size: 1.2vmin;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: rgba(0, 0, 0, 0.4);
+}
+
+.nav-dropdown-releases .nav-drawer-release-download {
+    font-size: 1.4vmin;
+}
+
+/* 下拉里下载链接保持与抽屉一致的蓝色 */
+.nav-dropdown-releases .nav-drawer-release-item a {
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .nav-dropdown-releases .nav-drawer-release-item {
+        font-size: 2.4vmin;
+        padding: 1vmin 1.4vmin;
+    }
+    .nav-dropdown-heading { font-size: 2vmin; }
+    .nav-dropdown-releases .nav-drawer-release-group-title { font-size: 1.8vmin; }
+    .nav-dropdown-releases .nav-drawer-release-version { font-size: 1.8vmin; }
+}

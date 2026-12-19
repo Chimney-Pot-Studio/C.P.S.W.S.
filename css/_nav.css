@@ -44,7 +44,7 @@
 
 /* ============================================================
    ② 导航栏左侧 Logo 区域
-   ★ 接口：后期实现时替换 <div class=\"nav-logo\"> 内容即可
+   ★ 接口：后期实现时替换 <div class="nav-logo"> 内容即可
    ============================================================ */
 .nav-logo {
     display: flex;
@@ -123,7 +123,7 @@
 }
 
 .nav-logo:hover .nav-logo-cps {
-/*    color: rgba(80, 140, 255, 0.95);  /* 悬停变蓝，与其他按钮一致 */
+/*    color: rgba(80, 140, 255, 0.95);  // 悬停变蓝，与其他按钮一致 */
 }
 
 @media (max-width: 768px) {
@@ -230,6 +230,67 @@
     color: rgba(80, 140, 255, 0.95);  /* 悬停变蓝 */
 }
 
+/* ============================================================
+   产品发布区域样式
+   ============================================================ */
+.nav-drawer-section {
+    margin-top: 2vmin;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding-top: 1.6vmin;
+}
+
+.nav-drawer-section-title {
+    font-family: "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.8vmin;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.6);
+    padding: 0 2.4vmin;
+    margin-bottom: 0.8vmin;
+}
+
+.nav-drawer-release-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-drawer-release-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2vmin 2.4vmin;
+    font-family: "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.8vmin;
+    color: rgba(0, 0, 0, 0.85);
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-drawer-release-item:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: rgba(80, 140, 255, 0.95);
+}
+
+.nav-drawer-release-name {
+    font-weight: 500;
+}
+
+.nav-drawer-release-version {
+    font-size: 1.5vmin;
+    color: rgba(138, 129, 113, 0.7);
+}
+
+.nav-drawer-release-download {
+    font-size: 1.5vmin;
+    color: rgba(80, 140, 255, 0.95);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.nav-drawer-release-download:hover {
+    color: rgba(80, 140, 255, 1);
+}
+
 /* 响应式 */
 @media (max-width: 768px) {
     .nav-drawer {
@@ -245,4 +306,35 @@
     .nav-drawer-close {
         font-size: 4vmin;
     }
+    .nav-drawer-section-title {
+        font-size: 2.4vmin;
+    }
+    .nav-drawer-release-item {
+        font-size: 2vmin;
+        padding: 1vmin 2vmin;
+    }
+}
+/* 产品发布分组标题 / 空状态 */
+.nav-drawer-release-group-title {
+    padding: 1.2vmin 2.4vmin 0.6vmin;
+    font-family: "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.6vmin;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.45);
+    letter-spacing: 0.08em;
+}
+
+.nav-drawer-release-empty {
+    color: rgba(0, 0, 0, 0.45);
+    font-size: 1.6vmin !important;
+    cursor: default;
+}
+.nav-drawer-release-empty:hover {
+    background: transparent;
+    color: rgba(0, 0, 0, 0.45);
+}
+
+/* 抽屉内容过多时可滚动 */
+.nav-drawer {
+    overflow-y: auto;
 }
