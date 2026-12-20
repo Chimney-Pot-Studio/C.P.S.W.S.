@@ -1,0 +1,60 @@
+name: Sync FPR releases to frontend
+
+# 由 C.P.S.FPR 仓库在发布 release 后通过 repository_dispatch 触发；
+# 也保留 schedule 巡逻作为兜底（dispatch 丢失/失败时自动补同步）。
+# 收到事件后：拉取 C.P.S.FPR 的公开 releases，生成 js/releases-data.js，
+# 提交推送回本仓库 → 触发已有的 Cloudflare Pages 部署工作流。
+
+on:
+  repository_dispatch:
+    types: [fpr-release-published]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/20 * * * *"   # 每 20 分钟巡逻一次（兜底）
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-fpr-releases
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fetch releases from C.P.S.FPR
+        id: fetch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          # 公开仓库，内置 GITHUB_TOKEN 即可读（也避免匿名限速）
+          gh api "repos/Chimney-Pot-Studio/C.P.S.FPR/releases?per_page=30" \
+            > /tmp/releases.json
+          echo "count: $(python3 -c "import json;print(len(json.load(open('/tmp/releases.json'))))")"
+
+      - name: Generate js/releases-data.js
+        run: |
+          set -e
+          python3 scripts/sync-releases.py \
+            --input /tmp/releases.json \
+            --output js/releases-data.js
+
+      - name: Commit and push if changed
+        run: |
+          set -e
+          git config user.name "cpsws-release-bot"
+          git config user.email "noreply@chimney-pot-studio.local"
+          if git diff --quiet -- js/releases-data.js; then
+            echo "no changes to releases data"
+            exit 0
+          fi
+          git add js/releases-data.js
+          git commit -m "chore(releases): sync release list from C.P.S.FPR [skip ci]"
+          git push origin master

@@ -16,18 +16,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 将仓库 Secret 注入到前端 releases.js（只在构建工作区替换，不提交回仓库）
-      - name: Inject read-only token into releases.js
-        run: |
-          if [ -n "$CPSFPR_READ_TOKEN" ]; then
-            perl -pi -e "s/__CPSFPR_READ_ONLY_TOKEN__/$ENV{CPSFPR_READ_TOKEN}/g" js/releases.js
-            echo "token injected"
-          else
-            echo "CPSFPR_READ_TOKEN not set, keeping anonymous mode (rate limit 60/hour)"
-          fi
-        env:
-          CPSFPR_READ_TOKEN: ${{ secrets.CPSFPR_READ_TOKEN }}
-
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
