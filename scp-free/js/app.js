@@ -54,6 +54,17 @@
 
         // 异步加载远程文档列表
         loadDocumentList();
+        bindDocModalEvents();
+    }
+
+    function bindDocModalEvents() {
+        var overlay = document.getElementById('docModalOverlay');
+        var closeBtn = document.getElementById('docModalClose');
+        if (overlay) overlay.addEventListener('click', closeDocModal);
+        if (closeBtn) closeBtn.addEventListener('click', closeDocModal);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeDocModal();
+        });
     }
 
     /* ================== 远程文档列表（从 C.P.S.-scp-free-articles 拉取）
@@ -97,13 +108,117 @@
         var html = '';
         docs.forEach(function (f) {
             var name = f.name.replace(/\.md$/, '');
-            var url = 'https://github.com/' + SCP_REPO + '/blob/main/' + f.path;
-            html += '<li class="article-item">' +
-                        '<a href="' + url + '" target="_blank" rel="noopener">' + escapeHtml(name) + '</a>' +
+            html += '<li class="article-item doc-item" data-doc-path="' + escapeHtml(f.path) + '">' +
+                        '<a href="#" class="doc-link" data-doc-path="' + escapeHtml(f.path) + '">' + escapeHtml(name) + '</a>' +
                         '<span class="author">' + (type === 'story' ? '叙事' : '主文档') + '</span>' +
                     '</li>';
         });
         list.innerHTML = html;
+
+        // 绑定点击 → 弹窗渲染
+        list.querySelectorAll('.doc-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openDocModal(link.getAttribute('data-doc-path'));
+            });
+        });
+    }
+
+    /* ================== 文档弹窗
+       点击列表项 → 从 GitHub raw 拉取 Markdown → 简单转 HTML → 显示
+       支持 # 标题 / ## 标题 / ### 标题 / 段落 / 无序列表 / 有序列表 / 代码块 / 行内代码 / 粗体 / 斜体 / 链接
+    ====================== */
+    function openDocModal(path) {
+        var overlay = document.getElementById('docModalOverlay');
+        var modal = document.getElementById('docModal');
+        var title = document.getElementById('docModalTitle');
+        var body = document.getElementById('docModalBody');
+        if (!overlay || !modal || !body) return;
+
+        var name = path.split('/').pop().replace(/\.md$/, '');
+        title.textContent = name;
+        body.innerHTML = '<div class="doc-modal-loading">加载中……</div>';
+        overlay.classList.add('is-open');
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+
+        var url = 'https://raw.githubusercontent.com/' + SCP_REPO + '/main/' + encodeURIComponent(path);
+        fetch(url, { cache: 'no-store' })
+            .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.text();
+            })
+            .then(function (text) {
+                // 若 raw 相对路径无效则回退到绝对路径
+                body.innerHTML = renderMarkdown(text);
+            })
+            .catch(function (err) {
+                // raw 域名可能被 DNS 污染，尝试 GitHub Contents API 兜底
+                fetch('https://api.github.com/repos/' + SCP_REPO + '/contents/' + path + '?ref=main', {
+                    headers: { 'Accept': 'application/vnd.github+json' }
+                })
+                    .then(function (r) { return r.json(); })
+                    .then(function (data) {
+                        var rawText;
+                        try { rawText = atob(data.content.replace(/\s/g, '')); } catch (e) { rawText = ''; }
+                        body.innerHTML = renderMarkdown(decodeURIComponent(escape(rawText)));
+                    })
+                    .catch(function (err2) {
+                        body.innerHTML = '<div class="doc-modal-error">加载失败：' + escapeHtml(String(err2 || err)) + '</div>';
+                    });
+            });
+    }
+
+    function closeDocModal() {
+        var overlay = document.getElementById('docModalOverlay');
+        var modal = document.getElementById('docModal');
+        if (overlay) overlay.classList.remove('is-open');
+        if (modal) {
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+    }
+
+    function renderMarkdown(text) {
+        // 简单 Markdown 渲染（不依赖外部库）
+        var html = escapeHtml(text);
+        // 代码块
+        html = html.replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>');
+        // 标题
+        html = html.replace(/^### (.*$)/gm, '<h3>$1</h3>');
+        html = html.replace(/^## (.*$)/gm, '<h2>$1</h2>');
+        html = html.replace(/^# (.*$)/gm, '<h1>$1</h1>');
+        // 行内代码
+        html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+        // 粗体 / 斜体
+        html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        // 链接 [text](url)
+        html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+        // 引用块
+        html = html.replace(/^&gt; (.*$)/gm, '<blockquote>$1</blockquote>');
+        // 无序列表：连续的 - 行合并为一个 <ul>
+        html = html.replace(/(^- .*(\n- .*)*)/gm, function (block) {
+            var items = block.split('\n').map(function (line) {
+                var t = line.replace(/^- /, '');
+                return '<li>' + t + '</li>';
+            }).join('');
+            return '<ul>' + items + '</ul>';
+        });
+        // 有序列表
+        html = html.replace(/(^\d+\. .*(\n\d+\. .*)*)/gm, function (block) {
+            var items = block.split('\n').map(function (line) {
+                var t = line.replace(/^\d+\. /, '');
+                return '<li>' + t + '</li>';
+            }).join('');
+            return '<ol>' + items + '</ol>';
+        });
+        // 段落：连续非空行之间加 <br>
+        html = html.split(/\n\n+/).map(function (p) {
+            if (/^<(h[1-3]|pre|blockquote|ul|ol)/.test(p.trim())) return p;
+            return '<p>' + p.replace(/\n/g, '<br>') + '</p>';
+        }).join('\n');
+        return html;
     }
 
     function escapeHtml(text) {
