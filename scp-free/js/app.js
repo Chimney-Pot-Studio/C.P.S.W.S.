@@ -51,6 +51,65 @@
 
         // 向下滚动时收起顶栏
         initTopBarCollapse();
+
+        // 异步加载远程文档列表
+        loadDocumentList();
+    }
+
+    /* ================== 远程文档列表（从 C.P.S.-scp-free-articles 拉取）
+       - Main-Document/       → SCP 列表（scp-document-list）
+       - Story-like-Document/ → 故事列表（story-document-list）
+       - 每项显示文件名（去掉 .md 后缀），点击跳转 GitHub 查看
+       - 加载失败时显示错误提示，不阻塞其他页
+    ====================== */
+    const SCP_REPO = 'Chimney-Pot-Studio/C.P.S.-scp-free-articles';
+
+    async function loadDocumentList() {
+        try {
+            const res = await fetch('https://api.github.com/repos/' + SCP_REPO + '/git/trees/main?recursive=1', {
+                headers: { 'Accept': 'application/vnd.github+json' }
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            const files = (data.tree || []).filter(f => f.type === 'blob' && f.name.endsWith('.md'));
+
+            const mainDocs = files.filter(f => f.path.startsWith('Main-Document/'));
+            const storyDocs = files.filter(f => f.path.startsWith('Story-like-Document/'));
+
+            renderDocumentList('scp-document-list', mainDocs, 'scp');
+            renderDocumentList('story-document-list', storyDocs, 'story');
+        } catch (err) {
+            console.warn('[scp-free] 文档列表加载失败:', err);
+            var scpEl = document.getElementById('scp-document-list');
+            var storyEl = document.getElementById('story-document-list');
+            if (scpEl) scpEl.innerHTML = '<li class="article-item"><span class="placeholder">加载失败</span></li>';
+            if (storyEl) storyEl.innerHTML = '<li class="article-item"><span class="placeholder">加载失败</span></li>';
+        }
+    }
+
+    function renderDocumentList(listId, docs, type) {
+        var list = document.getElementById(listId);
+        if (!list) return;
+        if (docs.length === 0) {
+            list.innerHTML = '<li class="article-item"><span class="placeholder">暂无文档</span></li>';
+            return;
+        }
+        var html = '';
+        docs.forEach(function (f) {
+            var name = f.name.replace(/\.md$/, '');
+            var url = 'https://github.com/' + SCP_REPO + '/blob/main/' + f.path;
+            html += '<li class="article-item">' +
+                        '<a href="' + url + '" target="_blank" rel="noopener">' + escapeHtml(name) + '</a>' +
+                        '<span class="author">' + (type === 'story' ? '叙事' : '主文档') + '</span>' +
+                    '</li>';
+        });
+        list.innerHTML = html;
+    }
+
+    function escapeHtml(text) {
+        return String(text).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
     }
 
     /* 顶栏滚动收起
