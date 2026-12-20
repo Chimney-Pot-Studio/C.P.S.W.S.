@@ -16,16 +16,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 注入只读 PAT 到发布产物的 releases.js（不提交回仓库）
-      # secret CPSFPR_READ_TOKEN 需自行在仓库 Settings → Secrets and variables → Actions 中创建
+      # 将仓库 Secret 注入到前端 releases.js（只在构建工作区替换，不提交回仓库）
       - name: Inject read-only token into releases.js
         run: |
           if [ -n "$CPSFPR_READ_TOKEN" ]; then
-            sed -i "s/__CPSFPR_READ_ONLY_TOKEN__/${CPSFPR_READ_TOKEN}/" js/releases.js
+            perl -pi -e "s/__CPSFPR_READ_ONLY_TOKEN__/$ENV{CPSFPR_READ_TOKEN}/g" js/releases.js
             echo "token injected"
           else
-            # 未配置 secret 时保持占位符，前端走匿名模式（限速 60 次/小时）
-            echo "CPSFPR_READ_TOKEN not set, keeping anonymous mode"
+            echo "CPSFPR_READ_TOKEN not set, keeping anonymous mode (rate limit 60/hour)"
           fi
         env:
           CPSFPR_READ_TOKEN: ${{ secrets.CPSFPR_READ_TOKEN }}
