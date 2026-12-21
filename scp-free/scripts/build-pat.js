@@ -17,7 +17,6 @@ if (pat.length < 10) {
     process.exit(1);
 }
 
-// 拆成 4 段，每段异或 KEY（0xA5），输出 JSON 数组
 const KEY = 0xA5;
 const chunkSize = Math.ceil(pat.length / 4);
 const chunks = [];

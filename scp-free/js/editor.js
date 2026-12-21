@@ -29,6 +29,34 @@
     var PREVIEW_DEBOUNCE = 500;     // 预览重建防抖（ms）
 
     /* ==========================================================
+       远端持久化（GitHub Actions repository_dispatch）
+       - remote:  目标仓库 owner/name（当前站点所在仓库）
+       - fileFor: pageId → 仓库内文件路径（受 workflow 白名单约束）
+       - gate:    repository secret EDIT_GATE_SECRET 的值
+                  ★ 注意：前端代码是公开的，这个值等同于公开，
+                    只能防误触/防扫，不能防恶意。要真正安全需后端。
+       - enabled: 设为 false 则完全退回 localStorage 模式
+       ========================================================== */
+    var REMOTE = {
+        enabled: true,
+        repo: 'Chimney-Pot-Studio/C.P.S.W.S.',
+        branch: 'main',
+        gate: 'CHANGE_ME_BEFORE_DEPLOY',
+        fileFor: function (pageId) {
+            return 'scp-free/pages/' + pageId + '.html';
+        },
+        /* 仓库中的页面文件在该站点上的可访问路径（相对本站根目录） */
+        rawPathFor: function (pageId) {
+            return 'pages/' + pageId + '.html';
+        },
+        /* 公开仓库取原始文件：无需 token，走 raw.githubusercontent.com */
+        rawBase: function () {
+            return 'https://raw.githubusercontent.com/' +
+                   this.repo + '/' + this.branch + '/scp-free/';
+        }
+    };
+
+    /* ==========================================================
        DOM 引用
        ========================================================== */
     var overlay   = document.getElementById('editorOverlay');
@@ -184,7 +212,73 @@
         state.dirty = false;
         state.lastSavedAt = new Date();
         updateStatus();
+
+        // 远端持久化：本地先落盘（离线可用），再异步触发 Actions 写回仓库
+        if (REMOTE.enabled) pushToRemote();
+
         return true;
+    }
+
+    /* ==========================================================
+       远端持久化：repository_dispatch → GitHub Actions 写文件
+       异步进行，失败只提示不阻塞本地保存
+       ========================================================== */
+    function pushToRemote() {
+        var pageId = state.pageId;
+        var html = textareas.html ? textareas.html.value : '';
+
+        var payload = {
+            event_type: 'page-edit',
+            client_payload: {
+                path:    REMOTE.fileFor(pageId),
+                content: base64Utf8(html),
+                message: 'edit(' + pageId + '): ' + shortMsg(html),
+                branch:  REMOTE.branch,
+                gate:    REMOTE.gate
+            }
+        };
+
+        var url = 'https://api.github.com/repos/' + REMOTE.repo + '/dispatches';
+
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+                // 注意：repository_dispatch 的 client_payload 不需要 token，
+                //       但公开仓库意味着任何人都能触发；gate 只是最小防护。
+            },
+            body: JSON.stringify(payload)
+        }).then(function (res) {
+            if (res.status === 204) {
+                setRemoteNote('已提交仓库同步');
+            } else if (res.status === 404) {
+                setRemoteNote('同步失败：仓库或路径不存在');
+            } else {
+                setRemoteNote('同步失败：HTTP ' + res.status);
+            }
+        }).catch(function (err) {
+            // 网络不通（离线/localStorage 模式）不算错误
+            setRemoteNote('同步待发送：' + (err && err.message ? err.message : '网络错误'));
+        });
+    }
+
+    /* base64 编码（UTF-8 安全，中文不会乱码） */
+    function base64Utf8(str) {
+        var bytes = new TextEncoder().encode(str);
+        var bin = '';
+        bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+        return btoa(bin);
+    }
+
+    /* commit message 摘要：取第一段有效文本，限长 */
+    function shortMsg(html) {
+        var m = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        return m ? m.slice(0, 40) : 'update';
+    }
+
+    function setRemoteNote(text) {
+        if (statusSaved) statusSaved.textContent = text;
     }
 
     /* ==========================================================
@@ -289,21 +383,54 @@
     /* ==========================================================
        启动：恢复已保存内容 + 注入编辑按钮
        ========================================================== */
+    /* 从远端（仓库原始文件）加载页面内容，失败则退回 localStorage */
+    function loadFromRemote(pageId) {
+        if (!REMOTE.enabled) return Promise.resolve(null);
+        // 加时间戳防止 CDN 缓存旧内容
+        var url = REMOTE.rawBase() + REMOTE.rawPathFor(pageId) + '?t=' + Date.now();
+        return fetch(url, { cache: 'no-store' })
+            .then(function (res) {
+                if (!res.ok) return null;
+                return res.text();
+            })
+            .catch(function () { return null; });   // 离线/网络失败 → null
+    }
+
+    /* 远端页面文件路径（相对站点根目录，非仓库路径） */
     function initPanels() {
         var panelsEls = document.querySelectorAll('.tab-panel');
+        var tasks = [];
+
         panelsEls.forEach(function (p) {
             var pageId = p.getAttribute('data-tab');
             if (!pageId) return;
 
-            // 恢复已保存的 HTML
+            // 1) 先用 localStorage 立即渲染（保证立即可见、并可编辑）
             var saved = Store.load(pageId, 'html');
             if (saved !== null && saved !== '') {
                 p.innerHTML = saved + editBtnHtml(pageId);
             } else if (!p.querySelector('.page-edit-btn')) {
-                // 未保存过：注入编辑按钮
                 p.insertAdjacentHTML('beforeend', editBtnHtml(pageId));
             }
+
+            // 2) 异步尝试远端版本，成功则以仓库内容为准（并刷新本地缓存）
+            tasks.push(
+                loadFromRemote(pageId).then(function (remoteHtml) {
+                    if (!remoteHtml) return;
+                    if (remoteHtml === saved) return;      // 无差异
+
+                    // 远端内容剔除编辑按钮后写入 localStorage
+                    var tmp = document.createElement('div');
+                    tmp.innerHTML = remoteHtml;
+                    var b = tmp.querySelector('.page-edit-btn');
+                    if (b) b.parentNode.removeChild(b);
+                    Store.save(pageId, 'html', tmp.innerHTML);
+                    p.innerHTML = tmp.innerHTML + editBtnHtml(pageId);
+                })
+            );
         });
+
+        return Promise.all(tasks);
     }
 
     function bindEvents() {

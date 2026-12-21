@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SCP 基金会 - SCPWS</title>
-    <link rel="stylesheet" href="style.css?v=15">
+    <link rel="stylesheet" href="style.css?v=16">
     <link rel="stylesheet" href="editor.css?v=2">
 </head>
 <body>
@@ -23,10 +23,8 @@
             <div id="top-bar-right">
             <a href="#home" class="nav-link tab-link" data-tab="home">首页</a>
             <a href="#site-rules" class="nav-link tab-link" data-tab="site-rules">站规</a>
-            <a href="#scp-database" class="nav-link tab-link" data-tab="scp-database">SCP 数据库</a>
-            <a href="#tales" class="nav-link tab-link" data-tab="tales">故事库</a>
-            <a href="#about" class="nav-link tab-link" data-tab="about">关于</a>
-            <a href="#random-scp" class="nav-link tab-link" data-tab="random-scp">随机 SCP</a>
+            <a href="#main-docs" class="nav-link tab-link" data-tab="main-docs">SCP-Free 主文档</a>
+            <a href="#story-docs" class="nav-link tab-link" data-tab="story-docs">SCP-Free 叙事性文档</a>
         </div>
         </div>
     </nav>
@@ -40,23 +38,8 @@
                 <ul class="side-menu">
                     <li><a href="#home" class="tab-link" data-tab="home">首页</a></li>
                     <li><a href="#site-rules" class="tab-link" data-tab="site-rules">站规</a></li>
-                    <li><a href="#scp-database" class="tab-link" data-tab="scp-database">SCP 数据库</a></li>
-                    <li><a href="#tales" class="tab-link" data-tab="tales">故事库</a></li>
-                    <li><a href="#about" class="tab-link" data-tab="about">关于</a></li>
-                </ul>
-            </div>
-
-            <div class="side-block">
-                <div class="heading">SCP 系列</div>
-                <ul class="side-menu">
-                    <li><a href="#scp-free" class="tab-link" data-tab="scp-free">SCP-Free 系列</a></li>
-                </ul>
-            </div>
-
-            <div class="side-block">
-                <div class="heading">工具</div>
-                <ul class="side-menu">
-                    <li><a href="#random-scp" class="tab-link" data-tab="random-scp">随机 SCP</a></li>
+                    <li><a href="#main-docs" class="tab-link" data-tab="main-docs">SCP-Free 主文档</a></li>
+                    <li><a href="#story-docs" class="tab-link" data-tab="story-docs">SCP-Free 叙事性文档</a></li>
                 </ul>
             </div>
         </aside>
@@ -74,19 +57,19 @@
                     <p>SCP 基金会是一个虚构的秘密组织，致力于收容和研究异常实体、物品和地点。本站点是 SCP 基金会的中文档案站。</p>
                     <div class="feature-grid">
                         <div class="feature-card">
-                            <h3>SCP 数据库</h3>
-                            <p>浏览所有收容中的异常项目，按系列分类。</p>
-                            <a href="#scp-database" class="btn tab-link" data-tab="scp-database">进入数据库</a>
+                            <h3>SCP-Free 主文档</h3>
+                            <p>浏览所有主文档，按编号分类。</p>
+                            <a href="#main-docs" class="btn tab-link" data-tab="main-docs">进入主文档</a>
                         </div>
                         <div class="feature-card">
-                            <h3>故事库</h3>
+                            <h3>SCP-Free 叙事性文档</h3>
                             <p>阅读基于 SCP 设定创作的原创故事。</p>
-                            <a href="#tales" class="btn tab-link" data-tab="tales">进入故事库</a>
+                            <a href="#story-docs" class="btn tab-link" data-tab="story-docs">进入叙事性文档</a>
                         </div>
                         <div class="feature-card">
-                            <h3>关于站点</h3>
-                            <p>了解 SCPWS 的建站目的与规则。</p>
-                            <a href="#about" class="btn tab-link" data-tab="about">了解更多</a>
+                            <h3>站规</h3>
+                            <p>了解本站点的规则与规范。</p>
+                            <a href="#site-rules" class="btn tab-link" data-tab="site-rules">了解更多</a>
                         </div>
                     </div>
                 </section>
@@ -112,35 +95,16 @@
                     </div>
                 </section>
 
-                <!-- 其他标签页占位（简化） -->
-                <section class="tab-panel" id="panel-scp-database" data-tab="scp-database">
-                    <h2>SCP 数据库</h2>
-                    <ul id="scp-document-list" class="article-list"></ul>
-                </section>
-                <section class="tab-panel" id="panel-tales" data-tab="tales">
-                    <h2>故事库</h2>
-                    <ul id="story-document-list" class="article-list"></ul>
-                </section>
-                <section class="tab-panel" id="panel-about" data-tab="about">
-                    <h2>关于 SCPWS</h2>
-                    <p class="placeholder">本站点是基于 SCP Wikidot 布局风格构建的 SCP 基金会档案站。</p>
-                </section>
-                <section class="tab-panel" id="panel-random-scp" data-tab="random-scp">
-                    <h2>随机 SCP</h2>
-                    <p class="placeholder">此功能构建中，敬请期待。</p>
+                <!-- SCP-Free 主文档 -->
+                <section class="tab-panel" id="panel-main-docs" data-tab="main-docs">
+                    <h2>SCP-Free 主文档</h2>
+                    <ul id="main-document-list" class="article-list"></ul>
                 </section>
 
-                <!-- SCP-Free 系列 -->
-                <section class="tab-panel" id="panel-scp-free" data-tab="scp-free">
-                    <h2>SCP-Free 系列</h2>
-                    <div class="article-list">
-                        <div class="article-item">
-                            <span class="rating">+0</span>
-                            <a href="#">SCP-FREE-001</a>
-                            <span class="author">— 示例项目</span>
-                        </div>
-                        <p class="placeholder">此页面内容构建中，敬请期待。</p>
-                    </div>
+                <!-- SCP-Free 叙事性文档 -->
+                <section class="tab-panel" id="panel-story-docs" data-tab="story-docs">
+                    <h2>SCP-Free 叙事性文档</h2>
+                    <ul id="story-document-list" class="article-list"></ul>
                 </section>
             </div>
         </main>
@@ -152,19 +116,11 @@
         <p>© 2026 SCP 基金会。保留所有权利。</p>
     </footer>
 
-    <script src="js/app.js?v=6"></script>
+    <script src="js/app.js?v=7"></script>
 
-    <!-- ============================================================
-         本地页面编辑器（仿 Wikidot 编辑界面）
-         - 每个 tab-panel 底部会出现「编辑本页」按钮
-         - 点击后从右侧滑出编辑器，可编辑 HTML / JS / CSS
-         - 本机离线保存到 localStorage，刷新后生效
-         - 结构：遮罩 + 面板（工具条 / 源页签 / 编辑区+预览 / 状态栏）
-         ============================================================ -->
+    <!-- 本地页面编辑器 -->
     <div class="editor-overlay" id="editorOverlay"></div>
     <aside class="editor-panel" id="editorPanel" aria-hidden="true" role="dialog" aria-label="页面编辑器">
-
-        <!-- 工具条 -->
         <div class="editor-toolbar">
             <span class="editor-title">页面编辑<span class="editor-page-id" id="editorPageId"></span></span>
             <button class="editor-btn" id="editorPreviewToggle" type="button">预览</button>
@@ -173,14 +129,12 @@
             <button class="editor-btn editor-btn--primary" id="editorSaveBtn" type="button">保存</button>
         </div>
 
-        <!-- 源页签 -->
         <div class="editor-tabs" id="editorTabs">
             <button class="editor-tab is-active" type="button" data-source="html">HTML</button>
             <button class="editor-tab" type="button" data-source="js">JS</button>
             <button class="editor-tab" type="button" data-source="css">CSS</button>
         </div>
 
-        <!-- 主体：三个编辑区 + 预览 -->
         <div class="editor-body">
             <div class="editor-pane is-active" data-source="html">
                 <textarea class="editor-textarea" id="editorSourceHtml" spellcheck="false"
@@ -198,7 +152,6 @@
                     sandbox="allow-scripts allow-same-origin"></iframe>
         </div>
 
-        <!-- 状态栏 -->
         <div class="editor-status" id="editorStatus">
             <span id="editorStatusDirty">已保存</span>
             <span id="editorStatusCount"></span>

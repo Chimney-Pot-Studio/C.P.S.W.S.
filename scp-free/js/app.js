@@ -1,42 +1,40 @@
 /* ============================================================
-   scpws - 标签页逻辑（SPA 风格，无页面跳转）
+   scp-free - 标签页逻辑 + 文档列表/弹窗渲染
    ============================================================ */
 
 (function () {
-    // 所有可切换的标签页 ID 列表（对应 data-tab 值）
-    const tabs = [
-        'home',
-        'site-rules',
-        'scp-database',
-        'tales',
-        'about',
-        'random-scp',
-        'scp-free'
-    ];
+    // 所有可切换的标签页 ID 列表
+    const tabs = ['home', 'site-rules', 'main-docs', 'story-docs'];
+
+    const SCP_REPO = 'Chimney-Pot-Studio/C.P.S.-scp-free-articles';
+    const MAIN_DIR = 'Main-Document';
+    const STORY_DIR = 'Story-like-Document';
 
     // DOM 元素缓存
     let navLinks = [];
     let panels = [];
 
+    function getPat() {
+        // 从混淆模块取 PAT（运行时解密）
+        if (typeof window.PAT === 'string' && window.PAT.length > 0) return window.PAT;
+        throw new Error('PAT 未初始化，请先加载 js/obfuscated-pat.js');
+    }
+
     function init() {
-        // 收集所有导航链接和标签页面板
         navLinks = Array.from(document.querySelectorAll('.tab-link'));
         panels = Array.from(document.querySelectorAll('.tab-panel'));
 
-        // 绑定导航链接点击事件
         navLinks.forEach(link => {
             link.addEventListener('click', function (e) {
                 e.preventDefault();
                 const tab = this.getAttribute('data-tab');
                 if (tab) {
                     switchTab(tab);
-                    // 更新 URL hash，不刷新页面
                     history.pushState(null, null, '#' + tab);
                 }
             });
         });
 
-        // 监听浏览器前进/后退
         window.addEventListener('popstate', function () {
             const hash = window.location.hash.replace('#', '');
             if (hash && tabs.includes(hash)) {
@@ -44,15 +42,11 @@
             }
         });
 
-        // 初始化：根据当前 hash 显示对应标签页，默认首页
         const initialHash = window.location.hash.replace('#', '');
         const startTab = tabs.includes(initialHash) ? initialHash : 'home';
         switchTab(startTab);
 
-        // 向下滚动时收起顶栏
         initTopBarCollapse();
-
-        // 异步加载远程文档列表
         loadDocumentList();
         bindDocModalEvents();
     }
@@ -67,35 +61,47 @@
         });
     }
 
-    /* ================== 远程文档列表（从 C.P.S.-scp-free-articles 拉取）
-       - Main-Document/       → SCP 列表（scp-document-list）
-       - Story-like-Document/ → 故事列表（story-document-list）
-       - 每项显示文件名（去掉 .md 后缀），点击跳转 GitHub 查看
+    /* ================== 远程文档列表
+       - Main-Document/       → main-document-list（SCP-Free 主文档）
+       - Story-like-Document/ → story-document-list（SCP-Free 叙事性文档）
+       - 每项显示文件名（去掉 .md 后缀），点击弹窗渲染
        - 加载失败时显示错误提示，不阻塞其他页
     ====================== */
-    const SCP_REPO = 'Chimney-Pot-Studio/C.P.S.-scp-free-articles';
-
     async function loadDocumentList() {
         try {
-            const res = await fetch('https://api.github.com/repos/' + SCP_REPO + '/git/trees/main?recursive=1', {
-                headers: { 'Accept': 'application/vnd.github+json' }
-            });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const data = await res.json();
-            const files = (data.tree || []).filter(f => f.type === 'blob' && f.name.endsWith('.md'));
+            var pat = getPat();
+            var headers = {
+                'Authorization': 'Bearer ' + pat,
+                'Accept': 'application/vnd.github+json'
+            };
+            var mainFiles = await listFiles(MAIN_DIR, headers);
+            var storyFiles = await listFiles(STORY_DIR, headers);
 
-            const mainDocs = files.filter(f => f.path.startsWith('Main-Document/'));
-            const storyDocs = files.filter(f => f.path.startsWith('Story-like-Document/'));
-
-            renderDocumentList('scp-document-list', mainDocs, 'scp');
-            renderDocumentList('story-document-list', storyDocs, 'story');
+            renderDocumentList('main-document-list', mainFiles, 'main');
+            renderDocumentList('story-document-list', storyFiles, 'story');
         } catch (err) {
             console.warn('[scp-free] 文档列表加载失败:', err);
-            var scpEl = document.getElementById('scp-document-list');
-            var storyEl = document.getElementById('story-document-list');
-            if (scpEl) scpEl.innerHTML = '<li class="article-item"><span class="placeholder">加载失败</span></li>';
-            if (storyEl) storyEl.innerHTML = '<li class="article-item"><span class="placeholder">加载失败</span></li>';
+            setError('main-document-list');
+            setError('story-document-list');
         }
+    }
+
+    function setError(listId) {
+        var el = document.getElementById(listId);
+        if (el) el.innerHTML = '<li class="article-item"><span class="placeholder">加载失败</span></li>';
+    }
+
+    async function listFiles(dir, headers) {
+        var res = await fetch('https://api.github.com/repos/' + SCP_REPO + '/contents/' + dir + '?ref=main', {
+            headers: headers
+        });
+        if (res.status === 404) return [];  // 目录不存在时视为空
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var data = await res.json();
+        if (!Array.isArray(data)) throw new Error('目录响应非法: ' + JSON.stringify(data).slice(0, 200));
+        return data
+            .filter(function (f) { return f.type === 'file' && f.name.endsWith('.md'); })
+            .map(function (f) { return { name: f.name, path: f.path }; });
     }
 
     function renderDocumentList(listId, docs, type) {
@@ -108,14 +114,13 @@
         var html = '';
         docs.forEach(function (f) {
             var name = f.name.replace(/\.md$/, '');
-            html += '<li class="article-item doc-item" data-doc-path="' + escapeHtml(f.path) + '">' +
+            html += '<li class="article-item doc-item">' +
                         '<a href="#" class="doc-link" data-doc-path="' + escapeHtml(f.path) + '">' + escapeHtml(name) + '</a>' +
                         '<span class="author">' + (type === 'story' ? '叙事' : '主文档') + '</span>' +
                     '</li>';
         });
         list.innerHTML = html;
 
-        // 绑定点击 → 弹窗渲染
         list.querySelectorAll('.doc-link').forEach(function (link) {
             link.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -125,7 +130,7 @@
     }
 
     /* ================== 文档弹窗
-       点击列表项 → 从 GitHub raw 拉取 Markdown → 简单转 HTML → 显示
+       点击列表项 → 从 GitHub Contents API 拉取 Markdown → 简单转 HTML → 显示
        支持 # 标题 / ## 标题 / ### 标题 / 段落 / 无序列表 / 有序列表 / 代码块 / 行内代码 / 粗体 / 斜体 / 链接
     ====================== */
     function openDocModal(path) {
@@ -142,31 +147,31 @@
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
 
-        var url = 'https://raw.githubusercontent.com/' + SCP_REPO + '/main/' + encodeURIComponent(path);
-        fetch(url, { cache: 'no-store' })
-            .then(function (res) {
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                return res.text();
+        try {
+            var pat = getPat();
+            fetch('https://api.github.com/repos/' + SCP_REPO + '/contents/' + path + '?ref=main', {
+                headers: { 'Authorization': 'Bearer ' + pat, 'Accept': 'application/vnd.github+json' }
             })
-            .then(function (text) {
-                // 若 raw 相对路径无效则回退到绝对路径
-                body.innerHTML = renderMarkdown(text);
-            })
-            .catch(function (err) {
-                // raw 域名可能被 DNS 污染，尝试 GitHub Contents API 兜底
-                fetch('https://api.github.com/repos/' + SCP_REPO + '/contents/' + path + '?ref=main', {
-                    headers: { 'Accept': 'application/vnd.github+json' }
+                .then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
                 })
-                    .then(function (r) { return r.json(); })
-                    .then(function (data) {
-                        var rawText;
-                        try { rawText = atob(data.content.replace(/\s/g, '')); } catch (e) { rawText = ''; }
-                        body.innerHTML = renderMarkdown(decodeURIComponent(escape(rawText)));
-                    })
-                    .catch(function (err2) {
-                        body.innerHTML = '<div class="doc-modal-error">加载失败：' + escapeHtml(String(err2 || err)) + '</div>';
-                    });
-            });
+                .then(function (data) {
+                    var rawText;
+                    try {
+                        var raw = data.content.replace(/\s/g, '');
+                        rawText = decodeURIComponent(escape(atob(raw)));
+                    } catch (e) {
+                        rawText = '';
+                    }
+                    body.innerHTML = renderMarkdown(rawText);
+                })
+                .catch(function (err) {
+                    body.innerHTML = '<div class="doc-modal-error">加载失败：' + escapeHtml(String(err && err.message ? err.message : err)) + '</div>';
+                });
+        } catch (err) {
+            body.innerHTML = '<div class="doc-modal-error">加载失败：' + escapeHtml(String(err && err.message ? err.message : err)) + '</div>';
+        }
     }
 
     function closeDocModal() {
@@ -180,7 +185,6 @@
     }
 
     function renderMarkdown(text) {
-        // 简单 Markdown 渲染（不依赖外部库）
         var html = escapeHtml(text);
         // 代码块
         html = html.replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>');
@@ -227,24 +231,19 @@
         });
     }
 
-    /* 顶栏滚动收起
-       关键：只用滚动阈值做一次性的类切换（大栏 / 小栏两种状态），
-       缩放完全交给 CSS transition 播放（0.28s），
-       不根据 scrollTop 连续计算尺寸 —— 否则中间帧高度不确定会闪烁。 */
+    /* 顶栏滚动收起 */
     function initTopBarCollapse() {
         const bar = document.getElementById('top-bar');
         if (!bar) return;
 
         const scroller = document.getElementById('main-content');
-        const COLLAPSE_AT = 60;      // 主区域向下滚过 60px 触发收起
-        const EXPAND_AT = 20;        // 回到 20px 以内展开（迟滞，避免边界抖动）
+        const COLLAPSE_AT = 60;
+        const EXPAND_AT = 20;
         let collapsed = false;
-        let settleTimer = null;
         let ticking = false;
         let lastY = -1;
 
         function update() {
-            // ★ 页面改为内部区域滚动，读主内容区的 scrollTop
             var y = scroller ? scroller.scrollTop : window.scrollY;
             if (y === lastY) { ticking = false; return; }
             lastY = y;
@@ -272,47 +271,38 @@
     }
 
     function switchTab(tabId) {
-        // 隐藏所有面板
         panels.forEach(panel => {
             panel.classList.remove('active');
         });
 
-        // 移除所有导航链接的 active 状态
         navLinks.forEach(link => {
             link.classList.remove('active');
         });
 
-        // 显示目标面板
         const targetPanel = document.getElementById('panel-' + tabId);
         if (targetPanel) {
             targetPanel.classList.add('active');
         }
 
-        // 高亮对应导航链接
         const targetLink = document.querySelector('.tab-link[data-tab="' + tabId + '"]');
         if (targetLink) {
             targetLink.classList.add('active');
         }
 
-        // 更新页面标题
         const panelTitle = targetPanel ? targetPanel.querySelector('h1, h2') : null;
         const pageTitleEl = document.getElementById('page-title');
         if (panelTitle && pageTitleEl) {
             pageTitleEl.textContent = panelTitle.textContent;
         } else if (pageTitleEl) {
-            // 根据 tabId 生成默认标题
             const titles = {
                 'home': '欢迎来到 SCPWS',
                 'site-rules': '站点规则',
-                'scp-database': 'SCP 数据库',
-                'tales': '故事库',
-                'about': '关于 SCPWS',
-                'random-scp': '随机 SCP'
+                'main-docs': 'SCP-Free 主文档',
+                'story-docs': 'SCP-Free 叙事性文档'
             };
             pageTitleEl.textContent = titles[tabId] || tabId;
         }
 
-        // 滚动到顶部
         const mainContent = document.getElementById('main-content');
         if (mainContent) {
             mainContent.scrollTop = 0;
