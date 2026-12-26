@@ -20,7 +20,7 @@
     justify-content: space-between; /* 左logo右按钮 */
 
     /* 内边距（左右留白） */
-    padding: 0 4vmin;           /* ★ 左右边距，随视口等比例缩放 */
+    padding: 0 5vmin;           /* ★ 左右边距，随视口等比例缩放 */
 
     /* 层级（高于 hero 背景，低于白幕） */
     z-index: 1000;
@@ -90,13 +90,17 @@
     margin-left: auto;          /* 将按钮组推到右侧 */
 }
 
-/* 响应式：窄屏时导航栏增宽，按钮也更宽 */
+/* 响应式：窄屏时导航栏和按钮都更大 */
 @media (max-width: 768px) {
     .top-nav {
-        padding: 0 6vmin;       /* ★ 窄屏时增宽左边栏 */
+        padding: 0 7vmin;       /* ★ 窄屏时增宽左边栏 */
     }
     .nav-links {
         gap: 1.5vmin;           /* ★ 按钮间距 */
+    }
+    .nav-btn {
+        font-size: 3.8vmin;     /* ★ 窄屏字号放大 */
+        padding: 0 6vmin;       /* ★ 窄屏内边距加宽，按钮更宽 */
     }
 }
 /* ============================================================
