@@ -112,11 +112,11 @@
     opacity: 1;
 }
 
-/* 响应式：窄屏时按钮更大（与 _nav.css 统一，避免互相覆盖） */
-@media (max-width: 768px) {
+/* 响应式：竖屏时按钮更大（与 _nav.css 统一） */
+@media (orientation: portrait) {
     .nav-btn {
-        font-size: 3.8vmin;     /* ★ 窄屏字号放大 */
-        padding: 0 6vmin;       /* ★ 窄屏内边距加宽，按钮更宽 */
+        font-size: 18px;      /* ★ 竖屏字号放大 */
+        padding: 0 35px;      /* ★ 竖屏按钮加宽 */
     }
 }
 /* ============================================================

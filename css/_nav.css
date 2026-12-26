@@ -90,17 +90,17 @@
     margin-left: auto;          /* 将按钮组推到右侧 */
 }
 
-/* 响应式：窄屏时导航栏和按钮都更大 */
-@media (max-width: 768px) {
+/* 响应式：竖屏时导航栏和按钮都更大（用固定像素，避免 vmin 在竖屏下变小） */
+@media (orientation: portrait) {
     .top-nav {
-        padding: 0 10vmin;      /* ★ 窄屏时显著增宽 */
+        padding: 0 35px;      /* ★ 竖屏显著增宽，比横屏更大 */
     }
     .nav-links {
-        gap: 2vmin;             /* ★ 按钮间距 */
+        gap: 15px;            /* ★ 按钮间距 */
     }
     .nav-btn {
-        font-size: 4vmin;       /* ★ 窄屏字号明显放大 */
-        padding: 0 7vmin;       /* ★ 窄屏按钮明显加宽 */
+        font-size: 18px;      /* ★ 竖屏字号放大 */
+        padding: 0 35px;      /* ★ 竖屏按钮明显加宽 */
     }
 }
 /* ============================================================
