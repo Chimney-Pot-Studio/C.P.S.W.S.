@@ -111,7 +111,6 @@ def main():
             "group": group,
             "tag": rel.get("tag_name", ""),
             "version": version,
-            "release_url": rel.get("html_url", ""),
             "published_at": rel.get("published_at", ""),
             "assets": assets,
         })

@@ -43,12 +43,11 @@
             var key = item.group || item.product;
             if (seen[key]) return;
             seen[key] = true;
+            // 纯文本，不带任何链接：不暴露源码仓库地址
             html += '<li class="nav-dropdown-product-item">' +
-                        '<a class="nav-dropdown-link nav-dropdown-product-link" ' +
-                        'href="' + encodeURI(item.release_url || '#') + '" ' +
-                        'target="_blank" rel="noopener">' +
+                        '<span class="nav-dropdown-product-name">' +
                         escapeHtml(item.product) +
-                        '</a>' +
+                        '</span>' +
                     '</li>';
         });
         productList.innerHTML = html;

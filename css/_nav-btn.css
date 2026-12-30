@@ -354,3 +354,19 @@
     font-size: 1.4vmin;
     flex-shrink: 0;
 }
+
+/* 产品下拉：大产品名（纯文本，无链接，不暴露仓库地址） */
+.nav-dropdown-product-item {
+    padding: 0;
+}
+.nav-dropdown-product-name {
+    display: block;
+    font-family: inherit;
+    font-size: 2.4vmin;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgba(0, 0, 0, 0.85);
+    padding: 0.6vmin 1vmin;
+    cursor: default;
+    user-select: none;
+}

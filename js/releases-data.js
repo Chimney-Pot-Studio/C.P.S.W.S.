@@ -5,7 +5,6 @@ window.RELEASES_DATA = [
     "group": "cpsos",
     "tag": "cpsos-v3.2",
     "version": "3.2",
-    "release_url": "https://github.com/Chimney-Pot-Studio/C.P.S.FPR/releases/tag/cpsos-v3.2",
     "published_at": "2026-12-18T14:27:01Z",
     "assets": [
       {
@@ -35,7 +34,6 @@ window.RELEASES_DATA = [
     "group": "cpswa",
     "tag": "cpswa-v1.0",
     "version": "1.0",
-    "release_url": "https://github.com/Chimney-Pot-Studio/C.P.S.FPR/releases/tag/cpswa-v1.0",
     "published_at": "2026-12-19T04:10:50Z",
     "assets": [
       {
