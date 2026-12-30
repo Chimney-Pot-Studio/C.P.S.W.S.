@@ -370,3 +370,9 @@
     cursor: default;
     user-select: none;
 }
+
+/* 下载链接探测中状态 */
+.nav-drawer-release-download.is-probing {
+    color: rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+}
