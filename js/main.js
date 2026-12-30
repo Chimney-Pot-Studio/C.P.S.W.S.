@@ -443,39 +443,67 @@
        产品按钮下拉：点击切换，点外部/ESC 关闭
        ========================================================== */
     function initNavDropdown() {
-        var productBtn = document.getElementById('navProductBtn');
-        var productItem = productBtn ? productBtn.closest('.nav-item--dropdown') : null;
-        if (!productBtn || !productItem) return;
+        // 所有带下拉的产品/下载按钮
+        var btnIds = ['navProductBtn', 'navDownloadBtn'];
+        var allItems = [];
 
-        productBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            var open = productItem.classList.toggle('is-open');
-            productBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        // 先收集所有下拉项，供互斥使用
+        btnIds.forEach(function (id) {
+            var btn = document.getElementById(id);
+            var item = btn ? btn.closest('.nav-item--dropdown') : null;
+            if (btn && item) allItems.push({ btn: btn, item: item });
         });
 
-        // 点击框内链接后收起
-        var link = productItem.querySelector('.nav-dropdown-link');
-        if (link) {
-            link.addEventListener('click', function () {
-                productItem.classList.remove('is-open');
-                productBtn.setAttribute('aria-expanded', 'false');
+        // 关闭除 keep 之外的所有下拉
+        function closeOthers(keep) {
+            allItems.forEach(function (pair) {
+                if (pair.item === keep) return;
+                pair.item.classList.remove('is-open');
+                pair.btn.setAttribute('aria-expanded', 'false');
             });
         }
 
-        // 点击外部关闭
-        document.addEventListener('click', function (e) {
-            if (!productItem.contains(e.target)) {
-                productItem.classList.remove('is-open');
-                productBtn.setAttribute('aria-expanded', 'false');
-            }
-        });
+        allItems.forEach(function (pair) {
+            var btn = pair.btn;
+            var item = pair.item;
 
-        // ESC 关闭
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                productItem.classList.remove('is-open');
-                productBtn.setAttribute('aria-expanded', 'false');
+            // 点击切换（同时收起其他下拉，保证互斥）
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                var open = item.classList.toggle('is-open');
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (open) closeOthers(item);
+            });
+
+            // 点击框内链接（产品页跳转）后收起
+            var link = item.querySelector('.nav-dropdown-link');
+            if (link) {
+                link.addEventListener('click', function () {
+                    item.classList.remove('is-open');
+                    btn.setAttribute('aria-expanded', 'false');
+                });
             }
+
+            // 下载链接不关闭下拉（方便连续下载）
+            item.querySelectorAll('.nav-drawer-release-download').forEach(function (dl) {
+                // 点击单独下载不收起
+            });
+
+            // 点击外部关闭
+            document.addEventListener('click', function (e) {
+                if (!item.contains(e.target)) {
+                    item.classList.remove('is-open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // ESC 关闭
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    item.classList.remove('is-open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
         });
     }
 
@@ -549,6 +577,7 @@
 
         // 初始化导航栏颜色采样
         initNavColorSampling();
+
     }
 
     init();

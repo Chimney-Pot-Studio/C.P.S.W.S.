@@ -1,0 +1,64 @@
+name: Page Edit
+
+# ============================================================
+#  页面编辑持久化
+#
+#  触发源：浏览器（scp-free 编辑器）POST repository_dispatch
+#    POST https://api.github.com/repos/OWNER/REPO/dispatches
+#    Authorization: Bearer <EDIT_GATE_TOKEN>
+#    { "event_type": "page-edit",
+#      "client_payload": { "path": "scp-free/pages/home.html",
+#                          "content": "<base64 内容>",
+#                          "message": "edit: ...",
+#                          "gate": "<EDIT_GATE_SECRET>" } }
+#
+#  写回分支由 event 输入 branch 决定，默认 main。
+#
+#  安全说明：
+#   - contents:write 仅授予本 job；workflows 目录不可写（防止自变更）
+#   - 路径白名单在 scripts/page_edit.py 中校验
+#   - gate 字段需与 repository secret EDIT_GATE_SECRET 一致
+# ============================================================
+on:
+  repository_dispatch:
+    types: [page-edit]
+
+permissions:
+  contents: read          # 全局默认最小权限
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    # 仅本 job 需要写权限
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.client_payload.branch || 'main' }}
+          fetch-depth: 0
+
+      - name: Apply page edit
+        env:
+          PAYLOAD_PATH: ${{ github.event.client_payload.path }}
+          PAYLOAD_CONTENT: ${{ github.event.client_payload.content }}
+          PAYLOAD_MESSAGE: ${{ github.event.client_payload.message }}
+          PAYLOAD_BRANCH: ${{ github.event.client_payload.branch || 'main' }}
+          PAYLOAD_GATE: ${{ github.event.client_payload.gate }}
+          GATE_SECRET: ${{ secrets.EDIT_GATE_SECRET }}
+          REPO: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 .github/scripts/page_edit.py
+
+      - name: Push
+        run: |
+          git config user.name  "scp-free-editor"
+          git config user.email "editor@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "${PAYLOAD_MESSAGE:-chore: page edit}" || exit 0
+          git push origin "HEAD:refs/heads/${PAYLOAD_BRANCH}"

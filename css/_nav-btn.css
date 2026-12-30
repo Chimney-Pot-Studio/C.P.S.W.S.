@@ -271,3 +271,86 @@
     .nav-dropdown-releases .nav-drawer-release-group-title { font-size: 1.8vmin; }
     .nav-dropdown-releases .nav-drawer-release-version { font-size: 1.8vmin; }
 }
+
+/* 下拉内：每产品折叠卡片 */
+.nav-drawer-release-release {
+    display: block;
+    padding: 0.4vmin 1vmin 0.6vmin;
+}
+.nav-drawer-release-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6vmin;
+    width: 100%;
+    padding: 0.7vmin 0.8vmin;
+    margin: 0;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.nav-drawer-release-head:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+.nav-drawer-release-name {
+    font-size: 1.7vmin;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.85);
+}
+.nav-drawer-release-version {
+    font-size: 1.3vmin;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.45);
+    margin-left: auto;          /* 版本号靠右，与产品名分开 */
+    white-space: nowrap;
+}
+.nav-drawer-release-caret {
+    font-size: 1.2vmin;
+    color: rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+.nav-drawer-release-release.is-open .nav-drawer-release-caret {
+    transform: rotate(180deg);
+}
+
+/* 附件列表：默认收起，展开后显示 */
+.nav-drawer-release-assets {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1vmin;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+}
+.nav-drawer-release-release.is-open .nav-drawer-release-assets {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+.nav-drawer-release-asset {
+    display: flex;
+    align-items: center;
+    gap: 0.6vmin;
+    padding: 0.4vmin 0;
+    border-top: 1px dashed rgba(0,0,0,0.08);
+    flex-wrap: wrap;
+}
+.nav-drawer-release-asset-name {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 1.4vmin;
+    color: rgba(0,0,0,0.75);
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.nav-drawer-release-asset-size {
+    font-size: 1.2vmin;
+    color: rgba(0,0,0,0.45);
+}
+.nav-drawer-release-asset .nav-drawer-release-download {
+    font-size: 1.4vmin;
+    flex-shrink: 0;
+}

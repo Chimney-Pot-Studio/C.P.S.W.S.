@@ -13,8 +13,8 @@
          样式文件 - 统一在 style.css 中管理
          ============================================================ -->
     <link rel="stylesheet" href="css/style.css?v=9">
-    <link rel="stylesheet" href="css/_nav.css?v=5">
-    <link rel="stylesheet" href="css/_nav-btn.css?v=5">
+    <link rel="stylesheet" href="css/_nav.css?v=7">
+    <link rel="stylesheet" href="css/_nav-btn.css?v=7">
 </head>
 <body>
 
@@ -29,17 +29,24 @@
         </div>
         <div class="nav-links">
             <div class="nav-btn-group">
-                <!-- 产品：带下拉白框 -->
+                <!-- 产品：只留大产品名 -->
                 <div class="nav-item nav-item--dropdown">
                     <button class="nav-btn" id="navProductBtn" aria-haspopup="true" aria-expanded="false">产品</button>
                     <div class="nav-dropdown" id="navProductDropdown">
-                        <a href="./scp-free/index.html" class="nav-dropdown-link">scp-free写作网站</a>
+                        <div class="nav-dropdown-heading">大产品</div>
+                        <ul class="nav-dropdown-products" id="navProductReleases"></ul>
                         <div class="nav-dropdown-divider"></div>
-                        <div class="nav-dropdown-heading">产品发布</div>
-                        <ul class="nav-dropdown-releases" id="navDropdownReleases"></ul>
+                        <a href="./scp-free/index.html" class="nav-dropdown-link">scp-free写作网站</a>
                     </div>
                 </div>
-                <button class="nav-btn">下载</button>
+                <!-- 下载：列出各产品版本 + 单独下载按钮 -->
+                <div class="nav-item nav-item--dropdown">
+                    <button class="nav-btn" id="navDownloadBtn" aria-haspopup="true" aria-expanded="false">下载</button>
+                    <div class="nav-dropdown" id="navDownloadDropdown">
+                        <div class="nav-dropdown-heading">产品下载</div>
+                        <ul class="nav-dropdown-releases" id="navDownloadReleases"></ul>
+                    </div>
+                </div>
                 <button class="nav-btn">文档</button>
                 <button class="nav-btn">关于</button>
             </div>
@@ -60,7 +67,7 @@
 
         <!-- 产品发布区域 -->
         <div class="nav-drawer-section">
-            <div class="nav-drawer-section-title">产品发布</div>
+            <div class="nav-drawer-section-title">下载</div>
             <ul class="nav-drawer-release-list" id="navDrawerReleases">
                 <!-- 由 JS 动态填充 -->
             </ul>
@@ -230,8 +237,8 @@
          ★ JavaScript 文件
          ============================================================ -->
     <script src="js/main.js?v=12"></script>
-    <script src="js/releases-data.js?v=1"></script>
-    <script src="js/releases.js?v=2"></script>
+    <script src="js/releases-data.js?v=2"></script>
+    <script src="js/releases.js?v=3"></script>
 
     <!-- 导航按钮 active 状态逻辑 -->
     <script>
