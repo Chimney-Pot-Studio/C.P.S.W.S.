@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ============================================================
+         页面标题 - 你可以改成你的产品/项目名称
+         ============================================================ -->
+    <title>Chimney-Pot-Studio - home</title>
+
+    <!-- ============================================================
+         样式文件 - 统一在 style.css 中管理
+         ============================================================ -->
+    <link rel="stylesheet" href="css/style.css?v=9">
+    <link rel="stylesheet" href="css/_nav.css?v=8">
+    <link rel="stylesheet" href="css/_nav-btn.css?v=12">
+</head>
+<body>
+
+    <!-- 顶部导航栏 -->
+    <nav class="top-nav">
+        <div class="nav-logo" id="navLogoTrigger" role="button" tabindex="0" aria-label="打开侧栏" aria-expanded="false">
+            <div class="nav-logo-mark">
+                <img src="img/logok.svg" alt="Lvoffice" class="nav-logo-icon">
+                <img src="img/cpsl.svg" alt="Lvoffice" class="nav-logo-text">
+            </div>
+            <span class="nav-logo-cps">C.P.S.</span>
+        </div>
+        <div class="nav-links">
+            <div class="nav-btn-group">
+                <!-- 产品：只留大产品名 -->
+                <div class="nav-item nav-item--dropdown">
+                    <button class="nav-btn" id="navProductBtn" aria-haspopup="true" aria-expanded="false">产品</button>
+                    <div class="nav-dropdown" id="navProductDropdown">
+                        <ul class="nav-dropdown-products" id="navProductReleases"></ul>
+                        <div class="nav-dropdown-divider"></div>
+                        <a href="./scp-free/index.html" class="nav-dropdown-link">scp-free写作网站</a>
+                    </div>
+                </div>
+                <!-- 下载：列出各产品版本 + 单独下载按钮 -->
+                <div class="nav-item nav-item--dropdown">
+                    <button class="nav-btn" id="navDownloadBtn" aria-haspopup="true" aria-expanded="false">下载</button>
+                    <div class="nav-dropdown" id="navDownloadDropdown">
+                        <div class="nav-dropdown-heading">产品下载</div>
+                        <ul class="nav-dropdown-releases" id="navDownloadReleases"></ul>
+                    </div>
+                </div>
+                <button class="nav-btn">文档</button>
+                <button class="nav-btn">关于</button>
+            </div>
+        </div>
+        </div>
+    </nav>
+
+    <!-- 左侧抽屉：点击六边形 / C.P.S. 划出，点击空白处收起 -->
+    <div class="nav-drawer-overlay" id="navDrawerOverlay"></div>
+    <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+        <div class="nav-drawer-head">
+            <span class="nav-drawer-title">C.P.S.</span>
+            <button class="nav-drawer-close" id="navDrawerClose" aria-label="关闭侧栏">&times;</button>
+        </div>
+        <ul class="nav-drawer-list">
+            <li><a href="./scp-free/index.html" class="nav-drawer-link">scp-free写作网站</a></li>
+        </ul>
+
+        <!-- 产品发布区域 -->
+        <div class="nav-drawer-section">
+            <div class="nav-drawer-section-title">下载</div>
+            <ul class="nav-drawer-release-list" id="navDrawerReleases">
+                <!-- 由 JS 动态填充 -->
+            </ul>
+        </div>
+    </aside>
+
+    <!-- ============================================================
+         ★ 区域一：欢迎页（Hero Section）
+         ============================================================
+         作用：用户打开网页后看到的第一屏
+         高度：100vh = 占满整个浏览器视口高度
+         你可以替换的内容：
+           - h1 标签内文字 → 改成你的主标题
+           - p 标签内文字   → 改成你的副标题/口号
+           - .scroll-hint 内文字 → 改成你的引导语
+         ============================================================ -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="img/startb.jpg" alt="欢迎背景">
+        </div>
+        <div class="hero-overlay">
+            <div class="logo-group">
+                <!-- ============================================================
+                     logo-icon-wrapper：包裹 logo-icon + logo-text 的定位容器
+                     内部 logo-icon 撑满整个 wrapper
+                     logo-text 用 left%/top% 定位在 logo-icon 正中间
+                     ============================================================ -->
+                <div class="logo-icon-wrapper">
+                    <!-- 左侧图标：六边形 Logo，作为定位参考基准 -->
+                    <img src="img/logok.svg" alt="Logo" class="logo-icon">
+                    <!-- 中间主文字：放在六边形正中间 -->
+                    <img src="img/cpsl.svg" alt="Logo 文字" class="logo-part logo-text">
+                </div>
+                <!-- ============================================================
+                     logo-text2：独立放在 logo-icon-wrapper 右边
+                     用 left: 108% 相对于 logo-icon-wrapper 定位，保持固定空隙
+                     ============================================================ -->
+                <svg class="logo-part logo-text2" viewBox="0 0 151 45" preserveAspectRatio="xMidYMid meet" width="100%" translate="no">
+                  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+                        font-family="'Microsoft YaHei', sans-serif"
+                        font-size="24px"
+                        fill="#ffffff"
+                        translate="no">
+                    Chimney Pot
+                  </text>
+                </svg>
+                <!-- studio 副标题：六边形和 Chimney Pot 下方，字母间距随视口缩放 -->
+                <div class="logo-studio" translate="no">studio</div>
+            </div>
+
+            <h1></h1>
+            <p></p>
+
+            <div class="scroll-hint">
+                <span>向下滚动查看更多</span>
+                <div class="arrow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         ★ 区域二：滚动翻页区域（Gallery Section）
+         ============================================================
+         作用：滚动时图片/内容逐张切换，像 PPT 翻页
+         原理：外层 wrapper 提供滚动空间，内层 sticky 固定视口
+         你可以替换的内容：
+           - JS 中 images 数组的 url  → 替换成你的图片路径
+           - JS 中 images 数组的 caption → 替换成你的图片标题
+           - .gallery-title 文字 → 改成你的画廊标题
+         ============================================================ -->
+    <div class="gallery-wrapper">
+        <div class="gallery-sticky">
+            <div class="gallery-content">
+
+                <!-- ★ 可替换：画廊标题 -->
+                <h2 class="gallery-title"></h2>
+
+                <!-- ★ 核心：介绍区 - 全屏铺满，无圆角
+                     （#dynamicImage 容器不变，JS 淡入淡出特效不变）
+                     · 第一页：左上角 Logo + 三个关键词 + 待填桩
+                     · 第二页：介绍语 + 淡入的跳转按钮 -->
+                <div class="image-stage">
+                    <div class="image-container">
+                        <div class="intro-card" id="dynamicImage">
+                            <div class="intro-card-inner">
+
+                                <!-- 左上角偏下：六边形 + cpsl.svg -->
+                                <div class="intro-brand">
+                                    <div class="intro-brand-mark">
+                                        <img src="img/logok.svg" alt="Logo" class="intro-brand-hex">
+                                        <img src="img/cpsl.svg" alt="C.P.S." class="intro-brand-text">
+                                    </div>
+                                </div>
+
+                                <!-- 关键词 -->
+                                <div class="intro-keywords">
+                                    <span class="intro-keyword">创新</span>
+                                    <span class="intro-keyword">易用</span>
+                                    <span class="intro-keyword">高效</span>
+                                </div>
+
+                                <!-- ★ 待填桩：后续把省略号换成实际文字即可 -->
+                                <div class="intro-notes" id="introNotes">
+                                    <p></p>
+                                    <p>…………</p>
+                                    <p>…………</p>
+                                </div>
+
+                                <!-- 介绍语（JS 淡入淡出，默认隐藏，由内容切换显示） -->
+                                <div class="intro-copy">
+                                    <div class="intro-card-kicker" id="introKicker"></div>
+                                    <div class="intro-card-body" id="introBody"></div>
+                                    <!-- 跳转按钮（淡入出现，第二页内容填入时显示） -->
+                                    <a class="intro-cta" id="introCta" href="./scp-free/index.html" hidden>
+                                        进入 SCP-FREE
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ★ 可替换：图片标题文字 -->
+                <div class="image-caption" id="imageCaption">特性一</div>
+
+                <!-- 进度条区域 -->
+                <div class="progress-container">
+                    <span class="progress-label">进度</span>
+                    <div class="progress-track">
+                        <!-- JS 会动态设置这个 div 的宽度 -->
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <!-- ★ 可替换：图片计数器格式 -->
+                    <span class="image-counter" id="imageCounter">1 / 5</span>
+                </div>
+
+            </div>
+
+            <!-- ★ 可替换：画廊内滚动提示文字 -->
+            <div class="gallery-scroll-hint" id="galleryHint">
+                <span>继续滚动切换</span>
+                <div class="arrow-small"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         ★ 区域三：结束页（Footer Section）
+         ============================================================
+         作用：所有内容展示完后的收尾页
+         高度：100vh = 占满整个浏览器视口高度
+         你可以替换的内容：
+           - h2 标签内文字 → 改成你的结束标题
+           - p 标签内文字   → 改成你的联系方式/感谢语
+         ============================================================ -->
+    <section class="footer">
+        <div class="footer-content">
+            <!-- ★ 可替换：结束页标题 -->
+            <h2>感谢观看</h2>
+            <!-- ★ 可替换：结束页描述 -->
+            <p>了解更多详情，请联系我们</p>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         ★ JavaScript 文件
+         ============================================================ -->
+    <script src="js/main.js?v=12"></script>
+    <script src="js/releases-data.js?v=2"></script>
+    <script src="js/releases.js?v=7"></script>
+
+    <!-- 导航按钮 active 状态逻辑 -->
+    <script>
+    (function () {
+        var btns = document.querySelectorAll('.nav-btn');
+        btns.forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                btns.forEach(function (b) { b.classList.remove('is-active'); });
+                btn.classList.add('is-active');
+                e.stopPropagation();
+            });
+        });
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.nav-btn')) {
+                btns.forEach(function (b) { b.classList.remove('is-active'); });
+            }
+        });
+    })();
+    </script>
+
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){
+ var b=document.getElementById('navDownloadBtn'); if(b) b.click();
+ var tabs=document.querySelectorAll('.nav-drawer-release-tab');
+ tabs.forEach(function(t){t.click();});
+ var v=document.querySelectorAll('.nav-drawer-release-version-head');
+ v.forEach(function(x){x.click();});
+},400);});
+</script>
+</body>
+</html>

@@ -325,25 +325,30 @@
     transform: rotate(180deg);
 }
 
-/* 产品标签栏：产品名横向并列 */
+/* 产品标签栏：产品名横向并列（等宽列） */
 .nav-drawer-release-tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.6vmin;
+    gap: 0.4vmin;
     list-style: none;
     margin: 0;
     padding: 0 0 0.8vmin;
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 .nav-drawer-release-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    box-sizing: border-box;
     font-family: inherit;
     font-size: 1.7vmin;
     font-weight: 600;
     color: rgba(0, 0, 0, 0.7);
     background: rgba(0, 0, 0, 0.05);
     border: 1px solid transparent;
-    padding: 0.6vmin 1.4vmin;
+    padding: 0.6vmin 0.8vmin;
     cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition: background 0.18s ease, color 0.18s ease;
 }
 .nav-drawer-release-tab:hover {
@@ -356,15 +361,24 @@
     border-bottom-color: #ffffff;
 }
 
-/* 展开面板：位于标签栏下方 */
-.nav-drawer-release-panel {
-    display: none;
+/* 展开面板行：每个产品一列，与上方标签列对齐 */
+.nav-drawer-release-panels {
+    display: flex;
+    gap: 0.4vmin;
     list-style: none;
     margin: 0;
     padding: 0.6vmin 0 0;
+    align-items: flex-start;
 }
-.nav-drawer-release-panel.is-open {
-    display: block;
+.nav-drawer-release-panel {
+    flex: 1 1 0;
+    min-width: 0;
+    display: block;              /* 始终显示，与上方标签列等宽并排 */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid transparent;   /* 与 .nav-drawer-release-tab 边框一致，保证对齐 */
+    box-sizing: border-box;
 }
 
 /* 版本块 */
@@ -373,9 +387,9 @@
     padding: 0.2vmin 0 0.2vmin;
 }
 
-/* 版本号头：缩进，视觉上属于产品下 */
+/* 版本号头：与产品标签同宽 */
 .nav-drawer-release-version-head {
-    padding: 0.6vmin 0.8vmin 0.6vmin 2vmin;
+    padding: 0.6vmin 0.8vmin;
     background: rgba(0, 0, 0, 0.03);
 }
 .nav-drawer-release-version-head:hover {
