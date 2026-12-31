@@ -173,7 +173,7 @@
         productList.innerHTML = html;
     }
 
-    /* ---------- 下载面板：产品 → 版本 → 文件 三层折叠 ---------- */
+    /* ---------- 下载面板：产品横向并列 + 下方展开版本 ---------- */
     function renderDownloads(items) {
         if (!downloadList) return;
         if (!items || items.length === 0) {
@@ -182,7 +182,7 @@
             return;
         }
 
-        // 按产品分组，产品下再按版本分组
+        // 按产品分组
         var products = {};
         var order = [];
         items.forEach(function (item) {
@@ -195,22 +195,27 @@
         });
 
         var html = '';
+
+        // 顶部：产品名横向并列
+        html += '<li class="nav-drawer-release-tabs" role="tablist">';
+        order.forEach(function (key, idx) {
+            html += '<button type="button" class="nav-drawer-release-tab" ' +
+                        'role="tab" data-product="' + escapeHtml(key) + '" ' +
+                        'aria-expanded="false">' +
+                        escapeHtml(products[key].name) +
+                    '</button>';
+        });
+        html += '</li>';
+
+        // 下方：展开区（每个产品一个面板）
         order.forEach(function (key) {
             var prod = products[key];
-            // 第一层：产品名（不带版本号）
-            html += '<li class="nav-drawer-release-item nav-drawer-release-product">' +
-                        '<button type="button" class="nav-drawer-release-head" ' +
-                        'aria-expanded="false">' +
-                            '<span class="nav-drawer-release-name">' +
-                                escapeHtml(prod.name) +
-                            '</span>' +
-                            '<span class="nav-drawer-release-caret" aria-hidden="true">▾</span>' +
-                        '</button>' +
-                        '<ul class="nav-drawer-release-versions">';
+            html += '<li class="nav-drawer-release-item nav-drawer-release-panel" ' +
+                        'data-product="' + escapeHtml(key) + '">';
 
             prod.releases.forEach(function (item) {
-                // 第二层：版本号
-                html += '<li class="nav-drawer-release-item nav-drawer-release-version-block">' +
+                // 版本块
+                html += '<div class="nav-drawer-release-version-block">' +
                             '<button type="button" class="nav-drawer-release-head nav-drawer-release-version-head" ' +
                             'aria-expanded="false">' +
                                 '<span class="nav-drawer-release-version">v' +
@@ -220,7 +225,7 @@
                             '</button>' +
                             '<ul class="nav-drawer-release-assets">';
 
-                // 第三层：具体文件 + 单独下载按钮
+                // 具体文件 + 单独下载按钮
                 (item.assets || []).forEach(function (a) {
                     var size = fmtSize(a.size);
                     html += '<li class="nav-drawer-release-asset">' +
@@ -237,37 +242,53 @@
                             '</li>';
                 });
 
-                html += '</ul></li>';
+                html += '</ul></div>';
             });
 
-            html += '</ul></li>';
+            html += '</li>';
         });
 
         downloadList.innerHTML = html;
     }
 
-    /* ---------- 折叠块展开/收起（支持多层） ---------- */
+    /* ---------- 折叠交互：产品标签切换 + 版本块展开 ---------- */
     function bindCollapse() {
         if (!downloadList) return;
         downloadList.addEventListener('click', function (e) {
             // 下载按钮不触发折叠
             if (e.target.closest('.nav-drawer-release-download')) return;
 
-            var head = e.target.closest('.nav-drawer-release-head');
-            if (!head) return;
+            // 1) 产品标签：点击展开/收起对应面板（互斥）
+            var tab = e.target.closest('.nav-drawer-release-tab');
+            if (tab) {
+                var key = tab.getAttribute('data-product');
+                var wasOpen = tab.classList.contains('is-open');
 
-            var block = head.parentNode;
-            var open = block.classList.toggle('is-open');
-            head.setAttribute('aria-expanded', open ? 'true' : 'false');
+                // 先收起所有
+                downloadList.querySelectorAll('.nav-drawer-release-tab').forEach(function (t) {
+                    t.classList.remove('is-open');
+                    t.setAttribute('aria-expanded', 'false');
+                });
+                downloadList.querySelectorAll('.nav-drawer-release-panel').forEach(function (p) {
+                    p.classList.remove('is-open');
+                });
 
-            // 产品层收起时，同时收起内部所有版本块，避免状态残留
-            if (!open) {
-                block.querySelectorAll('.nav-drawer-release-version-block.is-open')
-                    .forEach(function (v) {
-                        v.classList.remove('is-open');
-                        var vh = v.querySelector('.nav-drawer-release-head');
-                        if (vh) vh.setAttribute('aria-expanded', 'false');
-                    });
+                if (!wasOpen) {
+                    tab.classList.add('is-open');
+                    tab.setAttribute('aria-expanded', 'true');
+                    var panel = downloadList.querySelector(
+                        '.nav-drawer-release-panel[data-product="' + key + '"]');
+                    if (panel) panel.classList.add('is-open');
+                }
+                return;
+            }
+
+            // 2) 版本块：展开/收起文件列表
+            var head = e.target.closest('.nav-drawer-release-version-head');
+            if (head) {
+                var block = head.parentNode;
+                var open = block.classList.toggle('is-open');
+                head.setAttribute('aria-expanded', open ? 'true' : 'false');
             }
         });
     }
