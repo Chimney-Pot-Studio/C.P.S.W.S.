@@ -232,8 +232,17 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    max-height: 40vh;
+    max-height: 60vh;
     overflow-y: auto;
+}
+
+/* 下载面板：大矩形板面 */
+#navDownloadDropdown {
+    width: 62vmin;
+    max-width: 92vw;
+    padding: 1.2vmin 1.6vmin;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    box-shadow: 0 1vmin 2.6vmin rgba(0, 0, 0, 0.22);
 }
 
 .nav-dropdown-releases .nav-drawer-release-item {
@@ -311,21 +320,60 @@
     transition: transform 0.2s ease;
     flex-shrink: 0;
 }
-.nav-drawer-release-release.is-open .nav-drawer-release-caret {
+.nav-drawer-release-product.is-open > .nav-drawer-release-head .nav-drawer-release-caret,
+.nav-drawer-release-version-block.is-open > .nav-drawer-release-head .nav-drawer-release-caret {
     transform: rotate(180deg);
 }
 
-/* 附件列表：默认收起，展开后显示 */
-.nav-drawer-release-assets {
+/* 第一层：产品块下的版本列表 */
+.nav-drawer-release-versions {
     list-style: none;
     margin: 0;
-    padding: 0 0 0 1vmin;
+    padding: 0;
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.25s ease;
 }
-.nav-drawer-release-release.is-open .nav-drawer-release-assets {
-    max-height: 60vh;
+.nav-drawer-release-product.is-open > .nav-drawer-release-versions {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* 第二层：版本块 */
+.nav-drawer-release-version-block {
+    display: block;
+    padding: 0.2vmin 0 0.2vmin;
+}
+
+/* 版本号头：缩进，视觉上属于产品下 */
+.nav-drawer-release-version-head {
+    padding: 0.6vmin 0.8vmin 0.6vmin 2vmin;
+    background: rgba(0, 0, 0, 0.03);
+}
+.nav-drawer-release-version-head:hover {
+    background: rgba(0, 0, 0, 0.07);
+}
+.nav-drawer-release-version {
+    font-size: 1.5vmin;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.75);
+    margin-left: 0;
+}
+.nav-drawer-release-version-head .nav-drawer-release-caret {
+    margin-left: auto;
+}
+
+/* 第三层：附件列表（版本块内） */
+.nav-drawer-release-assets {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 2vmin;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+}
+.nav-drawer-release-version-block.is-open > .nav-drawer-release-assets {
+    max-height: 50vh;
     overflow-y: auto;
 }
 .nav-drawer-release-asset {
