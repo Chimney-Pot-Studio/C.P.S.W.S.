@@ -373,12 +373,19 @@
 .nav-drawer-release-panel {
     flex: 1 1 0;
     min-width: 0;
-    display: block;              /* 始终显示，与上方标签列等宽并排 */
+    display: block;              /* 常驻占位，保证与上方标签列等宽 */
     list-style: none;
     margin: 0;
     padding: 0;
-    border: 1px solid transparent;   /* 与 .nav-drawer-release-tab 边框一致，保证对齐 */
+    border: 1px solid transparent;
     box-sizing: border-box;
+    max-height: 0;               /* 默认收起：版本号隐藏 */
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+}
+.nav-drawer-release-panel.is-open {
+    max-height: 70vh;
+    overflow-y: auto;
 }
 
 /* 版本块 */

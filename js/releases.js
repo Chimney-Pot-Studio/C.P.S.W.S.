@@ -267,16 +267,15 @@
                 return;
             }
 
-            // 产品标签：点击只做高亮，不影响面板显示
+            // 产品标签：点击展开/收起对应列（互不影响，可多列同时展开）
             var tab = e.target.closest('.nav-drawer-release-tab');
             if (tab) {
                 var key = tab.getAttribute('data-product');
-                downloadList.querySelectorAll('.nav-drawer-release-tab').forEach(function (t) {
-                    t.classList.toggle('is-open', t.getAttribute('data-product') === key);
-                });
-                downloadList.querySelectorAll('.nav-drawer-release-panel').forEach(function (p) {
-                    p.classList.toggle('is-open', p.getAttribute('data-product') === key);
-                });
+                var panel = downloadList.querySelector(
+                    '.nav-drawer-release-panel[data-product="' + key + '"]');
+                var open = tab.classList.toggle('is-open');
+                tab.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (panel) panel.classList.toggle('is-open', open);
             }
         });
     }
