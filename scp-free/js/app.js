@@ -400,13 +400,13 @@
         else if (fmt === 'wikidot') html = renderWikidot(text);
         else html = renderMarkdown(text);
         
-        // 如果正文第一个标题与 front matter title 一致，隐藏它（标题已在头部栏显示）
+        // 如果正文第一个标题与 front matter title 一致，直接移除它（标题已在头部栏显示）
         if (title) {
             var wrapper = document.createElement('div');
             wrapper.innerHTML = html;
             var firstHeading = wrapper.querySelector('h1, h2, h3');
             if (firstHeading && firstHeading.textContent.trim() === title.trim()) {
-                firstHeading.style.display = 'none';
+                firstHeading.remove();  // 直接移除，而非隐藏
             }
             html = wrapper.innerHTML;
         }

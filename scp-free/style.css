@@ -738,3 +738,19 @@ a:hover {
     margin-top: 0 !important;
     padding-top: 0 !important;
 }
+
+/* 暴力修复白条：所有可能的顶部空白 */
+.doc-view-content,
+.doc-view-content > * {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+}
+.doc-view-body {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+.doc-view-content > *:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
