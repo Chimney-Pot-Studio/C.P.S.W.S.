@@ -94,6 +94,12 @@
        - 加载失败时显示错误提示，不阻塞其他页
     ====================== */
     async function loadDocumentList() {
+        // 先显示加载中
+        var mainList = document.getElementById('main-document-list');
+        var storyList = document.getElementById('story-document-list');
+        if (mainList) mainList.innerHTML = '<li class="article-item"><span class="placeholder">正在加载……</span></li>';
+        if (storyList) storyList.innerHTML = '<li class="article-item"><span class="placeholder">正在加载……</span></li>';
+
         try {
             var pat = getPat();
             var headers = {

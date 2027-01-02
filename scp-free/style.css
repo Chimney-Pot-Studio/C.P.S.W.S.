@@ -682,3 +682,18 @@ a:hover {
 .doc-edit-btn:hover {
     background: var(--divider-color);
 }
+
+/* 修复文档内容顶部白条：第一个元素 margin-top 清零 */
+.doc-view-content > *:first-child {
+    margin-top: 0;
+}
+
+/* 确保段落没有多余间距 */
+.doc-view-content p:first-of-type {
+    margin-top: 0;
+}
+.doc-view-content h1:first-of-type,
+.doc-view-content h2:first-of-type,
+.doc-view-content h3:first-of-type {
+    margin-top: 0;
+}
