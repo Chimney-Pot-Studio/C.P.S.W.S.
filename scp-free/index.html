@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SCP 基金会 - SCPWS</title>
-    <link rel="stylesheet" href="style.css?v=16">
+    <link rel="stylesheet" href="style.css?v=17">
     <link rel="stylesheet" href="editor.css?v=2">
 </head>
 <body>
@@ -97,13 +97,19 @@
 
                 <!-- SCP-Free 主文档 -->
                 <section class="tab-panel" id="panel-main-docs" data-tab="main-docs">
-                    <h2>SCP-Free 主文档</h2>
+                    <div class="doc-panel-head">
+                        <h2>SCP-Free 主文档</h2>
+                        <button class="btn doc-add-btn" id="addMainDocBtn" type="button">+ 添加条目</button>
+                    </div>
                     <ul id="main-document-list" class="article-list"></ul>
                 </section>
 
                 <!-- SCP-Free 叙事性文档 -->
                 <section class="tab-panel" id="panel-story-docs" data-tab="story-docs">
-                    <h2>SCP-Free 叙事性文档</h2>
+                    <div class="doc-panel-head">
+                        <h2>SCP-Free 叙事性文档</h2>
+                        <button class="btn doc-add-btn" id="addStoryDocBtn" type="button">+ 添加条目</button>
+                    </div>
                     <ul id="story-document-list" class="article-list"></ul>
                 </section>
             </div>
@@ -116,7 +122,7 @@
         <p>© 2026 SCP 基金会。保留所有权利。</p>
     </footer>
 
-    <script src="js/app.js?v=7"></script>
+    <script src="js/app.js?v=8"></script>
 
     <!-- 本地页面编辑器 -->
     <div class="editor-overlay" id="editorOverlay"></div>
@@ -170,7 +176,8 @@
     </div>
 
     <script src="js/obfuscated-pat.js?v=1" defer></script>
-    <script src="js/document-upload.js?v=1" defer></script>
+    <script src="js/document-upload.js?v=2" defer></script>
+    <script src="js/doc-create.js?v=1" defer></script>
     <script src="js/editor.js?v=1" defer></script>
 </body>
 </html>

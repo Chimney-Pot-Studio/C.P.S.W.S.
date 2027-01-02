@@ -49,6 +49,22 @@
         initTopBarCollapse();
         loadDocumentList();
         bindDocModalEvents();
+        bindAddDocButtons();
+    }
+
+    function bindAddDocButtons() {
+        var mainBtn = document.getElementById('addMainDocBtn');
+        var storyBtn = document.getElementById('addStoryDocBtn');
+        if (mainBtn) {
+            mainBtn.addEventListener('click', function () {
+                if (window.DocCreate) window.DocCreate.open('main');
+            });
+        }
+        if (storyBtn) {
+            storyBtn.addEventListener('click', function () {
+                if (window.DocCreate) window.DocCreate.open('story');
+            });
+        }
     }
 
     function bindDocModalEvents() {
@@ -99,9 +115,35 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         var data = await res.json();
         if (!Array.isArray(data)) throw new Error('目录响应非法: ' + JSON.stringify(data).slice(0, 200));
-        return data
-            .filter(function (f) { return f.type === 'file' && f.name.endsWith('.md'); })
+
+        var files = data
+            .filter(function (f) { return f.type === 'file' && /\.md$/i.test(f.name); })
             .map(function (f) { return { name: f.name, path: f.path }; });
+
+        // 读取每个文件的 front matter，拿到 title / number / format
+        await Promise.all(files.map(async function (f) {
+            try {
+                var text = await window.DocumentUpload.getText(f.path);
+                var parsed = window.DocumentUpload.parseContent(text);
+                f.title = parsed.meta.title || '';
+                f.number = parsed.meta.number || window.DocumentUpload.numberFromName(f.name);
+                f.format = parsed.meta.format || 'md';
+            } catch (e) {
+                f.title = '';
+                f.number = window.DocumentUpload.numberFromName(f.name);
+                f.format = 'md';
+            }
+        }));
+
+        // 按编号排序
+        files.sort(function (a, b) {
+            var na = parseInt(a.number || '99999', 10);
+            var nb = parseInt(b.number || '99999', 10);
+            if (na !== nb) return na - nb;
+            return String(a.name).localeCompare(String(b.name));
+        });
+
+        return files;
     }
 
     function renderDocumentList(listId, docs, type) {
@@ -113,9 +155,15 @@
         }
         var html = '';
         docs.forEach(function (f) {
-            var name = f.name.replace(/\.md$/, '');
+            // 显示「编号 + 标题」，标题来自 front matter，不依赖文件名
+            var num = f.number || window.DocumentUpload.numberFromName(f.name);
+            var title = f.title || f.name.replace(/\.md$/, '');
             html += '<li class="article-item doc-item">' +
-                        '<a href="#" class="doc-link" data-doc-path="' + escapeHtml(f.path) + '">' + escapeHtml(name) + '</a>' +
+                        '<a href="#" class="doc-link" data-doc-path="' + escapeHtml(f.path) + '" ' +
+                        'data-doc-format="' + escapeHtml(f.format || 'md') + '">' +
+                        (num ? '<span class="doc-number">' + escapeHtml(num) + '</span> ' : '') +
+                        escapeHtml(title) +
+                        '</a>' +
                         '<span class="author">' + (type === 'story' ? '叙事' : '主文档') + '</span>' +
                     '</li>';
         });
@@ -164,7 +212,12 @@
                     } catch (e) {
                         rawText = '';
                     }
-                    body.innerHTML = renderMarkdown(rawText);
+                    // 解析 front matter：标题 + 格式
+                    var parsed = window.DocumentUpload.parseContent(rawText);
+                    if (parsed.meta.title) {
+                        title.textContent = parsed.meta.title;
+                    }
+                    body.innerHTML = renderByFormat(parsed.meta.format, parsed.body);
                 })
                 .catch(function (err) {
                     body.innerHTML = '<div class="doc-modal-error">加载失败：' + escapeHtml(String(err && err.message ? err.message : err)) + '</div>';
@@ -182,6 +235,91 @@
             modal.classList.remove('is-open');
             modal.setAttribute('aria-hidden', 'true');
         }
+    }
+
+    /* ================== Wikidot 渲染
+       支持：[[div class="x"]]...[[/div]]、[[/div]]、**粗体**、//斜体//、## 标题、
+       [[image url]]、[[[链接]]]、* 列表、# 列表
+    ====================== */
+    function renderWikidot(text) {
+        var html = escapeHtml(text);
+
+        // [[div class="xxx"]] ... [[/div]]
+        html = html.replace(/\[\[div([^\]]*)\]\]/gi, function (m, attrs) {
+            var cls = attrs.replace(/[^a-zA-Z0-9 _-]/g, '').trim();
+            return '<div class="' + (cls || 'wikidot-div') + '">';
+        });
+        html = html.replace(/\[\[\/div\]\]/gi, '</div>');
+
+        // [[image url]]
+        html = html.replace(/\[\[image\s+([^\]]+)\]\]/gi, '<img src="$1" alt="">');
+
+        // [[[链接]]] 或 [[[链接|文字]]]
+        html = html.replace(/\[\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\]/g, function (m, url, label) {
+            return '<a href="' + url + '" target="_blank" rel="noopener">' + (label || url) + '</a>';
+        });
+
+        // 标题：## / ### / #
+        html = html.replace(/^### (.*$)/gm, '<h3>$1</h3>');
+        html = html.replace(/^## (.*$)/gm, '<h2>$1</h2>');
+        html = html.replace(/^# (.*$)/gm, '<h1>$1</h1>');
+
+        // 粗体 / 斜体（Wikidot 用 ** 与 //）
+        html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/\/\/([^/]+)\/\//g, '<em>$1</em>');
+
+        // 无序列表：* 开头
+        html = html.replace(/(^\* .*(\n\* .*)*)/gm, function (block) {
+            var items = block.split('\n').map(function (line) {
+                return '<li>' + line.replace(/^\* /, '') + '</li>';
+            }).join('');
+            return '<ul>' + items + '</ul>';
+        });
+
+        // 有序列表：# 开头
+        html = html.replace(/(^# .*(\n# .*)*)/gm, function (block) {
+            var items = block.split('\n').map(function (line) {
+                return '<li>' + line.replace(/^# /, '') + '</li>';
+            }).join('');
+            return '<ol>' + items + '</ol>';
+        });
+
+        // 段落
+        html = html.split(/\n\n+/).map(function (p) {
+            var t = p.trim();
+            if (/^<(h[1-3]|div|pre|blockquote|ul|ol|img)/.test(t)) return t;
+            if (!t) return '';
+            return '<p>' + t.replace(/\n/g, '<br>') + '</p>';
+        }).join('\n');
+
+        return html;
+    }
+
+    /* ================== HTML 渲染（基础清洗）
+       去掉 script / iframe / on* 属性 / javascript: 链接
+    ====================== */
+    function renderHtml(raw) {
+        var doc = new DOMParser().parseFromString(String(raw || ''), 'text/html');
+        doc.querySelectorAll('script, iframe, object, embed, link').forEach(function (n) {
+            n.remove();
+        });
+        doc.querySelectorAll('*').forEach(function (el) {
+            Array.from(el.attributes).forEach(function (attr) {
+                var n = attr.name.toLowerCase();
+                if (n.indexOf('on') === 0) el.removeAttribute(attr.name);
+                if ((n === 'href' || n === 'src') && /^\s*javascript:/i.test(attr.value)) {
+                    el.removeAttribute(attr.name);
+                }
+            });
+        });
+        return doc.body ? doc.body.innerHTML : '';
+    }
+
+    function renderByFormat(format, text) {
+        var fmt = String(format || 'md').toLowerCase();
+        if (fmt === 'html') return renderHtml(text);
+        if (fmt === 'wikidot') return renderWikidot(text);
+        return renderMarkdown(text);
     }
 
     function renderMarkdown(text) {
@@ -310,6 +448,11 @@
     }
 
     // 启动
+    // 供其他模块（如添加条目面板）上传后刷新列表
+    window.reloadDocumentLists = function () {
+        return loadDocumentList();
+    };
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
     } else {
