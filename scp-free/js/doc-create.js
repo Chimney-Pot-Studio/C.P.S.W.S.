@@ -110,13 +110,21 @@
 
     /* ================== 可用编号 ================== */
 
-    async function loadNumbers() {
+    async function loadNumbers(includeSelf) {
         var type = els.type.value === 'story' ? 'story' : 'main';
         els.number.innerHTML = '<option value="">加载中……</option>';
         try {
             var files = await window.DocumentUpload.listDir(type);
             var used = {};
+            var currentNum = null;  // 编辑模式下记录当前编号
+
             files.forEach(function (f) {
+                // 编辑模式：排除自己，只统计他人的占用
+                if (editPath && f.path === editPath) {
+                    var n = window.DocumentUpload.numberFromName(f.name);
+                    if (n) currentNum = n;
+                    return;  // 不加入 used
+                }
                 var n = window.DocumentUpload.numberFromName(f.name);
                 if (n) used[n] = true;
             });
@@ -127,6 +135,11 @@
                 if (!used[padded] && !used[String(i)]) opts.push(padded);
             }
             if (opts.length === 0) opts = ['0001'];
+
+            // 编辑模式：如果当前编号不在可用列表里，单独加一个「当前编号」选项
+            if (includeSelf && currentNum && opts.indexOf(currentNum) === -1) {
+                opts.unshift(currentNum);
+            }
 
             els.number.innerHTML = opts.map(function (n) {
                 return '<option value="' + n + '">' + n + '</option>';
@@ -202,6 +215,8 @@
             var text = await window.DocumentUpload.getText(path);
             var parsed = window.DocumentUpload.parseContent(text);
             els.name.value = parsed.meta.title || '';
+            // 编辑模式：加载所有编号（包括自己的）
+            await loadNumbers(true);
             els.number.value = parsed.meta.number || window.DocumentUpload.numberFromName(path.split('/').pop());
             els.format.value = parsed.meta.format || format || 'md';
             els.body.value = parsed.body;
