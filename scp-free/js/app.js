@@ -256,6 +256,28 @@
                     var parsed = window.DocumentUpload.parseContent(rawText);
                     if (parsed.meta.title && titleEl) titleEl.textContent = parsed.meta.title;
                     body.innerHTML = renderByFormat(parsed.meta.format, parsed.body, parsed.meta.title);
+                    
+                    // 兜底：直接在 DOM 里移除内容区的重复标题和 doc-view-title 元素
+                    if (parsed.meta.title) {
+                        var titleText = parsed.meta.title.trim();
+                        // 移除匹配的 h1/h2/h3
+                        body.querySelectorAll('h1, h2, h3').forEach(function(h) {
+                            var t = h.textContent.trim();
+                            if (t === titleText || t.startsWith(titleText + ' ') || t.endsWith(' ' + titleText)) {
+                                h.remove();
+                            }
+                        });
+                        // 移除任何混入的 doc-view-title 元素
+                        body.querySelectorAll('.doc-view-title, #docViewTitle').forEach(function(el) { el.remove(); });
+                    }
+                    // 强制清零内容区顶部间距
+                    body.style.paddingTop = '0';
+                    body.style.marginTop = '0';
+                    var first = body.firstElementChild;
+                    if (first) {
+                        first.style.marginTop = '0';
+                        first.style.paddingTop = '0';
+                    }
                 })
                 .catch(function (err) {
                     body.innerHTML = '<div class="doc-modal-error">加载失败：' +
@@ -404,10 +426,18 @@
         if (title) {
             var wrapper = document.createElement('div');
             wrapper.innerHTML = html;
-            var firstHeading = wrapper.querySelector('h1, h2, h3');
-            if (firstHeading && firstHeading.textContent.trim() === title.trim()) {
-                firstHeading.remove();  // 直接移除，而非隐藏
-            }
+            // 移除所有匹配的标题（h1/h2/h3），不只第一个
+            var headings = wrapper.querySelectorAll('h1, h2, h3');
+            headings.forEach(function(h) {
+                var t = h.textContent.trim();
+                var titleTrim = title.trim();
+                if (t === titleTrim || t.startsWith(titleTrim + ' ') || t.endsWith(' ' + titleTrim)) {
+                    h.remove();
+                }
+            });
+            // 兜底：移除任何可能混入的 doc-view-title 元素
+            var stray = wrapper.querySelectorAll('.doc-view-title, #docViewTitle');
+            stray.forEach(function(el) { el.remove(); });
             html = wrapper.innerHTML;
         }
         
