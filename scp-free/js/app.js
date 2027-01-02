@@ -256,28 +256,50 @@
                     var parsed = window.DocumentUpload.parseContent(rawText);
                     if (parsed.meta.title && titleEl) titleEl.textContent = parsed.meta.title;
                     body.innerHTML = renderByFormat(parsed.meta.format, parsed.body, parsed.meta.title);
-                    
-                    // 兜底：直接在 DOM 里移除内容区的重复标题和 doc-view-title 元素
+
+                    // === 调试代码：只在文档视图面板运行 ===
+                    console.log('[DEBUG] docViewBody innerHTML:', body.innerHTML);
+                    var debugId = 0;
+                    function addDebugId(el, prefix) {
+                        if (el.nodeType === 1) {
+                            el.setAttribute('data-debug-id', prefix + '_' + (++debugId));
+                        }
+                    }
+                    // 只给 docViewBody 及其子元素加 debug-id
+                    addDebugId(body, 'body');
+                    body.querySelectorAll('*').forEach(function(el) { addDebugId(el, 'el'); });
+                    console.log('[DEBUG] Elements with debug-id:', Array.from(body.querySelectorAll('[data-debug-id]')).map(function(e) { return e.getAttribute('data-debug-id') + ':' + e.tagName + (e.id ? '#'+e.id : '') + (e.className ? '.'+e.className : '') + ' text=' + (e.textContent.trim().slice(0,30) || '(empty)'); }));
+
+                    // 宽松匹配清理：只移除匹配标题的标题
                     if (parsed.meta.title) {
                         var titleText = parsed.meta.title.trim();
-                        // 移除匹配的 h1/h2/h3
+                        var normTitle = titleText.replace(/[\s\p{P}]/gu, '').toLowerCase();
                         body.querySelectorAll('h1, h2, h3').forEach(function(h) {
                             var t = h.textContent.trim();
-                            if (t === titleText || t.startsWith(titleText + ' ') || t.endsWith(' ' + titleText)) {
+                            var normT = t.replace(/[\s\p{P}]/gu, '').toLowerCase();
+                            if (normT === normTitle || normT.indexOf(normTitle) === 0) {
+                                console.log('[DEBUG] Removing heading:', h.getAttribute('data-debug-id'), 'text=', t);
                                 h.remove();
                             }
                         });
-                        // 移除任何混入的 doc-view-title 元素
-                        body.querySelectorAll('.doc-view-title, #docViewTitle').forEach(function(el) { el.remove(); });
+                        body.querySelectorAll('.doc-view-title, #docViewTitle, [class*="doc-view-title"]').forEach(function(el) { 
+                            console.log('[DEBUG] Removing stray:', el.getAttribute('data-debug-id'));
+                            el.remove(); 
+                        });
                     }
-                    // 强制清零内容区顶部间距
-                    body.style.paddingTop = '0';
-                    body.style.marginTop = '0';
-                    var first = body.firstElementChild;
-                    if (first) {
-                        first.style.marginTop = '0';
-                        first.style.paddingTop = '0';
+                    // 暴力清零顶部间距
+                    body.style.cssText = 'padding-top:0 !important; margin-top:0 !important; border-top:none !important;';
+                    var fc = body.firstElementChild;
+                    if (fc) {
+                        fc.style.cssText = 'margin-top:0 !important; padding-top:0 !important; border-top:none !important;';
                     }
+                    var children = Array.from(body.children).slice(0, 3);
+                    children.forEach(function(el) {
+                        el.style.marginTop = '0';
+                        el.style.paddingTop = '0';
+                        el.style.borderTop = 'none';
+                    });
+                    // === 调试代码结束 ===
                 })
                 .catch(function (err) {
                     body.innerHTML = '<div class="doc-modal-error">加载失败：' +
