@@ -606,3 +606,19 @@ a:hover {
 .doc-edit-btn:hover {
     background: var(--divider-color);
 }
+
+/* 文档内容容器：确保文字颜色是黑色 */
+.doc-view-content {
+    color: #2b2418;
+}
+.doc-view-content * {
+    color: inherit;
+}
+
+/* 文档内容容器：确保文字颜色是黑色 */
+.doc-view-content {
+    color: #2b2418;
+}
+.doc-view-content * {
+    color: inherit;
+}

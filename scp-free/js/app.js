@@ -373,9 +373,12 @@
 
     function renderByFormat(format, text) {
         var fmt = String(format || 'md').toLowerCase();
-        if (fmt === 'html') return renderHtml(text);
-        if (fmt === 'wikidot') return renderWikidot(text);
-        return renderMarkdown(text);
+        var html;
+        if (fmt === 'html') html = renderHtml(text);
+        else if (fmt === 'wikidot') html = renderWikidot(text);
+        else html = renderMarkdown(text);
+        // 包装层，确保深色背景下的黑色文字
+        return '<div class="doc-view-content">' + html + '</div>';
     }
 
     function renderMarkdown(text) {
