@@ -481,244 +481,8 @@ a:hover {
         flex-direction: column;
     }
 }
-/* 文档查看弹窗 */
-.doc-modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.45);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.18s ease;
-    z-index: 120;
-}
-.doc-modal-overlay.is-open {
-    opacity: 1;
-    pointer-events: auto;
-}
-.doc-modal {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.96);
-    width: min(880px, 92vw);
-    max-height: 82vh;
-    background: var(--bg-panel, #fff);
-    border: 1px solid var(--border-color, #333);
-    border-radius: 10px;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-    display: flex;
-    flex-direction: column;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.18s ease, transform 0.18s ease;
-    z-index: 121;
-}
-.doc-modal.is-open {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translate(-50%, -50%) scale(1);
-}
-.doc-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.6rem 0.9rem;
-    border-bottom: 1px solid var(--border-color, #333);
-    background: var(--bg-header, rgba(0, 0, 0, 0.15));
-}
-.doc-modal-title {
-    font-weight: 600;
-    color: var(--text-heading, #fff);
-    word-break: break-word;
-}
-.doc-modal-close {
-    background: transparent;
-    color: var(--text-main, #ddd);
-    border: 1px solid var(--border-color, #555);
-    border-radius: 6px;
-    padding: 0.2rem 0.6rem;
-    cursor: pointer;
-}
-.doc-modal-close:hover { filter: brightness(1.2); }
-.doc-modal-body {
-    padding: 1rem 1.2rem;
-    overflow-y: auto;
-    color: var(--text-main, #eee);
-    line-height: 1.65;
-}
-.doc-modal-body h1, .doc-modal-body h2, .doc-modal-body h3 { color: var(--text-heading, #fff); margin: 0.8em 0 0.4em; }
-.doc-modal-body code { background: rgba(0,0,0,0.35); padding: 0.1rem 0.3rem; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.9em; }
-.doc-modal-body pre { background: rgba(0,0,0,0.35); padding: 0.8rem; border-radius: 6px; overflow-x: auto; }
-.doc-modal-body pre code { background: transparent; padding: 0; }
-.doc-modal-body blockquote { border-left: 4px solid var(--accent, #4a90e2); margin: 0.8em 0; padding-left: 0.8em; opacity: 0.85; }
-.doc-modal-body ul, .doc-modal-body ol { padding-left: 1.6rem; }
-.doc-modal-body a { color: var(--accent, #4a90e2); }
-.doc-modal-body img { max-width: 100%; }
-.doc-modal-body table { border-collapse: collapse; width: 100%; }
-.doc-modal-body th, .doc-modal-body td { border: 1px solid var(--border-color, #444); padding: 0.4rem 0.6rem; }
-.doc-modal-body .doc-modal-loading, .doc-modal-body .doc-modal-error { color: var(--text-muted, #aaa); text-align: center; padding: 1rem 0; }
-.doc-modal-body .doc-modal-error { color: #ff8a80; }
 
-/* ================== 添加条目面板 ================== */
-
-.doc-panel-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 0.6rem;
-}
-.doc-add-btn {
-    font-size: 0.9rem;
-    padding: 0.4rem 0.9rem;
-    white-space: nowrap;
-}
-
-.doc-create-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.2s ease, visibility 0.2s;
-    z-index: 2000;
-}
-.doc-create-overlay.is-open {
-    opacity: 1;
-    visibility: visible;
-}
-
-.doc-create-panel {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -46%);
-    width: min(900px, 92vw);
-    height: min(700px, 88vh);
-    display: flex;
-    flex-direction: column;
-    background: #1b1b1f;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.6);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-    z-index: 2001;
-}
-.doc-create-panel.is-open {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, -50%);
-}
-
-.doc-create-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.9rem 1.2rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-.doc-create-title {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: #f0f0f0;
-}
-.doc-create-close {
-    background: transparent;
-    border: none;
-    color: #bbb;
-    font-size: 1.1rem;
-    cursor: pointer;
-}
-.doc-create-close:hover { color: #fff; }
-
-.doc-create-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    padding: 0.9rem 1.2rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-.doc-create-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    font-size: 0.82rem;
-    color: #aaa;
-    min-width: 120px;
-}
-.doc-create-field--grow {
-    flex: 1 1 220px;
-}
-.doc-create-field select,
-.doc-create-field input {
-    background: #111114;
-    color: #f0f0f0;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    padding: 0.45rem 0.6rem;
-    font-size: 0.92rem;
-    font-family: inherit;
-}
-.doc-create-field select:focus,
-.doc-create-field input:focus {
-    outline: 1px solid #4a90e2;
-}
-
-.doc-create-textarea {
-    flex: 1 1 auto;
-    width: 100%;
-    box-sizing: border-box;
-    resize: none;
-    background: #111114;
-    color: #e8e8e8;
-    border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 1rem 1.2rem;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 0.92rem;
-    line-height: 1.6;
-}
-.doc-create-textarea:focus { outline: none; }
-
-.doc-create-footer {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.9rem 1.2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-.doc-create-status {
-    flex: 1 1 auto;
-    font-size: 0.85rem;
-    color: #9ecf9e;
-}
-.doc-create-status.is-error { color: #ff8a80; }
-.doc-create-btn {
-    font-family: inherit;
-    font-size: 0.92rem;
-    padding: 0.45rem 1.1rem;
-    background: rgba(255, 255, 255, 0.08);
-    color: #e8e8e8;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    cursor: pointer;
-}
-.doc-create-btn:hover { background: rgba(255, 255, 255, 0.14); }
-.doc-create-btn--primary {
-    background: #4a90e2;
-    border-color: #4a90e2;
-    color: #fff;
-}
-.doc-create-btn--primary:hover { filter: brightness(1.1); }
-.doc-create-btn:disabled { opacity: 0.5; cursor: default; }
-
-/* 列表里的编号 */
-.doc-number {
-    font-family: Consolas, "Courier New", monospace;
-    color: #8ab4f8;
-    margin-right: 0.4rem;
-}
-
-/* ================== 文档阅读面板（右侧主内容区） ================== */
+/* ================== 文档阅读面板（右侧主内容区，保留左侧栏） ================== */
 
 .doc-view-head {
     display: flex;
@@ -726,74 +490,119 @@ a:hover {
     gap: 1rem;
     margin-bottom: 1rem;
     padding-bottom: 0.6rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid var(--divider-color);
+    background: #fff;
+    color: var(--text-color);
 }
 .doc-view-title {
     flex: 1 1 auto;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 600;
-    color: #f0f0f0;
+    color: var(--text-color);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 .doc-view-back,
 .doc-view-edit {
-    font-size: 0.88rem;
-    padding: 0.35rem 0.9rem;
-    white-space: nowrap;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.6rem;
+    background: var(--side-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    cursor: pointer;
 }
 .doc-view-body {
     font-size: 0.95rem;
     line-height: 1.75;
-    color: #ddd;
+    color: var(--text-color);
 }
-.doc-view-body h1,
-.doc-view-body h2,
-.doc-view-body h3 {
-    color: #fff;
-    margin: 1.1em 0 0.5em;
+.doc-view-body h1, .doc-view-body h2, .doc-view-body h3 { 
+    color: var(--text-color); 
+    margin: 1.1em 0 0.5em; 
 }
 .doc-view-body p { margin: 0.7em 0; }
 .doc-view-body code {
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(0, 0, 0, 0.05);
     padding: 0.1rem 0.3rem;
-    border-radius: 4px;
+    border-radius: 0;
     font-family: Consolas, monospace;
     font-size: 0.9em;
 }
 .doc-view-body pre {
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(0, 0, 0, 0.05);
     padding: 0.8rem;
-    border-radius: 6px;
+    border-radius: 0;
     overflow-x: auto;
 }
 .doc-view-body pre code { background: transparent; padding: 0; }
 .doc-view-body blockquote {
-    border-left: 4px solid #4a90e2;
+    border-left: 4px solid var(--link-color);
     margin: 0.8em 0;
     padding-left: 0.8em;
     opacity: 0.85;
 }
-.doc-view-body ul,
-.doc-view-body ol { padding-left: 1.6rem; }
-.doc-view-body a { color: #4a90e2; }
+.doc-view-body ul, .doc-view-body ol { padding-left: 1.6rem; }
+.doc-view-body a { color: var(--link-color); }
 .doc-view-body img { max-width: 100%; }
 
-/* 条目上的编辑铅笔按钮 */
+/* ================== 添加条目面板 ================== */
+
+.doc-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+    background: #fff;
+}
+.doc-panel-head h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin: 0;
+}
+.doc-add-btn {
+    font-size: 0.85rem;
+    padding: 0.25rem 0.7rem;
+    background: var(--side-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    cursor: pointer;
+}
+.doc-add-btn:hover {
+    background: var(--divider-color);
+}
+
+#main-doc-list, #story-doc-list { list-style: none; margin: 10px 0; padding: 0; }
+.article-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--divider-color);
+}
+.doc-link {
+    color: var(--link-color);
+    text-decoration: none;
+    flex: 1 1 auto;
+}
+.doc-link:hover { text-decoration: underline; }
+.doc-number { color: #555; min-width: 2.5em; }
+.doc-type { color: #8a8175; font-size: 11px; }
 .doc-edit-btn {
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #aaa;
-    font-size: 0.85rem;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 0.8rem;
     line-height: 1;
-    padding: 0.25rem 0.45rem;
-    margin-left: 0.5rem;
+    padding: 0.2rem 0.4rem;
+    margin-left: 0.3rem;
     cursor: pointer;
-    border-radius: 3px;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    border-radius: 0;
 }
 .doc-edit-btn:hover {
-    color: #fff;
-    border-color: #4a90e2;
+    background: var(--divider-color);
 }
