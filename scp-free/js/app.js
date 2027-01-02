@@ -39,12 +39,22 @@
             const hash = window.location.hash.replace('#', '');
             if (hash && tabs.includes(hash)) {
                 switchTab(hash);
+            } else if (hash && hash.startsWith('doc=')) {
+                // 恢复文档视图
+                const path = decodeURIComponent(hash.slice(4));
+                openDocView(path);
             }
         });
 
         const initialHash = window.location.hash.replace('#', '');
-        const startTab = tabs.includes(initialHash) ? initialHash : 'home';
-        switchTab(startTab);
+        if (initialHash.startsWith('doc=')) {
+            // 直接打开文档
+            const path = decodeURIComponent(initialHash.slice(4));
+            openDocView(path);
+        } else {
+            const startTab = tabs.includes(initialHash) ? initialHash : 'home';
+            switchTab(startTab);
+        }
 
         initTopBarCollapse();
         loadDocumentList();
@@ -204,9 +214,15 @@
 
         // 切到阅读面板
         switchTab('doc-view');
+        
+        // 更新 URL hash，支持刷新后恢复
+        history.pushState(null, null, '#doc=' + encodeURIComponent(path));
+
         if (backBtn) {
             backBtn.onclick = function () {
                 var prev = (path.indexOf('Story-like-Document') === 0) ? 'story-docs' : 'main-docs';
+                // 返回时清理 doc hash
+                history.pushState(null, null, '#' + prev);
                 switchTab(prev);
             };
         }
