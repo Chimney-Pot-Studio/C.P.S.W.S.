@@ -697,3 +697,22 @@ a:hover {
 .doc-view-content h3:first-of-type {
     margin-top: 0;
 }
+
+/* 更强的白条修复 */
+.doc-view-content {
+    margin: 0;
+    padding: 0;
+}
+.doc-view-content > * {
+    background: transparent !important;
+}
+.doc-view-content > *:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+.doc-view-body {
+    padding-top: 0;
+}
+.doc-view-head {
+    border-bottom: 1px solid var(--divider-color);
+}
