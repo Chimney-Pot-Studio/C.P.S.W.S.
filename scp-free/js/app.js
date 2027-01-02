@@ -255,7 +255,7 @@
                     }
                     var parsed = window.DocumentUpload.parseContent(rawText);
                     if (parsed.meta.title && titleEl) titleEl.textContent = parsed.meta.title;
-                    body.innerHTML = renderByFormat(parsed.meta.format, parsed.body);
+                    body.innerHTML = renderByFormat(parsed.meta.format, parsed.body, parsed.meta.title);
                 })
                 .catch(function (err) {
                     body.innerHTML = '<div class="doc-modal-error">加载失败：' +
@@ -393,12 +393,24 @@
         return doc.body ? doc.body.innerHTML : '';
     }
 
-    function renderByFormat(format, text) {
+    function renderByFormat(format, text, title) {
         var fmt = String(format || 'md').toLowerCase();
         var html;
         if (fmt === 'html') html = renderHtml(text);
         else if (fmt === 'wikidot') html = renderWikidot(text);
         else html = renderMarkdown(text);
+        
+        // 如果正文第一个标题与 front matter title 一致，隐藏它（标题已在头部栏显示）
+        if (title) {
+            var wrapper = document.createElement('div');
+            wrapper.innerHTML = html;
+            var firstHeading = wrapper.querySelector('h1, h2, h3');
+            if (firstHeading && firstHeading.textContent.trim() === title.trim()) {
+                firstHeading.style.display = 'none';
+            }
+            html = wrapper.innerHTML;
+        }
+        
         // 包装层，确保深色背景下的黑色文字
         return '<div class="doc-view-content">' + html + '</div>';
     }

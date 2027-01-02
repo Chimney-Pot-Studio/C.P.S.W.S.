@@ -716,3 +716,25 @@ a:hover {
 .doc-view-head {
     border-bottom: 1px solid var(--divider-color);
 }
+
+/* 强化：彻底移除文档内容顶部白条 */
+.doc-view-content {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.doc-view-content > * {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    background: transparent !important;
+}
+.doc-view-body {
+    padding-top: 0 !important;
+}
+.doc-view-content h1:first-child,
+.doc-view-content h2:first-child,
+.doc-view-content h3:first-child,
+.doc-view-content p:first-child,
+.doc-view-content div:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
