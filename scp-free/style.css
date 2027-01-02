@@ -1,4 +1,554 @@
-/* 添加条目面板完整样式（doc-create.js 使用） */
+/* ============================================================
+   scpws - SCP 基金会仿 Wikidot UI 布局（扁平化）
+   仿 SCP Wiki Sigma-9 深色顶栏：高顶栏 + 大徽标 + Secure, Contain, Protect
+   无拟物化阴影、渐变、圆角按钮；内容直接画在整个界面上（无中间框）
+   背景：偏黄纸张质感 + 纯 CSS 粗糙纹理
+   ============================================================ */
+
+:root {
+    /* 纸张质感偏黄配色 */
+    --bg-color: #f4efe1;
+    --side-bg: #e8e3d5;
+    --header-bg: #f2ede1;
+    --border-color: #b8a98e;
+    --text-color: #2b2418;
+    --link-color: #8a5a2b;
+    --link-hover: #5d3a16;
+    --placeholder-bg: #faf8f0;
+    --divider-color: rgba(184, 169, 142, 0.5);
+
+    /* ★★ 徽标调整入口 ★★ */
+    --scp-logo-color: #ffffff;      /* 徽标颜色 */
+    --scp-logo-stroke: 6;           /* 线条粗细（viewBox 100 单位） */
+
+    /* 顶栏（Sigma-9 深色）：包裹标题 + 导航按钮 */
+    --scp-bar-bg: #000000;              /* 顶栏背景：纯黑 */
+    --scp-bar-text: #e8e8e8;
+    --scp-bar-link: #c8b89a;
+    --scp-bar-link-hover: #ffffff;
+
+    /* 纸张粗糙质感：纯 CSS 多层渐变，模拟纸纤维与颗粒
+       radial-gradient 做细微颗粒感，repeating-linear-gradient 做纸纤维丝 */
+    --paper-fiber: 90, 70, 40;              /* 纸纤维颜色（深米色） */
+    --paper-texture:
+        radial-gradient(circle at 50% 50%, rgba(var(--paper-fiber), 0.13) 0.5px, transparent 1.5px),
+        radial-gradient(circle at 50% 50%, rgba(var(--paper-fiber), 0.09) 0.5px, transparent 1.5px),
+        repeating-linear-gradient(74deg,  rgba(var(--paper-fiber), 0.045) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(-17deg, rgba(var(--paper-fiber), 0.04)  0 1px, transparent 1px 7px),
+        repeating-linear-gradient(41deg,  rgba(var(--paper-fiber), 0.03)  0 2px, transparent 2px 9px);
+    --paper-texture-size: 6px 6px, 9px 9px, auto, auto, auto;
+    --paper-texture-position: 0 0, 3px 4px, 0 0, 0 0, 0 0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    height: 100vh;
+    overflow: hidden;                    /* ★ 页面本身不滚动，改为内部区域滚动 */
+    /* 纸张粗糙纹理：整页背景 */
+    background-image: var(--paper-texture);
+    background-size: var(--paper-texture-size);
+    background-position: var(--paper-texture-position);
+}
+
+/* ★ 整体伸缩列：顶栏(固定) + container(占满剩余) + footer(固定) */
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 侧边栏与卡片叠加纸纹（其他地方透明，直接透出 body 纸纹） */
+#side-bar,
+.feature-card,
+.btn,
+.tab-panel .placeholder {
+    background-image: var(--paper-texture);
+    background-size: var(--paper-texture-size);
+    background-position: var(--paper-texture-position);
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+}
+
+/* ============================================================
+   顶部栏（#top-bar）— 仿 SCP Wiki Sigma-9
+   ============================================================ */
+#top-bar {
+    flex-shrink: 0;
+    background: var(--scp-bar-bg);
+    color: var(--scp-bar-text);
+    z-index: 100;
+    border-bottom: 3px solid #a06a35;
+}
+
+/* 第二层横条（SCP Wiki 顶部细条） */
+#top-bar::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: #8a5a2b;
+}
+
+/* ===== 滚动收起态：一次性类切换 + 单一 transition，不随滚动位置渐变 ===== */
+#top-bar,
+#top-bar-inner {
+    will-change: padding;
+}
+
+#top-bar .top-bar-logo,
+#top-bar #logo .site-name,
+#top-bar #logo .site-sub,
+#top-bar .nav-link,
+#top-bar-inner {
+    transition-duration: 0.28s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#top-bar.is-collapsed {
+    border-bottom-width: 2px;
+}
+#top-bar.is-collapsed #top-bar-inner {
+    padding: 4px 32px;
+    gap: 14px;
+}
+#top-bar.is-collapsed .top-bar-logo {
+    height: 40px;
+    width: 40px;
+    margin-top: 0;
+}
+#top-bar.is-collapsed #logo .site-name {
+    font-size: 19px;
+}
+#top-bar.is-collapsed #logo .site-sub {
+    font-size: 10px;
+    opacity: 0.75;
+}
+#top-bar.is-collapsed #top-bar-right .nav-link {
+    font-size: 10px;
+    padding: 3px 2px;
+}
+
+/* 顶栏内部行：左徽标标题 / 右导航 */
+#top-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 8px 32px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+/* 左侧：徽标 + 标题区 */
+#top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* ★ 徽标：72px，向上对齐 */
+.top-bar-logo {
+    height: 72px;
+    width: 72px;
+    display: block;
+    flex-shrink: 0;
+    align-self: flex-start;                 /* 不居中，靠上 */
+    margin-top: 4px;                        /* ★ 往下挪一点 */
+    transition: height 0.25s ease, width 0.25s ease, margin 0.25s ease;
+}
+
+/* 标题块：主标题在上，格言在下（竖排） */
+#top-bar-heading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#logo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#logo .site-name {
+    font-weight: bold;
+    font-size: 26px;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    color: var(--scp-bar-text);
+    text-transform: uppercase;
+}
+
+#logo .site-sub {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c8b89a;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* 右侧导航：大写小字 + hover 下划线（SCP Wiki 风格） */
+#top-bar-right {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#top-bar-right .nav-link {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--scp-bar-link);
+    padding: 4px 2px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    white-space: nowrap;
+}
+#top-bar-right .nav-link:hover {
+    color: var(--scp-bar-link-hover);
+    border-bottom-color: var(--scp-bar-link-hover);
+    text-decoration: none;
+}
+#top-bar-right .nav-link.active {
+    color: var(--scp-bar-link-hover);
+    border-bottom-color: #8a5a2b;
+}
+
+/* ===== 主体容器：全宽，无框，直接铺满界面 ===== */
+#container {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    min-height: 0;                       /* ★ 允许 flex 子项收缩，否则无法内部滚 */
+    overflow: hidden;
+}
+
+/* ===== 左侧边栏 (#side-bar) =====
+   无外框，仅右侧分隔线；内容直接画在整页纸纹上 */
+#side-bar {
+    width: 200px;
+    background: transparent;
+    border-right: 1px solid var(--divider-color);
+    padding: 20px 16px;
+    font-size: 12px;
+    flex-shrink: 0;
+    /* ★ 侧栏钉在视口：不随内容滚动；内容超长才出现自己的滚动条 */
+    overflow-y: auto;
+    overscroll-behavior: contain;              /* 滚到底不把主区域带着滚 */
+}
+
+.side-block {
+    margin-bottom: 20px;
+}
+
+.side-block .heading {
+    font-weight: bold;
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--divider-color);
+    padding-bottom: 3px;
+}
+
+.side-menu {
+    list-style: none;
+}
+.side-menu li {
+    margin-bottom: 4px;
+}
+.side-menu li a {
+    color: var(--link-color);
+    font-size: 12px;
+    display: block;
+    padding: 2px 4px;
+    border: 1px solid transparent;
+    border-radius: 0;
+}
+.side-menu li a:hover {
+    background: rgba(138, 90, 43, 0.08);
+    border-color: var(--divider-color);
+    text-decoration: none;
+}
+.side-menu li a.active {
+    background: rgba(138, 90, 43, 0.12);
+    border-color: var(--divider-color);
+    color: var(--link-hover);
+    font-weight: bold;
+}
+
+/* ===== 主要内容区域 (#main-content) =====
+   无框无背景，直接铺满剩余界面，透出 body 纸纹 */
+#main-content {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    padding: 28px 40px;
+    overflow-y: auto;                          /* ★ 只有主内容区滚动 */
+    overscroll-behavior: contain;
+}
+
+/* 页面标题 */
+#page-header {
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--divider-color);
+    padding-bottom: 8px;
+}
+#page-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: var(--text-color);
+}
+#page-subtitle {
+    font-size: 13px;
+    color: #666;
+}
+
+/* ===== 标签页内容 ===== */
+#tab-panels {
+    display: flex;
+    flex-direction: column;
+}
+.tab-panel {
+    display: none;
+}
+.tab-panel.active {
+    display: block;
+}
+
+/* 文章列表（SCP-Free 系列用） */
+.article-list {
+    list-style: none;
+    margin: 10px 0;
+}
+.article-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--divider-color);
+}
+.article-item .rating {
+    color: var(--link-color);
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 2.5em;
+}
+.article-item .author {
+    color: #8a8175;
+    font-size: 11px;
+}
+
+.tab-panel h2 {
+    font-size: 18px;
+    margin: 16px 0 10px;
+    color: var(--text-color);
+}
+.tab-panel h3 {
+    font-size: 15px;
+    margin: 12px 0 6px;
+    color: var(--text-color);
+}
+.tab-panel p {
+    margin: 10px 0;
+    text-align: justify;
+}
+.tab-panel .placeholder {
+    color: #888;
+    font-style: italic;
+    background: var(--placeholder-bg);
+    padding: 10px 14px;
+    border: 1px dashed var(--divider-color);
+    display: inline-block;
+}
+
+/* ===== 首页功能卡片 ===== */
+.feature-grid {
+    display: flex;
+    gap: 16px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+.feature-card {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255, 253, 247, 0.55);
+    border: 1px solid var(--divider-color);
+    padding: 16px;
+    border-radius: 0;
+}
+.feature-card h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: var(--text-color);
+}
+.feature-card p {
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* ===== 按钮（扁平化，无阴影无渐变无圆角）===== */
+.btn {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 12px;
+    background: rgba(138, 90, 43, 0.10);
+    color: var(--link-hover);
+    border: 1px solid var(--divider-color);
+    border-radius: 0;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+.btn:hover {
+    background: rgba(138, 90, 43, 0.18);
+    border-color: var(--border-color);
+    text-decoration: none;
+}
+.btn:active {
+    background: rgba(138, 90, 43, 0.24);
+}
+
+/* ===== 页脚 ===== */
+#footer {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 20px 40px;
+    text-align: center;
+    font-size: 12px;
+    color: #8a8175;
+    border-top: 1px solid var(--divider-color);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+    html, body {
+        height: auto;
+        overflow: visible;
+        min-height: 100vh;
+    }
+    body {
+        display: block;
+    }
+    #container {
+        flex-direction: column;
+        min-height: auto;
+        overflow: visible;
+    }
+    #side-bar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--divider-color);
+    }
+    #main-content {
+        padding: 20px;
+    }
+    #top-bar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 16px;
+    }
+    .top-bar-logo {
+        height: 72px;
+        width: 72px;
+    }
+    #logo .site-name {
+        font-size: 20px;
+    }
+    #top-bar-right {
+        gap: 12px;
+    }
+    .feature-grid {
+        flex-direction: column;
+    }
+}
+
+/* ================== 文档阅读面板（右侧主内容区，保留左侧栏） ================== */
+
+.doc-view-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--divider-color);
+    background: #fff;
+    color: var(--text-color);
+}
+.doc-view-title {
+    flex: 1 1 auto;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.doc-view-back,
+.doc-view-edit {
+    font-size: 0.85rem;
+    padding: 0.25rem 0.6rem;
+    background: var(--side-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    cursor: pointer;
+}
+.doc-view-body {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #2b2418;
+}
+.doc-view-body h1, .doc-view-body h2, .doc-view-body h3 { 
+    color: #2b2418; 
+    margin: 1.1em 0 0.5em; 
+}
+.doc-view-body p { margin: 0.7em 0; }
+.doc-view-body code {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 0.1rem 0.3rem;
+    border-radius: 0;
+    font-family: Consolas, monospace;
+    font-size: 0.9em;
+}
+.doc-view-body pre {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 0.8rem;
+    border-radius: 0;
+    overflow-x: auto;
+}
+.doc-view-body pre code { background: transparent; padding: 0; }
+.doc-view-body blockquote {
+    border-left: 4px solid var(--link-color);
+    margin: 0.8em 0;
+    padding-left: 0.8em;
+    opacity: 0.85;
+}
+.doc-view-body ul, .doc-view-body ol { padding-left: 1.6rem; }
+.doc-view-body a { color: var(--link-color); }
+.doc-view-body img { max-width: 100%; }
+
+/* ================== 添加条目面板 ================== */
+
 .doc-create-overlay {
     position: fixed;
     inset: 0;
@@ -101,3 +651,34 @@
     color: #4a7c4a;
 }
 .doc-create-status.is-error { color: #c44a4a; }
+
+/* ================== 列表条目编辑按钮 ================== */
+.article-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--divider-color);
+}
+.doc-link {
+    color: var(--link-color);
+    text-decoration: none;
+    flex: 1 1 auto;
+}
+.doc-link:hover { text-decoration: underline; }
+.doc-number { color: #555; min-width: 2.5em; }
+.doc-type { color: #8a8175; font-size: 11px; }
+.doc-edit-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 0.8rem;
+    line-height: 1;
+    padding: 0.2rem 0.4rem;
+    margin-left: 0.3rem;
+    cursor: pointer;
+    border-radius: 0;
+}
+.doc-edit-btn:hover {
+    background: var(--divider-color);
+}
