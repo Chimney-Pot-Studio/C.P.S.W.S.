@@ -10,6 +10,7 @@
 
     var overlay, panel, els = {};
     var busy = false;
+    var editPath = null;   // 编辑模式下的原文件路径
 
     /* ================== 打开 / 关闭 ================== */
 
@@ -87,6 +88,7 @@
 
     function open(type) {
         ensureDom();
+        editPath = null;
         els.type.value = (type === 'story') ? 'story' : 'main';
         els.name.value = '';
         els.body.value = '';
@@ -159,14 +161,21 @@
         setStatus('上传中……');
 
         try {
-            await window.DocumentUpload.upload({
-                type: type,
-                number: number,
-                authorName: name,
-                title: name,
-                format: format,
-                content: body
-            });
+            if (editPath) {
+                // 编辑模式：写回原路径
+                await window.DocumentUpload.updatePath(editPath, {
+                    title: name, number: number, format: format, type: type, content: body
+                });
+            } else {
+                await window.DocumentUpload.upload({
+                    type: type,
+                    number: number,
+                    authorName: name,
+                    title: name,
+                    format: format,
+                    content: body
+                });
+            }
             setStatus('上传成功');
             close();
             if (typeof window.reloadDocumentLists === 'function') {
@@ -180,5 +189,27 @@
         }
     }
 
-    window.DocCreate = { open: open, close: close };
+    /**
+     * 编辑现有文档：加载原内容并填入面板
+     */
+    async function loadExisting(path, type, format) {
+        editPath = path;
+        els.type.value = (type === 'story') ? 'story' : 'main';
+        els.format.value = (format || 'md');
+        setStatus('加载中……');
+
+        try {
+            var text = await window.DocumentUpload.getText(path);
+            var parsed = window.DocumentUpload.parseContent(text);
+            els.name.value = parsed.meta.title || '';
+            els.number.value = parsed.meta.number || window.DocumentUpload.numberFromName(path.split('/').pop());
+            els.format.value = parsed.meta.format || format || 'md';
+            els.body.value = parsed.body;
+            setStatus('编辑中：' + (parsed.meta.title || path.split('/').pop()));
+        } catch (err) {
+            setStatus('加载失败：' + (err && err.message ? err.message : String(err)), true);
+        }
+    }
+
+    window.DocCreate = { open: open, close: close, loadExisting: loadExisting };
 })();

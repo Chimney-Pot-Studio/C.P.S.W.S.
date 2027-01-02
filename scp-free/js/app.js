@@ -160,11 +160,15 @@
             var title = f.title || f.name.replace(/\.md$/, '');
             html += '<li class="article-item doc-item">' +
                         '<a href="#" class="doc-link" data-doc-path="' + escapeHtml(f.path) + '" ' +
-                        'data-doc-format="' + escapeHtml(f.format || 'md') + '">' +
+                        'data-doc-format="' + escapeHtml(f.format || 'md') + '" ' +
+                        'data-doc-title="' + escapeHtml(title) + '">' +
                         (num ? '<span class="doc-number">' + escapeHtml(num) + '</span> ' : '') +
                         escapeHtml(title) +
                         '</a>' +
                         '<span class="author">' + (type === 'story' ? '叙事' : '主文档') + '</span>' +
+                        '<button class="doc-edit-btn" type="button" title="编辑此文档" ' +
+                        'data-doc-path="' + escapeHtml(f.path) + '" ' +
+                        'data-doc-format="' + escapeHtml(f.format || 'md') + '">✎</button>' +
                     '</li>';
         });
         list.innerHTML = html;
@@ -172,28 +176,43 @@
         list.querySelectorAll('.doc-link').forEach(function (link) {
             link.addEventListener('click', function (e) {
                 e.preventDefault();
-                openDocModal(link.getAttribute('data-doc-path'));
+                openDocView(link.getAttribute('data-doc-path'), link.getAttribute('data-doc-title'));
+            });
+        });
+
+        list.querySelectorAll('.doc-edit-btn').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openDocEdit(btn.getAttribute('data-doc-path'), btn.getAttribute('data-doc-format'));
             });
         });
     }
 
-    /* ================== 文档弹窗
-       点击列表项 → 从 GitHub Contents API 拉取 Markdown → 简单转 HTML → 显示
-       支持 # 标题 / ## 标题 / ### 标题 / 段落 / 无序列表 / 有序列表 / 代码块 / 行内代码 / 粗体 / 斜体 / 链接
+    /* ================== 文档阅读（右侧主内容区，保留左侧栏）
+       点击列表项 → 拉取 Markdown → 按 front matter 的 format 渲染 → 填入 #panel-doc-view
     ====================== */
-    function openDocModal(path) {
-        var overlay = document.getElementById('docModalOverlay');
-        var modal = document.getElementById('docModal');
-        var title = document.getElementById('docModalTitle');
-        var body = document.getElementById('docModalBody');
-        if (!overlay || !modal || !body) return;
+    function openDocView(path, fallbackTitle) {
+        var body = document.getElementById('docViewBody');
+        var titleEl = document.getElementById('docViewTitle');
+        var backBtn = document.getElementById('docViewBackBtn');
+        var editBtn = document.getElementById('docViewEditBtn');
+        if (!body) return;
 
-        var name = path.split('/').pop().replace(/\.md$/, '');
-        title.textContent = name;
         body.innerHTML = '<div class="doc-modal-loading">加载中……</div>';
-        overlay.classList.add('is-open');
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
+        if (titleEl) titleEl.textContent = fallbackTitle || path.split('/').pop().replace(/\.md$/, '');
+
+        // 切到阅读面板
+        switchTab('doc-view');
+        if (backBtn) {
+            backBtn.onclick = function () {
+                var prev = (path.indexOf('Story-like-Document') === 0) ? 'story-docs' : 'main-docs';
+                switchTab(prev);
+            };
+        }
+        if (editBtn) {
+            editBtn.onclick = function () { openDocEdit(path); };
+        }
 
         try {
             var pat = getPat();
@@ -212,19 +231,34 @@
                     } catch (e) {
                         rawText = '';
                     }
-                    // 解析 front matter：标题 + 格式
                     var parsed = window.DocumentUpload.parseContent(rawText);
-                    if (parsed.meta.title) {
-                        title.textContent = parsed.meta.title;
-                    }
+                    if (parsed.meta.title && titleEl) titleEl.textContent = parsed.meta.title;
                     body.innerHTML = renderByFormat(parsed.meta.format, parsed.body);
                 })
                 .catch(function (err) {
-                    body.innerHTML = '<div class="doc-modal-error">加载失败：' + escapeHtml(String(err && err.message ? err.message : err)) + '</div>';
+                    body.innerHTML = '<div class="doc-modal-error">加载失败：' +
+                        escapeHtml(String(err && err.message ? err.message : err)) + '</div>';
                 });
         } catch (err) {
-            body.innerHTML = '<div class="doc-modal-error">加载失败：' + escapeHtml(String(err && err.message ? err.message : err)) + '</div>';
+            body.innerHTML = '<div class="doc-modal-error">加载失败：' +
+                escapeHtml(String(err && err.message ? err.message : err)) + '</div>';
         }
+    }
+
+    /* ================== 文档编辑
+       复用添加条目面板：加载原内容 → 改名/改正文 → 上传覆盖
+    ====================== */
+    function openDocEdit(path, format) {
+        var type = (path.indexOf('Story-like-Document') === 0) ? 'story' : 'main';
+        if (!window.DocCreate) return;
+
+        window.DocCreate.open(type);
+        window.DocCreate.loadExisting(path, type, format);
+    }
+
+    function openDocModal(path) {
+        // 兼容旧调用：改为在右侧面板显示
+        openDocView(path);
     }
 
     function closeDocModal() {
@@ -242,14 +276,29 @@
        [[image url]]、[[[链接]]]、* 列表、# 列表
     ====================== */
     function renderWikidot(text) {
-        var html = escapeHtml(text);
+        // 先把 div 标签从转义中取出，避免引号被转成 &quot;
+        var tokens = [];
+        function stash(html) {
+            return html.replace(/\[\[div([^\]]*)\]\]/gi, function (m, attrs) {
+                var cls = attrs.replace(/class\s*=\s*"([^"]*)"/i, '$1')
+                               .replace(/class\s*=\s*'([^']*)'/i, '$1')
+                               .replace(/[^a-zA-Z0-9 _-]/g, '')
+                               .trim();
+                tokens.push('<div class="' + (cls || 'wikidot-div') + '">');
+                return '\u0000DIV' + (tokens.length - 1) + '\u0000';
+            });
+        }
 
-        // [[div class="xxx"]] ... [[/div]]
-        html = html.replace(/\[\[div([^\]]*)\]\]/gi, function (m, attrs) {
-            var cls = attrs.replace(/[^a-zA-Z0-9 _-]/g, '').trim();
-            return '<div class="' + (cls || 'wikidot-div') + '">';
-        });
+        var html = stash(text);
+        html = escapeHtml(html);
+
+        // [[/div]]
         html = html.replace(/\[\[\/div\]\]/gi, '</div>');
+
+        // 还原 div 占位符
+        html = html.replace(/\u0000DIV(\d+)\u0000/g, function (m, i) {
+            return tokens[parseInt(i, 10)] || '<div>';
+        });
 
         // [[image url]]
         html = html.replace(/\[\[image\s+([^\]]+)\]\]/gi, '<img src="$1" alt="">');
@@ -287,10 +336,17 @@
         // 段落
         html = html.split(/\n\n+/).map(function (p) {
             var t = p.trim();
-            if (/^<(h[1-3]|div|pre|blockquote|ul|ol|img)/.test(t)) return t;
             if (!t) return '';
+            if (/^<(h[1-3]|div|pre|blockquote|ul|ol|img|\/div)/.test(t)) return t;
+            if (/<\/div>/.test(t) && /^<p>/.test(t)) return t;
             return '<p>' + t.replace(/\n/g, '<br>') + '</p>';
         }).join('\n');
+
+        // 去掉被段落包裹的 </div>
+        html = html.replace(/<p><\/div><\/p>/g, '</div>');
+        html = html.replace(/<p>([\s\S]*?)<\/div><\/p>/g, function (m, inner) {
+            return inner + '</div>';
+        });
 
         return html;
     }
@@ -427,18 +483,22 @@
             targetLink.classList.add('active');
         }
 
-        const panelTitle = targetPanel ? targetPanel.querySelector('h1, h2') : null;
         const pageTitleEl = document.getElementById('page-title');
-        if (panelTitle && pageTitleEl) {
-            pageTitleEl.textContent = panelTitle.textContent;
-        } else if (pageTitleEl) {
-            const titles = {
-                'home': '欢迎来到 SCPWS',
-                'site-rules': '站点规则',
-                'main-docs': 'SCP-Free 主文档',
-                'story-docs': 'SCP-Free 叙事性文档'
-            };
-            pageTitleEl.textContent = titles[tabId] || tabId;
+        if (tabId === 'doc-view') {
+            // 阅读面板的标题由 openDocView 设置
+        } else {
+            const panelTitle = targetPanel ? targetPanel.querySelector('h1, h2') : null;
+            if (panelTitle && pageTitleEl) {
+                pageTitleEl.textContent = panelTitle.textContent;
+            } else if (pageTitleEl) {
+                const titles = {
+                    'home': '欢迎来到 SCPWS',
+                    'site-rules': '站点规则',
+                    'main-docs': 'SCP-Free 主文档',
+                    'story-docs': 'SCP-Free 叙事性文档'
+                };
+                pageTitleEl.textContent = titles[tabId] || tabId;
+            }
         }
 
         const mainContent = document.getElementById('main-content');

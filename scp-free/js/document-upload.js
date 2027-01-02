@@ -150,6 +150,56 @@
     }
 
     /**
+     * 覆盖已有文件（编辑模式）
+     * options: { title, number, format, type, content }
+     */
+    async function updatePath(path, options) {
+        var pat = getPat();
+        var full = buildContent(
+            {
+                title: options.title,
+                number: options.number,
+                format: options.format,
+                type: options.type
+            },
+            options.content
+        );
+
+        // 取现有 SHA
+        var sha = null;
+        var url = 'https://api.github.com/repos/' + REPO + '/contents/' + path;
+        var check = await fetch(url + '?ref=' + BRANCH, {
+            headers: { 'Authorization': 'Bearer ' + pat, 'Accept': 'application/vnd.github+json' }
+        });
+        if (check.ok) {
+            var data = await check.json();
+            sha = data.sha || null;
+        }
+        if (!sha) throw new Error('文件不存在，无法覆盖：' + path);
+
+        var res = await fetch(url, {
+            method: 'PUT',
+            headers: {
+                'Authorization': 'Bearer ' + pat,
+                'Accept': 'application/vnd.github+json',
+                'Content-Type': 'application/json',
+                'X-GitHub-Api-Version': '2026-03-10'
+            },
+            body: JSON.stringify({
+                message: 'edit: ' + (options.title || path),
+                content: encodeBase64(full),
+                branch: BRANCH,
+                sha: sha
+            })
+        });
+        if (!res.ok) {
+            var text = await res.text().catch(function () { return ''; });
+            throw new Error('保存失败 (HTTP ' + res.status + ')：' + text.slice(0, 200));
+        }
+        return { ok: true, path: path };
+    }
+
+    /**
      * 列出某个目录下的 .md 文件（返回 path/name）
      */
     async function listDir(type) {
@@ -195,6 +245,7 @@
 
     window.DocumentUpload = {
         upload: upload,
+        updatePath: updatePath,
         buildFileName: buildFileName,
         getPath: getPath,
         buildContent: buildContent,
